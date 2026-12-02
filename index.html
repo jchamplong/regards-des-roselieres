@@ -126,6 +126,11 @@ function renderLogForm(v,birdBack){
     storeLog(note);
   };
 }
+function nameMatches(text,query){
+  const normalize=value=>norm(value).replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/[^a-z0-9]+/g,' ').trim();
+  const normalized=normalize(text);
+  return normalize(query).split(' ').every(fragment=>normalized.includes(fragment));
+}
 function setupLogPlaces(field){
   const panel=document.getElementById('log-guided-place');
   const query=document.getElementById('log-place-search');
@@ -137,9 +142,10 @@ function setupLogPlaces(field){
     field('dept').value=site[1];
   };
   const filter=()=>{
-    const q=norm(query.value.trim());
+    const q=query.value;
     options.innerHTML='<option value="">Choisir un lieu</option>'+places.map((site,i)=>
-      norm(site[0]+' '+site[1]).includes(q) ? `<option value="${i}">${esc(site[0])} · ${esc(site[1])}</option>` : '').join('');
+      nameMatches(site[0]+' '+site[1],q) ? `<option value="${i}">${esc(site[0])} · ${esc(site[1])}</option>` : '').join('');
+    options.size=q.trim()?Math.min(6,Math.max(2,options.options.length)):1;
     options.disabled=options.options.length===1;
     if(options.disabled)options.options[0].textContent='Aucun lieu trouvé';
   };
@@ -175,9 +181,10 @@ function setupLogSpecies(box,initial,kind){
   const button=box.querySelector('button');
   const contains=name=>selected.some(value=>norm(speciesName(value))===norm(name));
   const refresh=()=>{
-    const q=norm(query.value.trim());
+    const q=query.value;
     menu.innerHTML='<option value="">Choisir une espèce</option>'+birds.map((bird,i)=>
-      !contains(bird.name) && norm(bird.name+' '+bird.latin).includes(q) ? `<option value="${i}">${esc(bird.name)}</option>` : '').join('');
+      !contains(bird.name) && nameMatches(bird.name+' '+bird.latin,q) ? `<option value="${i}">${esc(bird.name)}</option>` : '').join('');
+    menu.size=q.trim()?Math.min(6,Math.max(2,menu.options.length)):1;
     menu.disabled=menu.options.length===1;
     if(menu.disabled)menu.options[0].textContent='Aucune espèce disponible';
     picks.innerHTML='';
