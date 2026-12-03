@@ -88,7 +88,7 @@ function renderLogForm(v,birdBack){
     date:new Date().toLocaleDateString('sv-SE'),dept:active?.dept ?? 'Savoie',
     place:active?.site ?? '',tripId:active?.id ?? '',notes:'',...logSeed
   };
-  v.innerHTML=`<div class="log-actions"><button onclick="returnToLogList()">← Retour au carnet</button>${birdBack}</div>
+  v.innerHTML=`<div class="log-actions"><button onclick="returnToLogList()">← Retour</button>${birdBack}</div>
     <h2>${logEdit>=0?'Modifier la note':'Nouvelle note'}</h2>
     <article><form id="f">
       <label>Date<input name="date" type="date" value="${esc(log.date)}" required></label>
@@ -286,6 +286,7 @@ function record(i){
 function returnObservationBird(){
   const o=observationOrigin;
   if(!o)return;
+  observationOrigin=null;
   go('Espèces');
   birdOrigin=o.origin;
   openBird(o.i);
