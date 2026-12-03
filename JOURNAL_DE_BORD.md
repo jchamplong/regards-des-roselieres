@@ -1,0 +1,69 @@
+# Regards des roselières — Journal de bord
+Dernière mise à jour : 3 décembre 2026. Version de référence : 2.8.0 alpha 2.2, validée sur Android (63/63).
+## Méthode
+U = proposition utilisateur ; A = proposition assistant ; C = décision commune ou origine historique incertaine. Statuts : proposée, planifiée, en cours, fusionnée, validée, reportée. Une fusion ne vaut pas validation. Les éléments antérieurs à alpha 2.1 sont reconstitués à partir des échanges disponibles ; attribution et dates anciennes à confirmer. Ce registre ne prétend pas être exhaustif des échanges anciens.
+## Historique
+| Version | Évolution | État |
+|---|---|---|
+| 2.0–2.1 | Catalogue, fiches, calendrier, cartes, sorties, photos, duplication, bilan | Validé selon historique |
+| 2.2 | Carte générale, filtres espèce/département/période, lieux personnels et saisie libre | Validé ; accès nouvelle sortie à corriger |
+| 2.3 | Accès planification, illustrations, photos lieux, hors connexion | Validé ; lisibilité sombre à améliorer |
+| 2.4–2.4.1 | Miniatures des lieux et ouverture des fiches | Validé |
+| 2.5 | Fonds randonnée/OSM, modification lieux, GPS, fiches lieux | Validé partiellement ; GPS à corriger |
+| 2.6 | Ma position, coordonnées et cartes individuelles | Validé ; lisibilité sombre à surveiller |
+| 2.7–2.7.1 | Numéro de version, ergonomie des fiches | Historique partiel |
+| 2.7.2 | Consultation/modification/suppression notes, liens carnet/sorties, retour fiche oiseau, historique | Validé |
+| 2.7.3 | Observation préremplie depuis fiche oiseau, navigation | Validé |
+| 2.7.4–2.7.5 | Accueil aquarellé, tuiles, pictogrammes, six illustrations, thèmes et hors connexion | 19/19 pour 2.7.5 |
+| 2.8 alpha 1 | Carnet en liste, création séparée, lieux libres/assistés, espèces multiples et facultatives | 46/49 ; trois corrections demandées |
+| 2.8 alpha 2 | Retour sortie, assistance lieux, GPS avec progression | 49/51 ; deux corrections ergonomiques |
+| 2.8 alpha 2.1 | Trois modes de saisie carnet, résultats immédiats pour sorties | Fusion PR #10 ; retour favorable utilisateur |
+| 2.8 alpha 2.2 | Regroupements, tri, filtres et indicateurs | Fusion PR #11 ; 63/63 |
+| 2.8 alpha 3 | Catalogue intégralement illustré | En cours, non fusionné |
+## Registre des propositions
+| ID | Origine | Proposition | Version | Statut |
+|---|---|---|---|---|
+| C-01 | Historique | Application PWA Android, quatre départements, catalogue et calendrier | 2.0+ | Validée |
+| C-02 | Historique | Cartes, filtres, fiches lieux, lieux personnels, GPS | 2.2–2.6 | Validée, améliorations restantes |
+| C-03 | Historique | Sorties planifiées, actives, clôturées, duplicables et bilan | 2.0+ | Validée |
+| C-04 | Historique | Carnet lié aux sorties, espèces photographiées, export et sauvegarde JSON | 2.7.2+ | Validée |
+| U-01 | Utilisateur | Regroupement mensuel du carnet | alpha 2.2 | Validée |
+| U-02 | Utilisateur | Renforcer les filtres et tris | alpha 2.2 | Validée |
+| U-03 | Utilisateur | Indication colorée des filtres actifs | alpha 2.2 | Validée |
+| U-04 | Utilisateur | Cartographie hors connexion par département | alpha 5 | Planifiée |
+| U-05 | Utilisateur | Liste des notes puis bouton nouvelle note | alpha 1 | Validée |
+| U-06 | Utilisateur | Retour vers sortie après observation | alpha 2 | Validée |
+| U-07 | Utilisateur | Assistance lieux identique pour sorties et carnet, département et carte | alpha 2–2.1 | Validée |
+| U-08 | Utilisateur | Indication de progression GPS | alpha 2 | Validée |
+| U-09 | Utilisateur | Carte comme troisième mode indépendant dans carnet | alpha 2.1 | Validée |
+| U-10 | Utilisateur | Résultats immédiats de recherche assistée sortie | alpha 2.1 | Validée |
+| U-11 | Utilisateur | Transparence autour des oiseaux | alpha 3 | En cours |
+| U-12 | Utilisateur | Corriger positions lieux, orientation randonnée, miniatures à côté du point, lisibilité sombre | alpha 4–5 | À vérifier / planifiée |
+| U-13 | Utilisateur | Clarifier Carnet, Sortie, Mes sorties | à définir | Proposée |
+| U-14 | Utilisateur | Retour après observation depuis fiche oiseau vers contexte initial | alpha 2 | À vérifier spécifiquement |
+| U-15 | Utilisateur | Uniformiser tuiles et pictogrammes | 2.7.5 | Validée selon historique |
+| U-16 | Utilisateur | Journal de bord dans projet et GitHub, actualisé après fusion | documentation | Retenue |
+| A-01 | Assistant | Compteur de filtres actifs | alpha 2.2 | Validée |
+| A-02 | Assistant | Étiquettes de critères supprimables individuellement | alpha 2.2 | Validée |
+| A-03 | Assistant | Mémoriser mode de classement | alpha 2.2 | Validée |
+| A-04 | Assistant | Illustrations par lots de six, validation avant intégration | alpha 3 | En cours |
+| A-05 | Assistant | Groupes repliables avec compteurs ; année, lieu, espèce, liste | alpha 2.2 | Validée |
+| A-06 | Assistant | Filtres cumulables période, saison, dates, département, lieu, espèce, photo, sortie, recherche libre | alpha 2.2 | Validée |
+| A-07 | Assistant | Tri récent, ancien, lieu A–Z ; compteurs résultats et espèces | alpha 2.2 | Validée |
+| A-08 | Assistant | Trois états bouton filtre, réinitialisation | alpha 2.2 | Validée |
+| A-09 | Assistant | Aquarelle naturaliste, WebP optimisé, fonds transparents, cache hors connexion | alpha 3 | En cours |
+| A-10 | Assistant | Étudier PMTiles/MapLibre ou alternative et source autorisée pour cartes hors connexion | alpha 5 | Planifiée |
+| A-11 | Assistant | Assistance préparation sorties, saisonnalité, météo, observations récentes | bêta | Planifiée |
+| A-12 | Assistant | Branches indépendantes, une conversation responsable des fusions, journal commun | documentation | Proposée |
+## Validation alpha 2.2 — 3 décembre 2026
+Interface 4/4 ; présentation carnet 8/8 ; classement et tri 10/10 ; filtres 16/16 ; ergonomie filtres 9/9 ; non-régression 16/16. Total 63/63, aucune anomalie, aucun test restant. Sauvegarde/restauration, GPS, export CSV et carnet hors connexion validés par utilisateur.
+## Alpha 3 — illustrations
+Six illustrations déjà intégrées selon historique : Martin-pêcheur, Grande Aigrette, Héron cendré, Gorgebleue à miroir, Grèbe huppé, Phragmite des joncs. Lot 1 validé : Bruant des roseaux, Verdier d’Europe, Rossignol philomèle, Étourneau sansonnet, Fauvette des jardins, Pouillot fitis. Lot 2 produit, validation attendue : Hirondelle de rivage, Hirondelle rustique, Hirondelle de fenêtre, Martinet noir, Locustelle luscinioïde, Rousserolle turdoïde. Total 18/42 produites ou existantes, 12 validées, 6 intégrées, 24 à produire. Nettoyage, découpage, WebP et intégration des nouveaux lots à faire. Synchronisation de la branche alpha 3 avec main à vérifier.
+## Feuille de route
+Alpha 3 : illustrations ; alpha 4 : enrichissement lieux ; alpha 5 : cartes hors connexion ; bêta : préparation des sorties ; finale : stabilisation. Les priorités peuvent évoluer.
+## Procédure de maintenance
+À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
+## Références
+- Application : https://jchamplong.github.io/regards-des-roselieres/
+- PR alpha 2.1 : https://github.com/jchamplong/regards-des-roselieres/pull/10
+- PR alpha 2.2 : https://github.com/jchamplong/regards-des-roselieres/pull/11
