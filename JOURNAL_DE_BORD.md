@@ -68,7 +68,18 @@ Sur chaque planche complète, inscrire le nom français de chaque espèce direct
 Lot 4 : planche validée par Jean-Marc. Six WebP individuels détourés, vérifiés sur fond clair et sombre puis intégrés au catalogue, aux fiches et au cache hors connexion le 4 décembre 2026 : Bécassine des marais, Héron pourpré, Blongios nain, Butor étoilé, Râle d’eau et Coucou gris.
 
 ## Feuille de route
-Alpha 3 : illustrations ; alpha 4 : enrichissement lieux ; alpha 5 : cartes hors connexion ; bêta : préparation des sorties ; finale : stabilisation. Les priorités peuvent évoluer.
+
+| Étape | État | Périmètre et jalon |
+|---|---|---|
+| V2.8 alpha 2.2 · Carnet | Validée | 63 tests Android sur 63 réussis. Base de référence pour les tests de non-régression. |
+| V2.8 alpha 3 · Illustrations | Publiée, travail graphique en cours | 30 espèces sur 42 illustrées. Consigner le contrôle Android du lot 4 et du cadrage harmonisé, puis produire et intégrer les deux derniers lots. Ce travail peut avancer en parallèle de l’alpha 4. |
+| V2.8 alpha 4 · Lieux | Prochain chantier fonctionnel | Enrichir les fiches et vérifier sur Android les positions, les miniatures et la lisibilité en thème sombre. |
+| V2.8 alpha 5 · Cartes | Planifiée | Évaluer les sources cartographiques autorisées et tester le téléchargement puis la consultation hors connexion par département. |
+| V2.8 bêta · Préparation des sorties | Planifiée | Intégrer la saisonnalité, la météo et les observations récentes dans le parcours de préparation. |
+| V2.8 finale · Stabilisation | Planifiée | Vérifier les parcours sur Android, la saisie hors connexion et la sauvegarde/restauration avant de stabiliser la version. |
+| Après la V2.8 · Distribution, comptes et partage | À cadrer | Pilote sur invitation. Valider successivement l’installation via un lien HTTPS, le carnet privé synchronisé et le partage avec retrait d’accès. |
+
+Pour les prochaines versions candidates, mettre en service la prévisualisation HTTPS sur une adresse distincte de l’application publique. Elle servira aux tests Android avant fusion.
 ## Après la V2.8 — comptes et partage des observations
 
 Chantier de cadrage proposé par Jean-Marc. Objectif : distribuer l’application à d’autres observateurs, leur permettre de créer un compte et de choisir les données qu’ils partagent.
