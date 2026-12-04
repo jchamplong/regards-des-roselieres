@@ -67,7 +67,7 @@ Sur chaque planche complète, inscrire le nom français de chaque espèce direct
 
 Lot 4 : planche validée par Jean-Marc. Six WebP individuels détourés, vérifiés sur fond clair et sombre puis intégrés au catalogue, aux fiches et au cache hors connexion le 4 décembre 2026 : Bécassine des marais, Héron pourpré, Blongios nain, Butor étoilé, Râle d’eau et Coucou gris.
 
-Lot 5 : planche validée par Jean-Marc. Six WebP individuels détourés et vérifiés sur fond clair et sombre, prêts à intégrer : Grèbe castagneux, Bouscarle de Cetti, Gallinule poule-d’eau, Bihoreau gris, Marouette ponctuée et Aigrette garzette.
+Lot 5 : planche validée par Jean-Marc. Six WebP individuels détourés et vérifiés sur fond clair et sombre, intégrés au catalogue, aux fiches et au cache hors connexion : Grèbe castagneux, Bouscarle de Cetti, Gallinule poule-d’eau, Bihoreau gris, Marouette ponctuée et Aigrette garzette.
 
 ## Feuille de route
 
