@@ -60,7 +60,7 @@ Interface 4/4 ; présentation carnet 8/8 ; classement et tri 10/10 ; filtres 16/
 ## Alpha 3 — illustrations
 Six illustrations déjà intégrées selon historique : Martin-pêcheur, Grande Aigrette, Héron cendré, Gorgebleue à miroir, Grèbe huppé, Phragmite des joncs. Lot 1 validé : Bruant des roseaux, Verdier d’Europe, Rossignol philomèle, Étourneau sansonnet, Fauvette des jardins, Pouillot fitis. Lot 2 validé le 4 décembre 2026 : Hirondelle de rivage, Hirondelle rustique, Hirondelle de fenêtre, Martinet noir, Locustelle luscinioïde, Rousserolle turdoïde. Lot 3 validé le 4 décembre 2026 : Rousserolle effarvatte, Panure à moustaches, Rémiz penduline, Buse variable, Busard Saint-Martin, Busard des roseaux. Total 24/42 produites ou existantes, 24 validées, 6 intégrées, 18 à produire. Nettoyage, découpage, WebP et intégration des nouveaux lots à faire. Synchronisation de la branche alpha 3 avec main à vérifier.
 
-À chaque production ou retouche d’illustrations, proposer dans le même message un lien de téléchargement vers les fichiers réalisés. Fournir le lien de la planche pour la validation, puis celui de l’archive lorsque les illustrations individuelles sont préparées.
+À chaque production ou retouche d’illustrations, proposer dans le même message un lien de téléchargement vers les fichiers réalisés. Fournir le lien de la planche pour la validation. Dès que Jean-Marc valide une planche, préparer et mettre à disposition au téléchargement un fichier WebP individuel sans légende pour chaque illustration du lot, sans attendre de demande supplémentaire. Fournir les liens par espèce et, si une archive est préparée, le lien du lot complet.
 
 Sur chaque planche complète, inscrire le nom français de chaque espèce directement sous son illustration.
 
