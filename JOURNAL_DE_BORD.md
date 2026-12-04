@@ -43,6 +43,7 @@ U = proposition utilisateur ; A = proposition assistant ; C = décision commune 
 | U-14 | Utilisateur | Retour après observation depuis fiche oiseau vers contexte initial | alpha 2 | À vérifier spécifiquement |
 | U-15 | Utilisateur | Uniformiser tuiles et pictogrammes | 2.7.5 | Validée selon historique |
 | U-16 | Utilisateur | Journal de bord dans projet et GitHub, actualisé après fusion | documentation | Retenue |
+| U-17 | Utilisateur | Lien HTTPS de chaque version candidate et validation Android avant fusion | Procédure de livraison | Retenue |
 | A-01 | Assistant | Compteur de filtres actifs | alpha 2.2 | Validée |
 | A-02 | Assistant | Étiquettes de critères supprimables individuellement | alpha 2.2 | Validée |
 | A-03 | Assistant | Mémoriser mode de classement | alpha 2.2 | Validée |
@@ -68,6 +69,15 @@ Sur chaque planche complète, inscrire le nom français de chaque espèce direct
 Alpha 3 : illustrations ; alpha 4 : enrichissement lieux ; alpha 5 : cartes hors connexion ; bêta : préparation des sorties ; finale : stabilisation. Les priorités peuvent évoluer.
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
+## Prévisualisation HTTPS avant fusion
+
+Depuis le 4 décembre 2026, chaque version proposée à Jean-Marc pour vérification doit disposer d’un lien HTTPS ouvrable directement dans Chrome sur Android. La prévisualisation est déployée depuis le commit exact de la branche candidate, sur une origine distincte de l’application publique afin d’isoler le carnet, les réglages et les caches hors connexion.
+
+1. Vérifier que le lien ouvre la bonne version et que les ressources de la PWA sont disponibles.
+2. Transmettre le lien, la version, le commit et les points à vérifier. Pour tester le hors connexion, ouvrir d’abord l’application en ligne, puis la recharger en mode avion.
+3. Attendre la validation explicite de Jean-Marc avant toute fusion. Si le code change après le test, fournir une prévisualisation du nouveau commit et demander de valider les changements.
+4. Consigner le lien, le commit testé et le résultat dans ce journal.
+
 ## Références
 - Application : https://jchamplong.github.io/regards-des-roselieres/
 - PR alpha 2.1 : https://github.com/jchamplong/regards-des-roselieres/pull/10
