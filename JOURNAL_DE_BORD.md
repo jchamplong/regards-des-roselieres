@@ -65,6 +65,8 @@ Six illustrations déjà intégrées selon historique : Martin-pêcheur, Grande 
 
 Sur chaque planche complète, inscrire le nom français de chaque espèce directement sous son illustration.
 
+Lot 4 : planche validée par Jean-Marc. Six WebP individuels détourés, vérifiés sur fond clair et sombre et prêts à intégrer : Bécassine des marais, Héron pourpré, Blongios nain, Butor étoilé, Râle d’eau et Coucou gris.
+
 ## Feuille de route
 Alpha 3 : illustrations ; alpha 4 : enrichissement lieux ; alpha 5 : cartes hors connexion ; bêta : préparation des sorties ; finale : stabilisation. Les priorités peuvent évoluer.
 ## Procédure de maintenance
