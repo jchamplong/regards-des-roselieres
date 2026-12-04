@@ -62,6 +62,8 @@ Six illustrations déjà intégrées selon historique : Martin-pêcheur, Grande 
 
 À chaque production ou retouche d’illustrations, proposer dans le même message un lien de téléchargement vers les fichiers réalisés. Fournir le lien de la planche pour la validation, puis celui de l’archive lorsque les illustrations individuelles sont préparées.
 
+Sur chaque planche complète, inscrire le nom français de chaque espèce directement sous son illustration.
+
 ## Feuille de route
 Alpha 3 : illustrations ; alpha 4 : enrichissement lieux ; alpha 5 : cartes hors connexion ; bêta : préparation des sorties ; finale : stabilisation. Les priorités peuvent évoluer.
 ## Procédure de maintenance
