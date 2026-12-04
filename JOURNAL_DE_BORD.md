@@ -69,6 +69,17 @@ Lot 4 : planche validée par Jean-Marc. Six WebP individuels détourés, vérifi
 
 ## Feuille de route
 Alpha 3 : illustrations ; alpha 4 : enrichissement lieux ; alpha 5 : cartes hors connexion ; bêta : préparation des sorties ; finale : stabilisation. Les priorités peuvent évoluer.
+## Après la V2.8 — comptes et partage des observations
+
+Chantier de cadrage proposé par Jean-Marc. Objectif : distribuer l’application à d’autres observateurs, leur permettre de créer un compte et de choisir les données qu’ils partagent.
+
+- Distribuer d’abord la PWA via un lien HTTPS et l’installation depuis le navigateur. Étudier une distribution en boutique selon les besoins du pilote.
+- Conserver la saisie terrain hors connexion et le carnet privé par défaut. Prévoir l’import volontaire des données existantes depuis une sauvegarde JSON et la synchronisation à la reconnexion, avec gestion des doublons, des conflits et des suppressions.
+- Tester le partage d’observations choisies en lecture seule avec un petit groupe sur invitation. Définir les champs visibles, le retrait du partage et le traitement des coordonnées sensibles, des notes et des photos, y compris les métadonnées GPS des images.
+- Évaluer un service hébergé pour les comptes, la base et les photos. Vérifier les droits d’accès côté serveur et prévoir l’export et la suppression du compte avant ouverture élargie.
+
+Premier jalon proposé : deux comptes de test, une observation créée hors ligne, synchronisée au retour du réseau puis partagée et retirée. Le choix du fournisseur et le calendrier restent à cadrer.
+
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
 ## Prévisualisation HTTPS avant fusion
