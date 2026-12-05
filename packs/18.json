@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "18",
+  "department": "Cher",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Marais boisé du Val d’Auron",
+        "Cher",
+        47.042253,
+        2.404246,
+        "Marais"
+      ],
+      "info": {
+        "description": "Espace naturel sensible entre Bourges et Plaimpied-Givaudins, à proximité du lac du Val d’Auron.",
+        "access": "Se reporter au plan du Département du Cher pour rejoindre le cheminement de découverte du marais.",
+        "rules": "Suivre le cheminement et les consignes affichées.",
+        "notes": "Depuis le parcours, observer les lisières du marais et les ouvertures sur l’eau.",
+        "sources": [
+          [
+            "https://www.departement18.fr/IMG/pdf/05_marais_val_dauron_.pdf",
+            "Département du Cher"
+          ],
+          [
+            "https://www.ville-bourges.eu/site/marais-boise-val-auron",
+            "Ville de Bourges"
+          ]
+        ]
+      }
+    }
+  ]
+}

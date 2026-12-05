@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "id": "38",
+  "department": "Isère",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Étang de Haute-Jarrie",
+        "Isère",
+        45.12,
+        5.76,
+        "Étang"
+      ],
+      "info": {
+        "description": "Réserve naturelle régionale autour d’un étang et de sa roselière, au sud de Grenoble.",
+        "parking": "Deux parkings sont indiqués sur le plan de visite, depuis la route du Plâtre.",
+        "access": "Un sentier d’interprétation et un observatoire permettent de découvrir l’étang.",
+        "rules": "La pêche est interdite. Respecter les cheminements et les consignes de la réserve.",
+        "notes": "L’observatoire offre un point fixe pour attendre les oiseaux en bordure de roselière.",
+        "sources": [
+          [
+            "https://rnr-drac-jarrie.fr/rnr-etang-de-haute-jarrie/visite-rnr-etang-de-haute-jarrie/",
+            "rnr-drac-jarrie.fr"
+          ],
+          [
+            "https://www.ville-jarrie.fr/chimie-nature/nature-et-biodiversite/reserve-naturelle-regionale/",
+            "ville-jarrie.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang de Saint-Bonnet",
+        "Isère",
+        45.62,
+        5.15,
+        "Étang"
+      ],
+      "info": {
+        "description": "Réserve naturelle régionale avec un étang, une digue ancienne et un observatoire.",
+        "parking": "Départ indiqué au parking du stade de la Prairie.",
+        "access": "Le circuit de découverte de l’étang prend environ une heure.",
+        "rules": "Des secteurs sont exclus de la circulation du public : suivre le circuit et la signalisation sur place.",
+        "notes": "Depuis l’observatoire, balayer les rives et les trouées dans la végétation pour repérer les hérons.",
+        "sources": [
+          [
+            "https://www.alpes-isere.com/sit/reserve-naturelle-regionale-de-saint-bonnet-64297/",
+            "alpes-isere.com"
+          ],
+          [
+            "https://aida.ineris.fr/sites/aida/files/gesdoc/89546/Delib%C3%83%C2%A9ration%20Classement_RNR%20Etang%20de%20Saint%20Bonnet.pdf#page=22",
+            "aida.ineris.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Île de la Platière",
+        "Isère",
+        45.37,
+        4.78,
+        "Marais"
+      ],
+      "info": {
+        "description": "Le Rhône, ses bras secondaires, les boisements et les prairies alluviales composent le paysage de la réserve et du méandre des Oves.",
+        "parking": "Choisir le point de départ sur le plan du CEN Isère selon la balade retenue.",
+        "access": "Plusieurs parcours sont décrits par le gestionnaire. Pour celui qui emprunte le bac à chaînes, vérifier sa disponibilité, qui dépend du débit.",
+        "rules": "Rester sur les sentiers. Se reporter au règlement et aux consignes propres à chaque parcours.",
+        "notes": "Depuis les cheminements autorisés, privilégier les ouvertures sur les bras du Rhône et les lisières.",
+        "sources": [
+          [
+            "https://www.cen-isere.org/platiere-visite/",
+            "cen-isere.org"
+          ],
+          [
+            "https://www.cen-isere.org/2021/02/reglementation-rnip/",
+            "cen-isere.org"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang du Grand-Lemps",
+        "Isère",
+        45.4,
+        5.44,
+        "Marais"
+      ],
+      "info": {
+        "description": "Tourbière de fond de vallon sur les communes de Châbons et du Grand-Lemps.",
+        "parking": "",
+        "access": "Le Jardin de Tourbières, au nord de la réserve, est le secteur aménagé pour la découverte.",
+        "rules": "Utiliser l’espace ouvert au public et respecter le balisage de la réserve.",
+        "notes": "Chercher les vues sur les transitions entre eau, végétation basse et lisières depuis le parcours.",
+        "sources": [
+          [
+            "https://www.isere.fr/ens/tourbiere-du-grand-lemps",
+            "isere.fr"
+          ],
+          [
+            "https://www.legrandlemps.fr/tourisme/tourisme/je-bouge/balade-a-la-tourbiere/",
+            "legrandlemps.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac de Paladru",
+        "Isère",
+        45.46,
+        5.53,
+        "Lac"
+      ],
+      "info": {
+        "description": "Lac bordé au nord par les marais de la Véronnière et du Courbon.",
+        "parking": "",
+        "access": "Le chemin des marais propose un parcours d’environ 1 km. Le Bois d’Amour offre d’autres vues sur le lac.",
+        "rules": "Dans l’espace naturel sensible, suivre le chemin aménagé.",
+        "notes": "Alterner les ouvertures sur le marais et les points de vue du Bois d’Amour.",
+        "sources": [
+          [
+            "https://tourisme.paysvoironnais.com/incontournables/le-lac-de-paladru/",
+            "tourisme.paysvoironnais.com"
+          ],
+          [
+            "https://www.alpes-isere.com/sit/chemin-des-marais-de-la-veronniere-et-du-courbon-782287/",
+            "alpes-isere.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étangs de Mépieu",
+        "Isère",
+        45.73,
+        5.52,
+        "Étang"
+      ],
+      "info": {
+        "description": "Ensemble d’étangs protégés dans une réserve naturelle régionale.",
+        "parking": "Le plan de gestion signale un parking près de l’étang Barral.",
+        "access": "Suivre les sentiers ouverts et utiliser les points d’observation aménagés.",
+        "rules": "Dans la réserve, la circulation des visiteurs est limitée aux sentiers et points aménagés, à pied.",
+        "notes": "Utiliser les points autorisés pour observer les bordures d’étang.",
+        "sources": [
+          [
+            "https://static.apidae-tourisme.com/filestore/objets-touristiques/documents/21/227/33284885/reglement-RNR-Mepieu.pdf#page=1",
+            "static.apidae-tourisme.com"
+          ],
+          [
+            "https://loparvi.fr/wp-content/uploads/2023/01/PG-RNR-Mepieu-2023-2032-Partie-1-Diagnostic.pdf#page=193",
+            "loparvi.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Marais de Montfort",
+        "Isère",
+        45.28,
+        5.9,
+        "Marais"
+      ],
+      "info": {
+        "description": "À Crolles, le marais de Montfort réunit mares, saules et végétation humide.",
+        "parking": "",
+        "access": "Le sentier de découverte traverse plusieurs milieux humides.",
+        "rules": "Suivre le balisage et respecter les consignes de l’espace naturel sensible.",
+        "notes": "Depuis le sentier, privilégier les vues sur les mares et les lisières.",
+        "sources": [
+          [
+            "https://www.alpes-isere.com/sit/espace-naturel-sensible-du-marais-de-montfort-103416/",
+            "alpes-isere.com"
+          ],
+          [
+            "https://www.cen-isere.org/wp-content/uploads/2015/04/Marais-Montfort-pg.pdf#page=110",
+            "cen-isere.org"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac de Monteynard",
+        "Isère",
+        44.91,
+        5.68,
+        "Lac"
+      ],
+      "info": {
+        "description": "Lac de barrage du Drac aux rives contrastées.",
+        "parking": "Plusieurs parkings desservent la base nautique de Treffort. Leur localisation figure sur la fiche du Trièves.",
+        "access": "Pour une première visite, rejoindre les abords publics de la base nautique ou consulter le parcours des passerelles.",
+        "rules": "Vérifier les consignes et fermetures éventuelles sur les itinéraires choisis.",
+        "notes": "Repérer les secteurs tranquilles depuis les cheminements de rive et privilégier une focale longue.",
+        "sources": [
+          [
+            "https://www.trieves-vercors.fr/activites/activites-nautiques-lac-monteynard/",
+            "trieves-vercors.fr"
+          ],
+          [
+            "https://www.alpes-isere.com/patrimoine-naturel/lac-de-monteynard-4765276/",
+            "alpes-isere.com"
+          ]
+        ]
+      }
+    }
+  ]
+}

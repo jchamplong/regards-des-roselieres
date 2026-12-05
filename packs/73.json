@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "id": "73",
+  "department": "Savoie",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Lac du Bourget",
+        "Savoie",
+        45.73,
+        5.88,
+        "Lac"
+      ],
+      "info": {
+        "description": "Pour la photo d’oiseaux d’eau, le domaine de Buttet constitue un point de visite au sud du lac.",
+        "parking": "Rejoindre le secteur du château de Thomas II au Bourget-du-Lac.",
+        "access": "Suivre le parcours piéton vers l’observatoire de l’étang des Aigrettes.",
+        "rules": "Utiliser les accès aménagés et suivre les consignes du site protégé.",
+        "notes": "À l’observatoire, alterner cadrage sur l’eau et sur les bordures de végétation.",
+        "sources": [
+          [
+            "https://www.aixlesbains-rivieradesalpes.com/patrimoine-naturel/observatoire-de-letang-des-aigrettes-le-bourget-du-lac/",
+            "aixlesbains-rivieradesalpes.com"
+          ],
+          [
+            "https://www.reperesdecrues.developpement-durable.gouv.fr/export/908607/repere#page=1",
+            "reperesdecrues.developpement-durable.gouv.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Chautagne",
+        "Savoie",
+        45.82,
+        5.84,
+        "Marais"
+      ],
+      "info": {
+        "description": "À Chindrieux, le CEN Savoie a restauré des prairies humides en agissant notamment sur le drainage.",
+        "parking": "",
+        "access": "Pour la zone restaurée, demander au CEN quels cheminements sont ouverts à la visite.",
+        "rules": "Rester sur les voies ouvertes au public et respecter les parcelles agricoles.",
+        "notes": "Depuis un accès public, rechercher les lisières de prairies avec des jumelles ou un téléobjectif.",
+        "sources": [
+          [
+            "https://www.cen-savoie.org/chantiers-de-renaturation/restauration-marais-chautagne/",
+            "cen-savoie.org"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Domaine de Buttet",
+        "Savoie",
+        45.64,
+        5.86,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Au sud du lac du Bourget, les prairies humides et les roselières prolongent les herbiers du littoral.",
+        "parking": "Parking près du château de Thomas II.",
+        "access": "Suivre le chemin vers l’observatoire des Aigrettes depuis les abords du château.",
+        "rules": "Observer depuis les aménagements ouverts au public.",
+        "notes": "À l’observatoire, cadrer les bordures de végétation et les zones d’eau libre.",
+        "sources": [
+          [
+            "https://m.conservatoire-du-littoral.fr/siteLittoralMobile/240/66-domaine-de-buttet-73_savoie.htm",
+            "m.conservatoire-du-littoral.fr"
+          ],
+          [
+            "https://www.oiseau-libre.net/Oiseaux/Observation/Spots/Buttet.html",
+            "oiseau-libre.net"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac de Saint-André",
+        "Savoie",
+        45.5,
+        5.99,
+        "Lac"
+      ],
+      "info": {
+        "description": "Petit lac protégé au pied du Granier.",
+        "parking": "",
+        "access": "Un sentier permet de découvrir les berges et leurs pontons.",
+        "rules": "Respecter le zonage indiqué autour du lac.",
+        "notes": "Depuis les pontons accessibles, chercher les ouvertures sur l’eau.",
+        "sources": [
+          [
+            "https://porte-de-savoie.fr/vie-locale/espaces-naturels-et-plans-deau/",
+            "porte-de-savoie.fr"
+          ],
+          [
+            "https://www.chartreuse-tourisme.com/destination/les-lacs/lac-de-saint-andre/",
+            "chartreuse-tourisme.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac d’Aiguebelette",
+        "Savoie",
+        45.55,
+        5.8,
+        "Lac"
+      ],
+      "info": {
+        "description": "Lac classé en réserve naturelle régionale.",
+        "parking": "",
+        "access": "La promenade de la Rive sauvage permet de longer une partie des berges depuis le secteur de la Maison du Lac.",
+        "rules": "Se reporter à la réglementation de la réserve.",
+        "notes": "Depuis la promenade, choisir les trouées qui donnent une vue sur l’eau.",
+        "sources": [
+          [
+            "https://outdoor-lac-aiguebelette.com/fr/parcours/311422",
+            "outdoor-lac-aiguebelette.com"
+          ],
+          [
+            "https://outdoor-lac-aiguebelette.com/fr/parcours/308453",
+            "outdoor-lac-aiguebelette.com"
+          ]
+        ]
+      }
+    }
+  ]
+}
