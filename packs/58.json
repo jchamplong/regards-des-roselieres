@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "58",
+  "department": "Nièvre",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Étangs de Baye et de Vaux",
+        "Nièvre",
+        47.160486,
+        3.620449,
+        "Étang"
+      ],
+      "info": {
+        "description": "Deux étangs reliés au canal du Nivernais, avec des berges boisées et des parcours d’interprétation.",
+        "parking": "Le Département indique un parking au pied de la grande digue et un autre près du hameau de Vaux sur la RD135.",
+        "access": "Le parcours du Martin-pêcheur part de la grande digue et celui du Héron cendré du secteur du hameau de Vaux.",
+        "rules": "Le Département signale la fermeture du sentier de la Libellule jusqu’à nouvel ordre. Vérifier la page de visite avant de partir.",
+        "notes": "Les parcours du Héron cendré et du Martin-pêcheur donnent accès à un observatoire.",
+        "sources": [
+          [
+            "https://nievre.fr/cadre-de-vie/environnement/patrimoine-naturel/les-espaces-naturels-sensibles-ens/les-etangs-de-baye-et-de-vaux-a-la-collancelle-et-vitry-lache/",
+            "Département de la Nièvre"
+          ],
+          [
+            "https://www.outdooractive.com/fr/poi/bourgogne/les-etangs-de-vaux-et-baye/67475661/",
+            "Nièvre Tourisme"
+          ]
+        ]
+      }
+    }
+  ]
+}

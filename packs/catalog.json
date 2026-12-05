@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "id": "18",
+      "department": "Cher",
+      "version": 1,
+      "count": 1,
+      "bytes": 984
+    },
+    {
+      "id": "38",
+      "department": "Isère",
+      "version": 1,
+      "count": 8,
+      "bytes": 8145
+    },
+    {
+      "id": "58",
+      "department": "Nièvre",
+      "version": 1,
+      "count": 1,
+      "bytes": 1356
+    },
+    {
+      "id": "73",
+      "department": "Savoie",
+      "version": 1,
+      "count": 5,
+      "bytes": 4623
+    },
+    {
+      "id": "74",
+      "department": "Haute-Savoie",
+      "version": 1,
+      "count": 6,
+      "bytes": 6317
+    },
+    {
+      "id": "01",
+      "department": "Ain",
+      "version": 1,
+      "count": 6,
+      "bytes": 6151
+    }
+  ]
+}

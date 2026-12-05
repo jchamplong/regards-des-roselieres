@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "id": "74",
+  "department": "Haute-Savoie",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Bout du lac d’Annecy",
+        "Haute-Savoie",
+        45.79,
+        6.22,
+        "Roselière"
+      ],
+      "info": {
+        "description": "À l’extrémité sud du lac, l’Eau Morte et l’Ire traversent des roselières, des prairies et des bois humides.",
+        "parking": "Parking principal de la réserve, route de la Vieille Église à Doussard.",
+        "access": "Le sentier de découverte mène vers les rives du lac et la tour de Beauvivier.",
+        "rules": "Des dégâts de crue ont été signalés le 26 novembre 2026. Vérifier l’état du sentier auprès de l’office de tourisme avant de partir.",
+        "notes": "Lorsque le parcours est praticable, repérer les ouvertures sur le lac depuis les aménagements de visite.",
+        "sources": [
+          [
+            "https://www.sources-lac-annecy.com/itineraire/bout-du-lac-dannecy-la-reserve-naturelle/",
+            "sources-lac-annecy.com"
+          ],
+          [
+            "https://www.cen-haute-savoie.org/reserves-naturelles/bout-du-lac-annecy/",
+            "cen-haute-savoie.org"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Delta de la Dranse",
+        "Haute-Savoie",
+        46.4,
+        6.52,
+        "Lac"
+      ],
+      "info": {
+        "description": "À l’embouchure de la Dranse, les dépôts de galets et les zones riveraines forment une mosaïque de milieux au bord du Léman.",
+        "parking": "Parking de la réserve côté Publier, départ de l’itinéraire de découverte.",
+        "access": "Suivre le sentier balisé côté Publier ; l’itinéraire est détaillé dans la fiche de randonnée.",
+        "rules": "Vérifier le plan de visite et les fermetures de secteurs auprès du gestionnaire avant le départ.",
+        "notes": "Depuis le sentier ouvert, chercher les vues sur le Léman et les zones de galets sans s’approcher des bancs occupés.",
+        "sources": [
+          [
+            "https://www.lofficiel.net/itineraire-pedestre-delta-de-la-dranse-une-histoire-au-fil-de-l-eau_8_26953.aspx",
+            "lofficiel.net"
+          ],
+          [
+            "https://www.cen-haute-savoie.org/wp-content/uploads/2025/12/arp_ddt2025_0775_rnndd_fermeturesecteur_v2.pdf",
+            "cen-haute-savoie.org"
+          ],
+          [
+            "https://www.cen-haute-savoie.org/sites/ecrins-parcnational.com/files/files/Delta%20de%20la%20dranse/ASTERS_RN-Dranse_2017-min.pdf#page=1",
+            "cen-haute-savoie.org"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Domaine de Guidou",
+        "Haute-Savoie",
+        46.34,
+        6.37,
+        "Marais"
+      ],
+      "info": {
+        "description": "À Sciez, les prairies humides, les roselières terrestres et les boisements composent ce site Natura 2000.",
+        "parking": "",
+        "access": "Consulter la fiche de la LPO et le balisage local pour choisir les accès publics.",
+        "rules": "Respecter les secteurs fermés et rester sur les voies ouvertes.",
+        "notes": "Depuis les accès autorisés, observer les lisières de prairies à distance.",
+        "sources": [
+          [
+            "https://www.thonon-leman-tourisme.com/patrimoine-naturel/domaine-de-guidou/",
+            "thonon-leman-tourisme.com"
+          ],
+          [
+            "https://auvergne-rhone-alpes.lpo.fr/espaces-naturels/domaine-de-guidou/",
+            "auvergne-rhone-alpes.lpo.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac de Machilly",
+        "Haute-Savoie",
+        46.25,
+        6.33,
+        "Lac"
+      ],
+      "info": {
+        "description": "Retenue artificielle entourée d’espaces verts entre Léman et Vallée Verte.",
+        "parking": "Parking au sud du lac.",
+        "access": "Emprunter la promenade qui fait le tour du plan d’eau.",
+        "rules": "La commune demande de tenir les chiens en laisse.",
+        "notes": "Repérer les oiseaux depuis le chemin et cadrer les berges opposées.",
+        "sources": [
+          [
+            "https://www.intramuros.org/machilly/decouvrir/16164",
+            "intramuros.org"
+          ],
+          [
+            "https://www.ledauphine.com/culture-loisirs/2026/09/28/du-lac-au-sommet-des-voirons-des-sentiers-pour-tous-les-niveaux",
+            "ledauphine.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Marais de Poisy",
+        "Haute-Savoie",
+        45.92,
+        6.06,
+        "Marais"
+      ],
+      "info": {
+        "description": "Un sentier de découverte traverse les abords du marais de Poisy.",
+        "parking": "Parking signalé près du départ, secteur de la route de Macully.",
+        "access": "Compter environ 1,5 km pour le parcours de découverte.",
+        "rules": "Suivre le sentier et les consignes affichées.",
+        "notes": "Attendre aux endroits où la végétation s’ouvre sur le marais.",
+        "sources": [
+          [
+            "https://www.lac-annecy.com/parcours-sentier-thematique/marais-de-poisy-poisy/",
+            "lac-annecy.com"
+          ],
+          [
+            "https://hautesavoiemontblanc-tourisme.com/offres/marais-de-poisy-poisy-fr-5868851/",
+            "hautesavoiemontblanc-tourisme.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étangs de Crosagny",
+        "Haute-Savoie",
+        45.81,
+        5.96,
+        "Étang"
+      ],
+      "info": {
+        "description": "Étang classé espace naturel sensible, associé à un ancien moulin.",
+        "parking": "Stationnement à proximité, selon la fiche de visite.",
+        "access": "Le sentier de découverte longe la rive ouest. Un observatoire est prévu pour les visiteurs.",
+        "rules": "Rester sur le parcours aménagé.",
+        "notes": "Depuis l’observatoire, cadrer les interfaces entre végétation et eau libre.",
+        "sources": [
+          [
+            "https://www.rumilly-tourisme.com/sites-naturels/etangs-de-crosagny/",
+            "rumilly-tourisme.com"
+          ],
+          [
+            "https://patrimoines.savoie.fr/web/400_DBEvenement/etangs-de-crosagny",
+            "patrimoines.savoie.fr"
+          ]
+        ]
+      }
+    }
+  ]
+}

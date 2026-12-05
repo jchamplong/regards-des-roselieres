@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "id": "01",
+  "department": "Ain",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Marais de Lavours",
+        "Ain",
+        45.83,
+        5.75,
+        "Marais"
+      ],
+      "info": {
+        "description": "Prairies humides et marais au pied du Grand Colombier.",
+        "parking": "Parkings à l’entrée du hameau d’Aignoz, à Ceyzérieu. Places PMR près du départ.",
+        "access": "Depuis la Maison du Marais, prévoir environ 1 h 30 pour le parcours sur pilotis.",
+        "rules": "Chiens interdits, même tenus en laisse. Le parcours peut fermer en cas d’inondation.",
+        "notes": "Les deux observatoires permettent de cadrer les lisières et les vues ouvertes du marais.",
+        "sources": [
+          [
+            "https://www.reserve-lavours.com/decouvrir-le-marais/le-sentier-sur-pilotis/",
+            "reserve-lavours.com"
+          ],
+          [
+            "https://www.bugeysud-tourisme.fr/decouvrir/les-incontournables/le-marais-de-lavours/",
+            "bugeysud-tourisme.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Dombes (Villars-les-Dombes)",
+        "Ain",
+        46,
+        5.03,
+        "Étang"
+      ],
+      "info": {
+        "description": "Paysage d’étangs piscicoles fréquentés par les oiseaux d’eau en halte migratoire et en période de reproduction.",
+        "parking": "Pour Chapelier, rejoindre le départ du sentier depuis Versailleux en direction de Villars par la D904.",
+        "access": "Deux options : l’observatoire du Turlet à Villars ou le sentier de la berge ouest de Chapelier à Versailleux.",
+        "rules": "Utiliser les cheminements de visite et respecter la signalisation autour des étangs.",
+        "notes": "À Chapelier, les deux observatoires donnent des angles différents sur l’eau et la végétation de bordure.",
+        "sources": [
+          [
+            "https://www.dombes-tourisme.com/offres/observatoire-de-letang-turlet-villars-les-dombes-fr-2921938/",
+            "dombes-tourisme.com"
+          ],
+          [
+            "https://patrimoines.ain.fr/n/etang-du-chapelier-a-versailleux/n%3A1135",
+            "patrimoines.ain.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Marais de l’Étournel",
+        "Ain",
+        46.15,
+        5.95,
+        "Marais"
+      ],
+      "info": {
+        "description": "Au bord du Rhône, les anciennes gravières, les roselières et les boisements accueillent les oiseaux en migration et en hiver.",
+        "parking": "Rejoindre le départ indiqué sur la fiche d’itinéraire du Pays de Gex, côté Pougny.",
+        "access": "Un sentier aménagé permet de découvrir cet espace naturel sensible.",
+        "rules": "Suivre le balisage et vérifier les consignes affichées au départ.",
+        "notes": "Observer les oiseaux d’eau depuis le cheminement et balayer les lisières au téléobjectif.",
+        "sources": [
+          [
+            "https://www.paysdegex-montsjura.com/itineraires/le-marais-de-letournel/",
+            "paysdegex-montsjura.com"
+          ],
+          [
+            "https://www.ain-tourisme.com/offres/marais-de-letournel-ens-de-lain-pougny-fr-5410951/",
+            "ain-tourisme.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Grand Étang de Birieux",
+        "Ain",
+        45.94,
+        5.04,
+        "Étang"
+      ],
+      "info": {
+        "description": "Grand étang dombiste géré par l’Office français de la biodiversité.",
+        "parking": "",
+        "access": "Pour l’observation, rejoindre l’aménagement indiqué par Dombes Tourisme.",
+        "rules": "Respecter les limites d’accès et les consignes du gestionnaire.",
+        "notes": "Privilégier l’observatoire pour suivre les oiseaux d’eau au téléobjectif.",
+        "sources": [
+          [
+            "https://www.dombes-tourisme.com/decouvrir-lessentiel/la-dombes-terre-detangs/les-etangs-ens/etang-du-grand-birieux/",
+            "dombes-tourisme.com"
+          ],
+          [
+            "https://ofb.gouv.fr/le-domaine-de-etang-du-grand-birieux",
+            "ofb.gouv.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac de Nantua",
+        "Ain",
+        46.15,
+        5.59,
+        "Lac"
+      ],
+      "info": {
+        "description": "Espace naturel sensible entre Nantua et Montréal-la-Cluse.",
+        "parking": "Parkings côté Nantua et au Pré Cadgène, à Montréal-la-Cluse.",
+        "access": "Utiliser les accès publics aux berges indiqués par les communes et l’office de tourisme.",
+        "rules": "Consulter la signalisation locale pour les usages autorisés.",
+        "notes": "Les berges publiques permettent de choisir un angle sur l’eau selon la lumière.",
+        "sources": [
+          [
+            "https://www.nantua.fr/decouvrir/patrimoine-et-histoire/lac-de-nantua/",
+            "nantua.fr"
+          ],
+          [
+            "https://www.terrevalserhone-tourisme.fr/fiches/Nantua/Espaces-Naturels-Sensibles/Lac-de-Nantua/181584/",
+            "terrevalserhone-tourisme.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac de Sylans",
+        "Ain",
+        46.16,
+        5.66,
+        "Lac"
+      ],
+      "info": {
+        "description": "Un éboulement est à l’origine de ce lac classé espace naturel sensible.",
+        "parking": "Parking signalé près du site des anciennes glacières.",
+        "access": "Le sentier des glacières retrace l’histoire de l’exploitation de la glace.",
+        "rules": "Respecter la signalisation du site et rester sur les accès aménagés.",
+        "notes": "Depuis les espaces ouverts à la visite, observer les zones calmes de la rive.",
+        "sources": [
+          [
+            "https://www.hautbugey-tourisme.com/patrimoine-naturel/lac-de-sylans/",
+            "hautbugey-tourisme.com"
+          ],
+          [
+            "https://www.mairie-farges.fr/composants/uploads/2023/03/carte_dep_ain_2023_864x410_bat.pdf#page=2",
+            "mairie-farges.fr"
+          ]
+        ]
+      }
+    }
+  ]
+}
