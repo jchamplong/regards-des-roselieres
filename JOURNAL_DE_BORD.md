@@ -75,13 +75,17 @@ Lot 5 : planche validée par Jean-Marc. Six WebP individuels détourés et véri
 |---|---|---|
 | V2.8 alpha 2.2 · Carnet | Validée | 63 tests Android sur 63 réussis. Base de référence pour les tests de non-régression. |
 | V2.8 alpha 3 · Illustrations | Publiée, travail graphique en cours | 30 espèces sur 42 illustrées. Consigner le contrôle Android du lot 4 et du cadrage harmonisé, puis produire et intégrer les deux derniers lots. Ce travail peut avancer en parallèle de l’alpha 4. |
-| V2.8 alpha 4 · Lieux | Prochain chantier fonctionnel | Enrichir les fiches et vérifier sur Android les positions, les miniatures et la lisibilité en thème sombre. |
+| V2.8 alpha 4.1 · Lieux et packs département | Publiée, validation Android en attente | 25 fiches de lieux enrichies, six packs disponibles, dont le Cher et la Nièvre. Vérifier les fiches, la gestion des packs, le hors connexion et la conservation des données personnelles. |
 | V2.8 alpha 5 · Cartes | Planifiée | Évaluer les sources cartographiques autorisées et tester le téléchargement puis la consultation hors connexion par département. |
 | V2.8 bêta · Préparation des sorties | Planifiée | Intégrer la saisonnalité, la météo et les observations récentes dans le parcours de préparation. |
 | V2.8 finale · Stabilisation | Planifiée | Vérifier les parcours sur Android, la saisie hors connexion et la sauvegarde/restauration avant de stabiliser la version. |
 | Après la V2.8 · Distribution, comptes et partage | À cadrer | Pilote sur invitation. Valider successivement l’installation via un lien HTTPS, le carnet privé synchronisé et le partage avec retrait d’accès. |
 
 Pour les prochaines versions candidates, mettre en service la prévisualisation HTTPS sur une adresse distincte de l’application publique. Elle servira aux tests Android avant fusion.
+## Publication de l’alpha 4.1
+
+Le 5 décembre 2026, à la demande de Jean-Marc, la [PR nº 13](https://github.com/jchamplong/regards-des-roselieres/pull/13) a été fusionnée (`7114821`) pour permettre les essais sur le site public. [Déploiement GitHub Pages réussi](https://github.com/jchamplong/regards-des-roselieres/actions/runs/47526809676). Validation Android en attente.
+
 ## Après la V2.8 — comptes et partage des observations
 
 Chantier de cadrage proposé par Jean-Marc. Objectif : distribuer l’application à d’autres observateurs, leur permettre de créer un compte et de choisir les données qu’ils partagent.
