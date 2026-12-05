@@ -401,7 +401,7 @@ function placePosition(s,d){
   const label=Array.isArray(d.xy)?'Position ajustée': 'Repère indicatif';
   return label+' · '+s[2].toFixed(5)+', '+s[3].toFixed(5);
 }
-function showPlace(i){let s=allSites()[i],d=siteDetails[siteKey(s)]||{},photo=sitePhotos[siteKey(s)];let dlg=placeDialog(`<h2>${esc(s[0])}</h2>${photo?`<img class="place-cover" src="${esc(photo)}" alt="Photo personnelle du lieu">`:''}<p>${esc(s[1])} · ${esc(s[4])}</p><p>${esc(d.description||'Présentation à documenter')}</p>${[['parking','Parking'],['access','Accès et sentiers'],['rules','Restrictions'],['notes','Notes photographiques']].map(([k,l])=>`<h3>${l}</h3><p>${esc(d[k]||'Non renseigné')}</p>`).join('')}<h3>Carte locale</h3><p class="muted">${placePosition(s,d)}</p><div id="localGeo" style="height:260px"></div><div class="map-tools"><button onclick="locateLocal()">◎ Ma position</button><button onclick="adjustLocal(${i})">✎ Ajuster le lieu</button></div><div id="adjustTools"></div><p id="localGpsNote" role="status"></p>${pointList(d,i)}<button onclick="managePoints(${i})">Gérer les points secondaires</button>${documentary(s)}<h3>Espèces à rechercher — habitat favorable uniquement</h3>${birds.map((b,j)=>habitatMatch(b,s)?`<button onclick="birdFromPlace(${i},${j})">${esc(b.name)}</button>`:'').join(' ')}<h3>Observations personnelles</h3><p>${logs.filter(l=>l.place===s[0]).length} observation(s)</p><button onclick="closePlace();pickSite(${i})">Préparer une sortie</button><button onclick="closePlace();editPlace(${i})">Modifier</button><button onclick="closePlace()">Fermer</button>`);initLocal(dlg,s,d)}
+function showPlace(i){let s=allSites()[i],d=siteDetails[siteKey(s)]||{},photo=sitePhotos[siteKey(s)];const info=i<sites.length?documented[s[0]]:null;let dlg=placeDialog(`<h2>${esc(s[0])}</h2>${photo?`<img class="place-cover" src="${esc(photo)}" alt="Photo personnelle du lieu">`:''}<p>${esc(s[1])} · ${esc(s[4])}</p><p>${esc(d.description||info?.description||'Présentation à documenter')}</p>${[['parking','Parking'],['access','Accès et sentiers'],['rules','Restrictions'],['notes','Conseils photo']].map(([k,l])=>`<h3>${l}</h3><p>${esc(d[k]||info?.[k]||'Non renseigné')}</p>`).join('')}<h3>Carte locale</h3><p class="muted">${placePosition(s,d)}</p><div id="localGeo" style="height:260px"></div><div class="map-tools"><button onclick="locateLocal()">◎ Ma position</button><button onclick="adjustLocal(${i})">✎ Ajuster le lieu</button></div><div id="adjustTools"></div><p id="localGpsNote" role="status"></p>${pointList(d,i)}<button onclick="managePoints(${i})">Gérer les points secondaires</button>${documentary(info)}<h3>Espèces à rechercher — habitat favorable uniquement</h3>${birds.map((b,j)=>habitatMatch(b,s)?`<button onclick="birdFromPlace(${i},${j})">${esc(b.name)}</button>`:'').join(' ')}<h3>Observations personnelles</h3><p>${logs.filter(l=>l.place===s[0]).length} observation(s)</p><button onclick="closePlace();pickSite(${i})">Préparer une sortie</button><button onclick="closePlace();editPlace(${i})">Modifier</button><button onclick="closePlace()">Fermer</button>`);initLocal(dlg,s,d)}
 function editPlace(i){let s=allSites()[i],d=siteDetails[siteKey(s)]||{};let dlg=placeDialog(`<h2>Modifier ${esc(s[0])}</h2><form id="placeForm"><label>Latitude<input id="plat" type="number" step="any" min="-90" max="90" value="${s[2]??''}"></label><label>Longitude<input id="plon" type="number" step="any" min="-180" max="180" value="${s[3]??''}"></label><div id="editGeo" style="height:220px"></div><p>Toucher la carte ou déplacer le repère.</p><button type="button" onclick="placeGPS()">Position GPS</button><button type="button" onclick="resetPlace(${i})">Coordonnées d’origine</button><label>Pictogramme<select id="picon">${pinIcons.map(x=>`<option ${x===d.icon?'selected':''}>${x}</option>`).join('')}</select></label><label>Couleur<select id="pcolor">${pinColors.map((x,j)=>`<option value="${x}" ${x===d.color?'selected':''}>${['Vert','Bleu','Ocre','Brun','Violet','Rouge'][j]}</option>`).join('')}</select></label><label>Milieu<input id="phabitat" value="${esc(s[4])}"></label>${[['description','Présentation'],['parking','Parking'],['access','Accès et sentiers'],['rules','Restrictions'],['notes','Notes photographiques']].map(([k,l])=>`<label>${l}<textarea id="p_${k}">${esc(d[k]||'')}</textarea></label>`).join('')}<button type="button" onclick="commitPlace(${i})">Enregistrer</button><button type="button" onclick="closePlace()">Annuler</button></form>`);if(typeof L!=='undefined'){let xy=s[2]===null?[45.8,5.8]:[s[2],s[3]];let m=dlg._map=L.map('editGeo').setView(xy,s[2]===null?8:14);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(m);dlg._marker=L.marker(xy,{draggable:true}).addTo(m);dlg._marker.on('dragend',()=>{let p=dlg._marker.getLatLng();placeXY(p.lat,p.lng)});m.on('click',e=>placeXY(e.latlng.lat,e.latlng.lng));setTimeout(()=>m.invalidateSize(),100)}}
 function placeXY(a,b){document.getElementById('plat').value=a;document.getElementById('plon').value=b;let d=document.getElementById('placeDialog');if(d._map&&!d._marker){d._marker=L.marker([a,b],{draggable:true}).addTo(d._map);d._marker.on("dragend",()=>{let p=d._marker.getLatLng();placeXY(p.lat,p.lng)})}d._marker?.setLatLng([a,b])}
 function gpsRequest(ok,fail){if(!navigator.geolocation)return fail('Géolocalisation indisponible.');navigator.geolocation.getCurrentPosition(ok,e=>fail(({1:'Permission refusée : autorisez la localisation dans Android et le navigateur. Un fichier HTML local peut être bloqué ; essayez un hébergement HTTPS.',2:'Position indisponible : vérifiez le GPS et sortez à ciel ouvert.',3:'Délai dépassé : réessayez.'})[e.code]||e.message),{enableHighAccuracy:true,timeout:20000,maximumAge:0})}
@@ -414,10 +414,181 @@ function commitPlace(i){if(!document.getElementById('placeForm').reportValidity(
 
 
 const documented={
-'Marais de Lavours':{text:'Sentier sur pilotis gratuit, accessible sauf inondation. Deux observatoires. Parking gratuit à Aignoz ; places PMR près du sentier. Chiens interdits.',urls:['https://www.reserve-lavours.com/decouvrir-le-marais/le-sentier-sur-pilotis/','https://www.bugeysud-tourisme.fr/decouvrir/les-incontournables/le-marais-de-lavours/']},
-'Bout du lac d’Annecy':{text:'Roselières, prairies et forêts humides. Tour de Beauvivier aménagée en observatoire. Parking route de la Vieille Église ; autre accès par la plage. Réserve fermée de 21 h à 7 h ; chiens et cycles interdits. Attention : dégâts de crue signalés le 26 novembre 2026 ; vérifier la réouverture.',urls:['https://www.cen-haute-savoie.org/reserves-naturelles/bout-du-lac-annecy/','https://www.sources-lac-annecy.com/decouvrir/incontournables/reserve-naturelle-du-bout-du-lac/']},
-'Delta de la Dranse':{text:'Maison des Dranse : 1034 route de la Dranse, Publier. Chiens, cycles, baignade et navigation interdits. Accès aux îles interdit du 15 mars au 15 août.',urls:['https://www.cen-haute-savoie.org/reserves-naturelles/delta-de-la-dranse/']}};
-function documentary(s){let x=documented[s[0]];return x?`<h3>Informations documentées</h3><p>${esc(x.text)}</p><small>Consulté le 30/11/2026</small><p>${x.urls.map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">Source ${i+1}</a>`).join(' · ')}</p>`:'<p class="muted">Documentation externe à compléter.</p>'}
+  "Marais de Lavours": {
+    "description": "Prairies humides et marais au pied du Grand Colombier.",
+    "parking": "Parkings à l’entrée du hameau d’Aignoz, à Ceyzérieu. Places PMR près du départ.",
+    "access": "Depuis la Maison du Marais, prévoir environ 1 h 30 pour le parcours sur pilotis.",
+    "rules": "Chiens interdits, même tenus en laisse. Le parcours peut fermer en cas d’inondation.",
+    "notes": "Les deux observatoires permettent de cadrer les lisières et les vues ouvertes du marais.",
+    "sources": [
+      [
+        "https://www.reserve-lavours.com/decouvrir-le-marais/le-sentier-sur-pilotis/",
+        "reserve-lavours.com"
+      ],
+      [
+        "https://www.bugeysud-tourisme.fr/decouvrir/les-incontournables/le-marais-de-lavours/",
+        "bugeysud-tourisme.fr"
+      ]
+    ]
+  },
+  "Dombes (Villars-les-Dombes)": {
+    "description": "Paysage d’étangs piscicoles fréquentés par les oiseaux d’eau en halte migratoire et en période de reproduction.",
+    "parking": "Pour Chapelier, rejoindre le départ du sentier depuis Versailleux en direction de Villars par la D904.",
+    "access": "Deux options : l’observatoire du Turlet à Villars ou le sentier de la berge ouest de Chapelier à Versailleux.",
+    "rules": "Utiliser les cheminements de visite et respecter la signalisation autour des étangs.",
+    "notes": "À Chapelier, les deux observatoires donnent des angles différents sur l’eau et la végétation de bordure.",
+    "sources": [
+      [
+        "https://www.dombes-tourisme.com/offres/observatoire-de-letang-turlet-villars-les-dombes-fr-2921938/",
+        "dombes-tourisme.com"
+      ],
+      [
+        "https://patrimoines.ain.fr/n/etang-du-chapelier-a-versailleux/n%3A1135",
+        "patrimoines.ain.fr"
+      ]
+    ]
+  },
+  "Marais de l’Étournel": {
+    "description": "Au bord du Rhône, les anciennes gravières, les roselières et les boisements accueillent les oiseaux en migration et en hiver.",
+    "parking": "Rejoindre le départ indiqué sur la fiche d’itinéraire du Pays de Gex, côté Pougny.",
+    "access": "Un sentier aménagé permet de découvrir cet espace naturel sensible.",
+    "rules": "Suivre le balisage et vérifier les consignes affichées au départ.",
+    "notes": "Observer les oiseaux d’eau depuis le cheminement et balayer les lisières au téléobjectif.",
+    "sources": [
+      [
+        "https://www.paysdegex-montsjura.com/itineraires/le-marais-de-letournel/",
+        "paysdegex-montsjura.com"
+      ],
+      [
+        "https://www.ain-tourisme.com/offres/marais-de-letournel-ens-de-lain-pougny-fr-5410951/",
+        "ain-tourisme.com"
+      ]
+    ]
+  },
+  "Bout du lac d’Annecy": {
+    "description": "À l’extrémité sud du lac, l’Eau Morte et l’Ire traversent des roselières, des prairies et des bois humides.",
+    "parking": "Parking principal de la réserve, route de la Vieille Église à Doussard.",
+    "access": "Le sentier de découverte mène vers les rives du lac et la tour de Beauvivier.",
+    "rules": "Des dégâts de crue ont été signalés le 26 novembre 2026. Vérifier l’état du sentier auprès de l’office de tourisme avant de partir.",
+    "notes": "Lorsque le parcours est praticable, repérer les ouvertures sur le lac depuis les aménagements de visite.",
+    "sources": [
+      [
+        "https://www.sources-lac-annecy.com/itineraire/bout-du-lac-dannecy-la-reserve-naturelle/",
+        "sources-lac-annecy.com"
+      ],
+      [
+        "https://www.cen-haute-savoie.org/reserves-naturelles/bout-du-lac-annecy/",
+        "cen-haute-savoie.org"
+      ]
+    ]
+  },
+  "Delta de la Dranse": {
+    "description": "À l’embouchure de la Dranse, les dépôts de galets et les zones riveraines forment une mosaïque de milieux au bord du Léman.",
+    "parking": "Parking de la réserve côté Publier, départ de l’itinéraire de découverte.",
+    "access": "Suivre le sentier balisé côté Publier ; l’itinéraire est détaillé dans la fiche de randonnée.",
+    "rules": "Vérifier le plan de visite et les fermetures de secteurs auprès du gestionnaire avant le départ.",
+    "notes": "Depuis le sentier ouvert, chercher les vues sur le Léman et les zones de galets sans s’approcher des bancs occupés.",
+    "sources": [
+      [
+        "https://www.lofficiel.net/itineraire-pedestre-delta-de-la-dranse-une-histoire-au-fil-de-l-eau_8_26953.aspx",
+        "lofficiel.net"
+      ],
+      [
+        "https://www.cen-haute-savoie.org/wp-content/uploads/2025/12/arp_ddt2025_0775_rnndd_fermeturesecteur_v2.pdf",
+        "cen-haute-savoie.org"
+      ],
+      [
+        "https://www.cen-haute-savoie.org/sites/ecrins-parcnational.com/files/files/Delta%20de%20la%20dranse/ASTERS_RN-Dranse_2017-min.pdf#page=1",
+        "cen-haute-savoie.org"
+      ]
+    ]
+  },
+  "Lac du Bourget": {
+    "description": "Pour la photo d’oiseaux d’eau, le domaine de Buttet constitue un point de visite au sud du lac.",
+    "parking": "Rejoindre le secteur du château de Thomas II au Bourget-du-Lac.",
+    "access": "Suivre le parcours piéton vers l’observatoire de l’étang des Aigrettes.",
+    "rules": "Utiliser les accès aménagés et suivre les consignes du site protégé.",
+    "notes": "À l’observatoire, alterner cadrage sur l’eau et sur les bordures de végétation.",
+    "sources": [
+      [
+        "https://www.aixlesbains-rivieradesalpes.com/patrimoine-naturel/observatoire-de-letang-des-aigrettes-le-bourget-du-lac/",
+        "aixlesbains-rivieradesalpes.com"
+      ],
+      [
+        "https://www.reperesdecrues.developpement-durable.gouv.fr/export/908607/repere#page=1",
+        "reperesdecrues.developpement-durable.gouv.fr"
+      ]
+    ]
+  },
+  "Chautagne": {
+    "description": "À Chindrieux, le CEN Savoie a restauré des prairies humides en agissant notamment sur le drainage.",
+    "parking": "",
+    "access": "Pour la zone restaurée, demander au CEN quels cheminements sont ouverts à la visite.",
+    "rules": "Rester sur les voies ouvertes au public et respecter les parcelles agricoles.",
+    "notes": "Depuis un accès public, rechercher les lisières de prairies avec des jumelles ou un téléobjectif.",
+    "sources": [
+      [
+        "https://www.cen-savoie.org/chantiers-de-renaturation/restauration-marais-chautagne/",
+        "cen-savoie.org"
+      ]
+    ]
+  },
+  "Étang de Haute-Jarrie": {
+    "description": "Réserve naturelle régionale autour d’un étang et de sa roselière, au sud de Grenoble.",
+    "parking": "Deux parkings sont indiqués sur le plan de visite, depuis la route du Plâtre.",
+    "access": "Un sentier d’interprétation et un observatoire permettent de découvrir l’étang.",
+    "rules": "La pêche est interdite. Respecter les cheminements et les consignes de la réserve.",
+    "notes": "L’observatoire offre un point fixe pour attendre les oiseaux en bordure de roselière.",
+    "sources": [
+      [
+        "https://rnr-drac-jarrie.fr/rnr-etang-de-haute-jarrie/visite-rnr-etang-de-haute-jarrie/",
+        "rnr-drac-jarrie.fr"
+      ],
+      [
+        "https://www.ville-jarrie.fr/chimie-nature/nature-et-biodiversite/reserve-naturelle-regionale/",
+        "ville-jarrie.fr"
+      ]
+    ]
+  },
+  "Étang de Saint-Bonnet": {
+    "description": "Réserve naturelle régionale avec un étang, une digue ancienne et un observatoire.",
+    "parking": "Départ indiqué au parking du stade de la Prairie.",
+    "access": "Le circuit de découverte de l’étang prend environ une heure.",
+    "rules": "Des secteurs sont exclus de la circulation du public : suivre le circuit et la signalisation sur place.",
+    "notes": "Depuis l’observatoire, balayer les rives et les trouées dans la végétation pour repérer les hérons.",
+    "sources": [
+      [
+        "https://www.alpes-isere.com/sit/reserve-naturelle-regionale-de-saint-bonnet-64297/",
+        "alpes-isere.com"
+      ],
+      [
+        "https://aida.ineris.fr/sites/aida/files/gesdoc/89546/Delib%C3%83%C2%A9ration%20Classement_RNR%20Etang%20de%20Saint%20Bonnet.pdf#page=22",
+        "aida.ineris.fr"
+      ]
+    ]
+  },
+  "Île de la Platière": {
+    "description": "Le Rhône, ses bras secondaires, les boisements et les prairies alluviales composent le paysage de la réserve et du méandre des Oves.",
+    "parking": "Choisir le point de départ sur le plan du CEN Isère selon la balade retenue.",
+    "access": "Plusieurs parcours sont décrits par le gestionnaire. Pour celui qui emprunte le bac à chaînes, vérifier sa disponibilité, qui dépend du débit.",
+    "rules": "Rester sur les sentiers. Se reporter au règlement et aux consignes propres à chaque parcours.",
+    "notes": "Depuis les cheminements autorisés, privilégier les ouvertures sur les bras du Rhône et les lisières.",
+    "sources": [
+      [
+        "https://www.cen-isere.org/platiere-visite/",
+        "cen-isere.org"
+      ],
+      [
+        "https://www.cen-isere.org/2021/02/reglementation-rnip/",
+        "cen-isere.org"
+      ]
+    ]
+  }
+};
+function documentary(info){
+  if(!info)return '';
+  return `<h3>Sources et vérification</h3><p class="muted">Sources consultées le 5 décembre 2026. Vérifier les conditions d’accès avant le départ.</p><ol>${info.sources.map(([url,label])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></li>`).join('')}</ol>`;
+}
 function pointList(d,i){return (d.points||[]).map((p,j)=>`<div class="point-row"><p><b>${esc(p.name)}</b> · ${esc(p.type)}</p><small>${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</small><div><button onclick="navigatePoint(${i},${j})">↗ Itinéraire</button><button onclick="changePoint(${i},${j})">Modifier</button></div></div>`).join('')||'<p>Aucun point secondaire renseigné.</p>'}
 function initLocal(dlg,s,d){if(typeof L==='undefined'||!Number.isFinite(s[2])||!Number.isFinite(s[3])){const map=document.getElementById('localGeo');map.hidden=true;map.nextElementSibling.hidden=true;document.getElementById('localGpsNote').textContent='Carte locale indisponible.';return}let m=dlg._map=L.map('localGeo').setView([s[2],s[3]],14);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(m);dlg._mainMarker=L.marker([s[2],s[3]],{draggable:false}).addTo(m).bindTooltip(placePosition(s,d));let pts=[[s[2],s[3]]];for(let p of d.points||[]){pts.push([p.lat,p.lon]);L.marker([p.lat,p.lon],{icon:L.divIcon({className:'custom-pin',html:`<span style="background:#397450">${p.type==='Parking'?'P':p.type==='Photo'?'📷':'●'}</span>`,iconSize:[30,30]})}).addTo(m).bindTooltip(esc(p.name))}if(pts.length>1)m.fitBounds(pts,{maxZoom:16,padding:[20,20]});setTimeout(()=>m.invalidateSize(),100)}
 function managePoints(i){let s=allSites()[i],key=siteKey(s),d=siteDetails[key]||{},ps=d.points||[];let dlg=placeDialog(`<h2>Points secondaires</h2>${ps.map((p,j)=>`<p>${esc(p.type)} — ${esc(p.name)} <button onclick="changePoint(${i},${j})">Modifier</button><button onclick="deletePoint(${i},${j})">Supprimer</button></p>`).join('')}<button onclick="changePoint(${i},-1)">Ajouter un point</button><button onclick="showPlace(${i})">Retour à la fiche</button>`)}
