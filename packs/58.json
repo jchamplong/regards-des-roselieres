@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "58",
   "department": "Nièvre",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "site": [
@@ -26,6 +26,62 @@
           [
             "https://www.outdooractive.com/fr/poi/bourgogne/les-etangs-de-vaux-et-baye/67475661/",
             "Nièvre Tourisme"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Petit Lac de Pannecière",
+        "Nièvre",
+        47.1658,
+        3.8639,
+        "Lac"
+      ],
+      "info": {
+        "description": "Bassin de compensation en aval du barrage de Pannecière, avec un observatoire ornithologique.",
+        "parking": "Parking au lieu-dit Le Pont sur la RD 232, côté rive gauche de l’Yonne. L’épingle reprend le point de rendez-vous publié par le Département.",
+        "access": "Depuis le parking, suivre le cheminement sur pilotis jusqu’à l’observatoire. Deux postes y sont prévus pour les personnes en fauteuil roulant.",
+        "rules": "Rester sur les accès aménagés. Éviter le sentier en cas de crue.",
+        "notes": "En hiver, rechercher le Grèbe huppé, la Sarcelle d’hiver et le Fuligule milouin. L’observatoire permet de patienter à couvert pour photographier les oiseaux posés sur l’eau.",
+        "sources": [
+          [
+            "https://nievre.fr/cadre-de-vie/environnement/patrimoine-naturel/les-espaces-naturels-sensibles-ens/le-petit-lac-de-panneciere-a-montigny-en-morvan/",
+            "Département de la Nièvre"
+          ],
+          [
+            "https://nievre.fr/wp-content/uploads/2022/04/Livret-AN-2022-1.pdf#page=64",
+            "Département de la Nièvre et SHNA-OFAB"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Réserve du Val de Loire — Sentier de l’île",
+        "Nièvre",
+        47.285373,
+        2.950009,
+        "Fleuve"
+      ],
+      "info": {
+        "description": "Parcours en bord de Loire à Pouilly-sur-Loire, entre chenaux, boisements alluviaux et prairies sableuses.",
+        "parking": "Parking du Pavillon du Milieu de Loire, quai Jules Pabiot. L’épingle indique le secteur du départ.",
+        "access": "Depuis le Pavillon, suivre le sentier de l’île, un parcours d’environ 3,5 km.",
+        "rules": "Suivre le balisage et la réglementation de la réserve. Les chiens sont interdits sur le sentier.",
+        "notes": "Les chenaux sont propices à la recherche du Martin-pêcheur d’Europe, du Bihoreau gris et du Chevalier guignette. Photographier au téléobjectif depuis les ouvertures du sentier.",
+        "sources": [
+          [
+            "https://www.cen-bourgogne.fr/wp-content/uploads/2024/08/Sabot-58-Bourgogne-web.pdf#page=22",
+            "Conservatoire d’espaces naturels de Bourgogne"
+          ],
+          [
+            "https://www.cen-bourgogne.fr/wp-content/uploads/2023/05/livret_sentier_2023_web.pdf#page=21",
+            "Guide des sentiers du Conservatoire"
+          ],
+          [
+            "https://www.mairie-pouillysurloire.fr/pavillon-du-milieu-de-loire-0/",
+            "Commune de Pouilly-sur-Loire"
           ]
         ]
       }
