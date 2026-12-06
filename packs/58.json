@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "58",
   "department": "Nièvre",
-  "version": 2,
+  "version": 3,
   "entries": [
     {
       "site": [
@@ -82,6 +82,58 @@
           [
             "https://www.mairie-pouillysurloire.fr/pavillon-du-milieu-de-loire-0/",
             "Commune de Pouilly-sur-Loire"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang Taureau",
+        "Nièvre",
+        47.27605,
+        4.09604,
+        "Étang"
+      ],
+      "info": {
+        "description": "Ancien étang de flottage bordé de prairies humides et de bois marécageux, à Saint-Brisson, dans la réserve des tourbières du Morvan.",
+        "parking": "Parking de la Maison du Parc naturel régional du Morvan. L’épingle indique ce parking.",
+        "access": "Depuis la Maison du Parc, suivre le sentier de découverte d’environ 1 km. Le platelage traverse le bois humide et le parcours dessert un observatoire ornithologique.",
+        "rules": "Rester sur les aménagements et suivre les consignes de la réserve.",
+        "notes": "Le guide du Parc présente notamment la Grande Aigrette. Depuis l’observatoire, prendre le temps de repérer les oiseaux le long de la végétation de bordure. Un téléobjectif permet de cadrer les oiseaux à distance.",
+        "sources": [
+          [
+            "https://parcdumorvan.org/le-parc/la-maison-du-parc/les-sentiers-de-decouverte/",
+            "Parc naturel régional du Morvan"
+          ],
+          [
+            "https://www.parcdumorvan.org/wp-content/uploads/2024/05/fiche-etang-t.pdf",
+            "Fiche découverte et coordonnées du parking"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Domaine de la Beue",
+        "Nièvre",
+        47.0358,
+        3.1742,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Espace naturel sensible de Varennes-Vauzelles, où une roselière et une aulnaie côtoient une prairie sur sable.",
+        "parking": "Parking au croisement du chemin de la Beue et du chemin des Cavaliers. L’épingle reprend les coordonnées indiquées sur la fiche du Département.",
+        "access": "Du parking, suivre le chemin des Cavaliers vers la voie ferrée. L’entrée est sur la droite, à environ 50 m. Le sentier de Lépido fait 800 m, comporte des portions sur pilotis et est accessible aux personnes à mobilité réduite.",
+        "rules": "Rester sur les cheminements et observer à distance les oiseaux cachés dans les roseaux.",
+        "notes": "Prévoir des pauses d’écoute au bord de la roselière et de l’aulnaie. La photographie se pratique depuis les ouvertures du sentier, en cadrant aussi la végétation du marais.",
+        "sources": [
+          [
+            "https://nievre.fr/cadre-de-vie/environnement/patrimoine-naturel/les-espaces-naturels-sensibles-ens/le-domaine-de-la-beue-a-varennes-vauzelles/",
+            "Département de la Nièvre"
+          ],
+          [
+            "https://nievre.fr/wp-content/uploads/2021/04/Domaine-de-la-Beue.pdf",
+            "Plan du Département et coordonnées"
           ]
         ]
       }
