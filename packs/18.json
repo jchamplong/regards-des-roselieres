@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "18",
   "department": "Cher",
-  "version": 2,
+  "version": 3,
   "entries": [
     {
       "site": [
@@ -81,6 +81,54 @@
           [
             "https://www.loire-en-berry.fr/wp-content/uploads/2022/05/Circuit_7-Cuffy_compressed.pdf#page=2",
             "Office de tourisme Loire en Berry"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Lac de Virlay",
+        "Cher",
+        46.734615,
+        2.487364,
+        "Lac"
+      ],
+      "info": {
+        "description": "Ancienne gravière située dans une boucle du Cher, à Saint-Amand-Montrond. Des arbres bordent une partie des rives.",
+        "parking": "Stationnement côté base de voile ou aire de camping-car. L’épingle indique l’entrée de l’aire de covoiturage de Virlay, en face de l’aire de camping-car.",
+        "access": "Suivre le chemin de berge qui fait le tour du lac sur environ 4 km. Une liaison piétonne permet de prolonger vers le bocage de Noirlac.",
+        "rules": "Rester sur le sentier et garder ses distances avec les colonies d’oiseaux.",
+        "notes": "La LPO signale le Guêpier d’Europe, l’Hirondelle de rivage et une héronnière. Rechercher les oiseaux en vol depuis les ouvertures du sentier. Les berges boisées offrent aussi des possibilités de photographier les oiseaux dans leur habitat.",
+        "sources": [
+          [
+            "https://www.lpo.fr/lpo-locales/lpo-centre-val-de-loire/pages-annexes-lpo-centre-val-de-loire/ou-observer-la-nature-en-centre-val-de-loire/le-lac-de-virlay-18",
+            "LPO Centre-Val de Loire"
+          ],
+          [
+            "https://www.stationscarburants.fr/aires-covoiturage/adresse/aire-de-virlay-18200/",
+            "Coordonnées de l’aire de Virlay"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang de Goule",
+        "Cher",
+        46.733927,
+        2.800001,
+        "Étang"
+      ],
+      "info": {
+        "description": "Plan d’eau à la source de l’Auron, entre Bessais-le-Fromental dans le Cher et Valigny dans l’Allier.",
+        "parking": "Parking de la baignade du Village loisirs de Goule. L’épingle indique ce parking, côté Cher.",
+        "access": "Suivre le sentier depuis la zone de baignade. Le plan du Département indique un ponton d’observation.",
+        "rules": "Rester sur les cheminements et respecter les consignes affichées.",
+        "notes": "Le Grèbe huppé figure parmi les espèces présentées par le Département. Pour la photo, utiliser le ponton ou une ouverture du sentier et choisir un moment calme sur le plan d’eau.",
+        "sources": [
+          [
+            "https://www.departement18.fr/IMG/pdf/09_etang_goule.pdf",
+            "Département du Cher — plan et accès"
           ]
         ]
       }
