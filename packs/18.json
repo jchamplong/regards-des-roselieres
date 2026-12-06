@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "18",
   "department": "Cher",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "site": [
@@ -25,6 +25,62 @@
           [
             "https://www.ville-bourges.eu/site/marais-boise-val-auron",
             "Ville de Bourges"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang du Puits",
+        "Cher",
+        47.58931,
+        2.367433,
+        "Étang"
+      ],
+      "info": {
+        "description": "Grand étang de Sologne à cheval sur le Cher et le Loiret, utilisé par des oiseaux d’eau en hiver.",
+        "parking": "Parking de la digue, sur la D176. L’épingle indique ce départ.",
+        "access": "Rejoindre les rives par le parcours balisé depuis la digue. Le tour complet fait environ 7 km.",
+        "rules": "Rester sur les cheminements et respecter les consignes affichées.",
+        "notes": "Depuis la digue, balayer le plan d’eau aux jumelles. Le Grèbe huppé, le Héron cendré et la Foulque macroule figurent parmi les espèces signalées. Pour la photo, privilégier les moments calmes et un téléobjectif.",
+        "sources": [
+          [
+            "https://centre.media.tourinsoft.eu/upload/LIVRET-guide-balade-zh-version-web-2.pdf#page=5",
+            "Guide des balades en zones humides"
+          ],
+          [
+            "https://www.valdeloire-france.com/site-naturel/lespace-naturel-sensible-letang-du-puits/",
+            "Tourisme Val de Loire"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Bec d’Allier — Le Guétin",
+        "Cher",
+        46.948797,
+        3.071945,
+        "Confluence"
+      ],
+      "info": {
+        "description": "Sentier en milieux alluviaux sur la rive du Cher, près de la rencontre de la Loire et de l’Allier.",
+        "parking": "Parking du pont-canal du Guétin, à Cuffy.",
+        "access": "Départ à la cabane d’accueil du Guétin, repérée sur la carte. Le parcours pédagogique fait environ 3 km.",
+        "rules": "Observer depuis le parcours et respecter les restrictions signalées sur les grèves.",
+        "notes": "La commune signale notamment la Sterne pierregarin et le Petit Gravelot. Pour la photo, cadrer les oiseaux en vol ou les grèves au téléobjectif depuis les points de vue du sentier.",
+        "sources": [
+          [
+            "https://www.departement18.fr/IMG/pdf/08_bec_allier.pdf",
+            "Département du Cher"
+          ],
+          [
+            "https://www.mairie-cuffy.fr/sentier-bec-allier-cuffy-18",
+            "Commune de Cuffy"
+          ],
+          [
+            "https://www.loire-en-berry.fr/wp-content/uploads/2022/05/Circuit_7-Cuffy_compressed.pdf#page=2",
+            "Office de tourisme Loire en Berry"
           ]
         ]
       }
