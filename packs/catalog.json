@@ -4,9 +4,9 @@
     {
       "id": "18",
       "department": "Cher",
-      "version": 1,
-      "count": 1,
-      "bytes": 984
+      "version": 2,
+      "count": 3,
+      "bytes": 3466
     },
     {
       "id": "38",
@@ -18,9 +18,9 @@
     {
       "id": "58",
       "department": "Nièvre",
-      "version": 1,
-      "count": 1,
-      "bytes": 1356
+      "version": 2,
+      "count": 3,
+      "bytes": 4139
     },
     {
       "id": "73",
