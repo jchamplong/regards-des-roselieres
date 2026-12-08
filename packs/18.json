@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "18",
   "department": "Cher",
-  "version": 3,
+  "version": 4,
   "entries": [
     {
       "site": [
@@ -53,7 +53,24 @@
             "Tourisme Val de Loire"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Grèbe huppé signalé parmi les oiseaux du site.",
+          "source": "https://www.valdeloire-france.com/site-naturel/lespace-naturel-sensible-letang-du-puits/"
+        },
+        {
+          "latin": "Ardea cinerea",
+          "note": "Héron cendré signalé parmi les oiseaux du site.",
+          "source": "https://www.valdeloire-france.com/site-naturel/lespace-naturel-sensible-letang-du-puits/"
+        },
+        {
+          "latin": "Fulica atra",
+          "note": "Foulque macroule signalée parmi les oiseaux du site.",
+          "source": "https://www.valdeloire-france.com/site-naturel/lespace-naturel-sensible-letang-du-puits/"
+        }
+      ]
     },
     {
       "site": [
@@ -109,7 +126,14 @@
             "Coordonnées de l’aire de Virlay"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Riparia riparia",
+          "note": "Hirondelle de rivage signalée par la LPO parmi les oiseaux du site.",
+          "source": "https://www.lpo.fr/lpo-locales/lpo-centre-val-de-loire/pages-annexes-lpo-centre-val-de-loire/ou-observer-la-nature-en-centre-val-de-loire/le-lac-de-virlay-18"
+        }
+      ]
     },
     {
       "site": [
@@ -131,7 +155,14 @@
             "Département du Cher — plan et accès"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Grèbe huppé présenté sur la fiche du site du Département.",
+          "source": "https://www.departement18.fr/IMG/pdf/09_etang_goule.pdf"
+        }
+      ]
     }
   ]
 }

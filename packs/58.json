@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "58",
   "department": "Nièvre",
-  "version": 3,
+  "version": 4,
   "entries": [
     {
       "site": [
@@ -54,7 +54,24 @@
             "Département de la Nièvre et SHNA-OFAB"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Grèbe huppé cité dans le livret départemental pour une sortie d’observation hivernale.",
+          "source": "https://nievre.fr/wp-content/uploads/2022/04/Livret-AN-2022-1.pdf#page=64"
+        },
+        {
+          "latin": "Anas crecca",
+          "note": "Sarcelle d’hiver citée dans le livret départemental pour une sortie d’observation hivernale.",
+          "source": "https://nievre.fr/wp-content/uploads/2022/04/Livret-AN-2022-1.pdf#page=64"
+        },
+        {
+          "latin": "Aythya ferina",
+          "note": "Fuligule milouin cité dans le livret départemental pour une sortie d’observation hivernale.",
+          "source": "https://nievre.fr/wp-content/uploads/2022/04/Livret-AN-2022-1.pdf#page=64"
+        }
+      ]
     },
     {
       "site": [
@@ -84,7 +101,19 @@
             "Commune de Pouilly-sur-Loire"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Alcedo atthis",
+          "note": "Martin-pêcheur signalé dans les chenaux par le Conservatoire.",
+          "source": "https://www.cen-bourgogne.fr/wp-content/uploads/2024/08/Sabot-58-Bourgogne-web.pdf#page=22"
+        },
+        {
+          "latin": "Nycticorax nycticorax",
+          "note": "Bihoreau gris signalé dans les chenaux par le Conservatoire.",
+          "source": "https://www.cen-bourgogne.fr/wp-content/uploads/2024/08/Sabot-58-Bourgogne-web.pdf#page=22"
+        }
+      ]
     },
     {
       "site": [

@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.4.1-art.4-fiche-chipeau';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.4.2-milieux';const FILES=[
   './',
   './index.html',
   './manifest.webmanifest',
