@@ -112,3 +112,7 @@ Depuis le 4 décembre 2026, chaque version proposée à Jean-Marc pour vérifica
 - Application : https://jchamplong.github.io/regards-des-roselieres/
 - PR alpha 2.1 : https://github.com/jchamplong/regards-des-roselieres/pull/10
 - PR alpha 2.2 : https://github.com/jchamplong/regards-des-roselieres/pull/11
+
+### Illustrations du lot 6 — 8 décembre 2026
+
+La planche a été validée. La Foulque macroule, le Canard colvert, la Nette rousse, le Fuligule morillon, la Sarcelle d’hiver et le Vanneau huppé sont intégrés au catalogue, aux fiches espèces et au cache hors connexion.
