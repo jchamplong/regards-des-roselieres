@@ -126,3 +126,8 @@ Illustration validée, exportée en WebP transparent et intégrée au catalogue,
 Six espèces illustrées ajoutées au catalogue et au cache hors connexion : Harle bièvre, Grand Cormoran, Fuligule milouin, Cygne tuberculé, Canard chipeau, Mouette rieuse.
 
 Les six WebP du lot Lacs ont été remplacés par les détourages corrigés et validés, avec renouvellement du cache hors connexion.
+
+
+## Retour Android sur l’alpha 4.1
+
+Jean-Marc a exécuté les 12 tests de la grille. Il signale que le formulaire prérempli ouvert depuis la fiche d’un lieu affiche le bas de la page. Aucun autre problème signalé. Il souhaite aussi retrouver dans la sortie les espèces à présence documentée et celles dont l’habitat est favorable. La candidate alpha 4.3 corrige le défilement et propose deux listes repliables avec miniatures. Essai Android de la candidate à faire.
