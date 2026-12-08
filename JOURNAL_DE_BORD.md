@@ -120,3 +120,7 @@ La planche a été validée. La Foulque macroule, le Canard colvert, la Nette ro
 ### Balbuzard pêcheur — 8 décembre 2026
 
 Illustration validée, exportée en WebP transparent et intégrée au catalogue, aux fiches espèces et au cache hors connexion. Le catalogue des 42 espèces dispose désormais d’une illustration pour chaque fiche.
+
+### Lot Lacs — 8 décembre 2026
+
+Six espèces illustrées ajoutées au catalogue et au cache hors connexion : Harle bièvre, Grand Cormoran, Fuligule milouin, Cygne tuberculé, Canard chipeau, Mouette rieuse.
