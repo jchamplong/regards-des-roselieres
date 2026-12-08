@@ -124,3 +124,5 @@ Illustration validée, exportée en WebP transparent et intégrée au catalogue,
 ### Lot Lacs — 8 décembre 2026
 
 Six espèces illustrées ajoutées au catalogue et au cache hors connexion : Harle bièvre, Grand Cormoran, Fuligule milouin, Cygne tuberculé, Canard chipeau, Mouette rieuse.
+
+Les six WebP du lot Lacs ont été remplacés par les détourages corrigés et validés, avec renouvellement du cache hors connexion.
