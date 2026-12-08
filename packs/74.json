@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "74",
   "department": "Haute-Savoie",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "site": [
@@ -160,6 +160,32 @@
           [
             "https://patrimoines.savoie.fr/web/400_DBEvenement/etangs-de-crosagny",
             "patrimoines.savoie.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang de la Lèche — Saint-Martin-Bellevue",
+        "Haute-Savoie",
+        45.96286,
+        6.148198,
+        "Étang"
+      ],
+      "info": {
+        "description": "Petit étang bordé de lisières près du hameau des Chapalliers, à Saint-Martin-Bellevue (Fillière).",
+        "parking": "Parking sur le site, route de la Lèche. L’épingle situe le lieu de rendez-vous publié pour une sortie LPO.",
+        "access": "Accès libre toute l’année. La boucle de 700 m alterne gravier et platelage en bois. L’office de tourisme indique qu’elle est accessible en fauteuil roulant.",
+        "rules": "Observer depuis le sentier et les pontons pour préserver les berges.",
+        "notes": "Deux pontons permettent d’observer le cours d’eau. Pour la photo, explorer aussi les berges de l’étang et les lisières depuis le chemin. Les libellules et les demoiselles ont fait l’objet d’une animation LPO sur le site. Les espèces d’oiseaux restent à renseigner à partir d’observations localisées.",
+        "sources": [
+          [
+            "https://www.lac-annecy.com/parcours-sentier-thematique/etang-de-la-leche-filliere/",
+            "Office de tourisme du lac d’Annecy"
+          ],
+          [
+            "https://zones-humides.org/r%C3%A9gions-nouvelles/auvergne-rhone-alpes",
+            "Zones Humides — sortie du groupe jeunes LPO 74"
           ]
         ]
       }
