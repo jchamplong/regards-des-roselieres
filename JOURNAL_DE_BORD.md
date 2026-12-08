@@ -116,3 +116,7 @@ Depuis le 4 décembre 2026, chaque version proposée à Jean-Marc pour vérifica
 ### Illustrations du lot 6 — 8 décembre 2026
 
 La planche a été validée. La Foulque macroule, le Canard colvert, la Nette rousse, le Fuligule morillon, la Sarcelle d’hiver et le Vanneau huppé sont intégrés au catalogue, aux fiches espèces et au cache hors connexion.
+
+### Balbuzard pêcheur — 8 décembre 2026
+
+Illustration validée, exportée en WebP transparent et intégrée au catalogue, aux fiches espèces et au cache hors connexion. Le catalogue des 42 espèces dispose désormais d’une illustration pour chaque fiche.
