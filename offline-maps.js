@@ -72,9 +72,7 @@ async function changeOfflineMap(id,download){
   try{
     if(download){
       await downloadOfflineMap(packCatalog.find(pack=>pack.id===id));
-      message=offlineMaps.get(id)?.reliefCount===0
-        ? 'Plan IGN disponible hors connexion. Relief indisponible.'
-        : 'Carte disponible hors connexion.';
+      message=mapDownloadResult(id);
     }else{
       const cache=await caches.open(offlineCacheName);
       await cache.delete(offlineMapUrl(id));
@@ -83,8 +81,8 @@ async function changeOfflineMap(id,download){
       if(installed?.schema===2)await caches.delete(ignCacheName(installed));
       message='Carte retirée.';
     }
-  }catch{
-    message=download?'Téléchargement impossible. Vérifie la connexion et l’espace disponible.':'Retrait de la carte impossible.';
+  }catch(error){
+    message=download?mapDownloadError(error):'Retrait de la carte impossible.';
   }finally{
     packBusy=false;
     renderPacks(message);
@@ -236,6 +234,46 @@ function ignCacheName(map){
   return 'reed-ign-'+map.id+'-'+map.installation;
 }
 
+function mapDownloadResult(id){
+  const map=offlineMaps.get(id);
+  const notices=['Carte disponible hors connexion.'];
+  if(map?.missingPlanCount)notices.push('Certaines zones utilisent un zoom moins détaillé.');
+  if(map?.reliefCount===0)notices.push('Relief indisponible.');
+  return notices.join(' ');
+}
+
+function mapDownloadError(error){
+  if(error?.name==='QuotaExceededError')return 'Téléchargement interrompu : espace de stockage insuffisant.';
+  if(error?.name==='IgnDownloadError')return error.message;
+  return 'Impossible d’enregistrer la carte hors ligne.';
+}
+
+async function fetchIgnTile(url,kind){
+  const maxAttempts=kind==='plan'?3:1;
+  for(let attempt=1;attempt<=maxAttempts;attempt++){
+    try{
+      const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(20000)});
+      if(response.status===404||response.status===204)return null;
+      if(response.ok&&/^image\//i.test(response.headers.get('Content-Type')||'')){
+        const blob=await response.blob();
+        if(blob.size)return blob;
+      }
+      const error=new Error(response.ok?'Réponse IGN non cartographique.':'Le serveur IGN a répondu HTTP '+response.status+'.');
+      error.name='IgnDownloadError';
+      if(response.status!==429&&response.status<500)throw error;
+      if(attempt===maxAttempts)throw error;
+    }catch(error){
+      if(error.name==='IgnDownloadError')throw error;
+      if(attempt===maxAttempts){
+        const unavailable=new Error('Le navigateur n’a pas reçu les tuiles IGN après plusieurs tentatives.');
+        unavailable.name='IgnDownloadError';
+        throw unavailable;
+      }
+    }
+    await new Promise(resolve=>setTimeout(resolve,300*attempt));
+  }
+}
+
 async function downloadIgnMap(pack){
   const {version,bounds,centers}=pack.offlineMap;
   const {id,department}=pack;
@@ -249,6 +287,7 @@ async function downloadIgnMap(pack){
   mapDownloadProgress=progress;
   renderPacks('Téléchargement de la carte…');
   let failure;
+  const missingPlan=[];
   let planCount=0;
   let reliefCount=0;
   async function worker(){
@@ -256,19 +295,18 @@ async function downloadIgnMap(pack){
       const {kind,z,x,y}=tiles[next++];
       const url=ignTileUrl(kind,z,x,y);
       try{
-        const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(25000)});
-        if(!response.ok||!response.headers.get('Content-Type')?.startsWith('image/png')){
-          throw Error('Tuile IGN indisponible');
+        const blob=await fetchIgnTile(url,kind);
+        if(!blob){
+          if(kind==='plan')missingPlan.push({z,x,y});
+          continue;
         }
-        const blob=await response.blob();
-        if(blob.size===0)throw Error('Tuile IGN vide');
-        await cache.put(url,new Response(blob,{headers:{'Content-Type':'image/png'}}));
+        await cache.put(url,new Response(blob,{headers:{'Content-Type':blob.type||'image/png'}}));
         map.bytes+=blob.size;
         map.tileCount++;
         if(kind==='plan')planCount++;
         else reliefCount++;
       }catch(error){
-        if(kind==='plan')failure=error;
+        if(kind==='plan'||error.name==='QuotaExceededError')failure=error;
       }finally{
         progress.completed++;
         progress.bytes=map.bytes;
@@ -280,7 +318,21 @@ async function downloadIgnMap(pack){
   }
   try{
     await Promise.all(Array.from({length:6},worker));
-    if(failure||!planCount)throw failure||Error('Carte IGN incomplète');
+    if(failure)throw failure;
+    for(const {z,x,y} of missingPlan){
+      let covered=false;
+      for(let level=z-1;level>=7&&!covered;level--){
+        const scale=2**(z-level);
+        covered=Boolean(await cache.match(ignTileUrl('plan',level,Math.floor(x/scale),Math.floor(y/scale))));
+      }
+      if(!covered){
+        const error=new Error('Le serveur IGN ne fournit pas de fond pour une partie de la zone.');
+        error.name='IgnDownloadError';
+        throw error;
+      }
+    }
+    if(!planCount)throw Error('Carte IGN incomplète');
+    map.missingPlanCount=missingPlan.length;
     progress.phase='Enregistrement de la carte';
     refreshMapDownloadProgress();
     map.reliefCount=reliefCount;
@@ -290,7 +342,7 @@ async function downloadIgnMap(pack){
     }));
     offlineMaps.set(id,map);
   }catch(error){
-    await caches.delete(ignCacheName(map));
+    await caches.delete(ignCacheName(map)).catch(()=>{});
     throw error;
   }finally{
     mapDownloadProgress=null;
