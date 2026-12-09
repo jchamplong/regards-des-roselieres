@@ -1,6 +1,9 @@
-const CACHE='roselieres-v2.8.0-alpha.4.6-observations';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.5.0-cartes';const FILES=[
   './',
   './index.html',
+  './vendor/leaflet.js',
+  './vendor/leaflet.css',
+  './offline-maps.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
