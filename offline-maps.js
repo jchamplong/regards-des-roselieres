@@ -6,10 +6,17 @@ const offlineMapsReady = restoreOfflineMaps();
 
 function validOfflineDescriptor(map){
   return map && Number.isInteger(map.version) && map.version>0
-    && Number.isInteger(map.bytes) && map.bytes>0;
+    && (map.format==='ign-wmts' ? validMapBounds(map.bounds)
+      && Array.isArray(map.centers) && map.centers.length>0 && map.centers.length<=30
+      && map.centers.every(validMapCenter) : Number.isInteger(map.bytes) && map.bytes>0);
 }
 
 function readOfflineMap(payload,id){
+  if(payload?.schema===2 && payload.id===id && /^\d{2,3}$/.test(id)
+    && typeof payload.department==='string' && Number.isInteger(payload.version) && payload.version>0
+    && validMapBounds(payload.bounds) && /^[0-9a-f-]{36}$/.test(payload.installation)
+    && Number.isInteger(payload.bytes) && payload.bytes>0
+    && Number.isInteger(payload.tileCount) && payload.tileCount>0)return payload;
   const features=payload?.features;
   if(payload?.schema!==1||payload.id!==id||!/^\d{2,3}$/.test(id)
     ||typeof payload.department!=='string'||!Number.isInteger(payload.version)||payload.version<1
@@ -27,7 +34,9 @@ async function restoreOfflineMaps(){
       const id=new URL(request.url).pathname.match(/\/packs\/maps\/(\d{2,3})\.json$/)?.[1];
       if(!id)return;
       const response=await cache.match(request);
-      offlineMaps.set(id,readOfflineMap(await response.json(),id));
+      const map=readOfflineMap(await response.json(),id);
+      if(map.schema===2 && !await caches.has(ignCacheName(map)))return;
+      offlineMaps.set(id,map);
     }));
   }catch{
     // Storage may be disabled in some browsers.
@@ -37,6 +46,7 @@ async function restoreOfflineMaps(){
 async function downloadOfflineMap(pack){
   const descriptor=pack?.offlineMap;
   if(!validOfflineDescriptor(descriptor))throw Error('Carte indisponible');
+  if(descriptor.format==='ign-wmts')return downloadIgnMap(pack);
   const url=offlineMapUrl(pack.id);
   const response=await fetch(url+'?v='+descriptor.version,{cache:'no-store'});
   if(!response.ok)throw Error('Téléchargement impossible');
@@ -57,11 +67,15 @@ async function changeOfflineMap(id,download){
   try{
     if(download){
       await downloadOfflineMap(packCatalog.find(pack=>pack.id===id));
-      message='Carte disponible hors connexion.';
+      message=offlineMaps.get(id)?.reliefCount===0
+        ? 'Plan IGN disponible hors connexion. Relief indisponible.'
+        : 'Carte disponible hors connexion.';
     }else{
       const cache=await caches.open(offlineCacheName);
       await cache.delete(offlineMapUrl(id));
+      const installed=offlineMaps.get(id);
       offlineMaps.delete(id);
+      if(installed?.schema===2)await caches.delete(ignCacheName(installed));
       message='Carte retirée.';
     }
   }catch{
@@ -78,8 +92,13 @@ function offlinePackControls(pack,installing,available){
   if(!map&&!descriptor)return '';
   const disabled=packBusy?'disabled':'';
   const canDownload=descriptor&&(!map||descriptor.version>map.version);
-  const size=descriptor?(descriptor.bytes/1024).toLocaleString('fr',{maximumFractionDigits:0})+' Ko':'';
-  return `<p>Carte de repérage ${map?'· Installée (v'+map.version+')':size}</p>
+  const size=descriptor?.format==='ign-wmts'
+    ? ignTiles(descriptor).length.toLocaleString('fr')+' tuiles'
+    : descriptor?(descriptor.bytes/1024).toLocaleString('fr',{maximumFractionDigits:0})+' Ko':'';
+  const installedSize=map?.schema===2?' · '+(map.bytes/1048576).toLocaleString('fr',{maximumFractionDigits:1})+' Mio':'';
+  const label=descriptor?.format==='ign-wmts'||map?.schema===2?'Carte IGN hors ligne':'Carte de repérage';
+  return `<p>${label} ${map?'· Installée (v'+map.version+')'+installedSize:size}</p>
+    ${descriptor?.format==='ign-wmts'?'<small>Vue départementale, détail autour des lieux du pack. Garde l’application ouverte pendant le téléchargement.</small>':''}
     ${canDownload?`<button ${disabled} onclick="changeOfflineMap('${pack.id}',true)">${map?'Mettre à jour la carte ('+size+')':'Télécharger la carte'}</button>`:''}
     ${map?`<button ${disabled} onclick="changeOfflineMap('${pack.id}',false)">Retirer la carte</button>`:''}
     ${installing&&canDownload?`<label><input id="includeMap${pack.id}" style="width:auto" type="checkbox" ${disabled}> Inclure la carte hors ligne (${size})</label>`:''}`;
@@ -105,6 +124,7 @@ function refreshOfflineMapOptions(){
 }
 
 function offlineLayer(map){
+  if(map.schema===2)return ignOfflineLayer(map);
   return L.geoJSON(map.features,{
     attribution:'IGN / ADMIN EXPRESS COG 2018 · INSEE · Natural Earth',
     style:feature=>{
@@ -116,6 +136,157 @@ function offlineLayer(map){
     },
     onEachFeature:(feature,layer)=>layer.bindTooltip(()=>document.createTextNode(feature.properties.name))
   });
+}
+
+// IGN authorizes offline reuse of Plan IGN. Only an explicit download requests tiles.
+const ignLayers = {
+  plan:['GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2','normal'],
+  relief:['ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW','estompage_grayscale']
+};
+
+function validMapCenter(point){
+  return Array.isArray(point)&&point.length===2&&Number.isFinite(point[0])&&Math.abs(point[0])<85
+    &&Number.isFinite(point[1])&&Math.abs(point[1])<180;
+}
+
+function validMapBounds(box){
+  return Array.isArray(box)&&box.length===4
+    &&validMapCenter([box[1],box[0]])&&validMapCenter([box[3],box[2]])
+    &&box[2]>box[0]&&box[2]-box[0]<5&&box[3]>box[1]&&box[3]-box[1]<5;
+}
+
+function ignTiles({bounds,centers}){
+  const tiles=new Map();
+  function addBox([west,south,east,north],zoom){
+    const scale=2**zoom;
+    const column=lon=>Math.floor((lon+180)/360*scale);
+    const row=lat=>Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*scale);
+    for(let x=column(west);x<=column(east);x++){
+      for(let y=row(north);y<=row(south);y++){
+        for(const kind of zoom<=13?['plan','relief']:['plan']){
+          tiles.set(kind+'/'+zoom+'/'+x+'/'+y,{kind,z:zoom,x,y});
+        }
+      }
+    }
+  }
+  for(let z=7;z<=11;z++)addBox(bounds,z);
+  for(const [lat,lon] of centers){
+    for(let z=12;z<=16;z++){
+      const radius=z<=14?3:1.5;
+      const dy=radius/111;
+      const dx=dy/Math.cos(lat*Math.PI/180);
+      addBox([lon-dx,lat-dy,lon+dx,lat+dy],z);
+    }
+  }
+  return [...tiles.values()];
+}
+
+function ignTileUrl(kind,z,x,y){
+  const [layer,style]=ignLayers[kind];
+  return 'https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile'
+    +'&LAYER='+layer+'&STYLE='+style+'&FORMAT=image%2Fpng&TILEMATRIXSET=PM'
+    +'&TILEMATRIX='+z+'&TILECOL='+x+'&TILEROW='+y;
+}
+
+function ignCacheName(map){
+  return 'reed-ign-'+map.id+'-'+map.installation;
+}
+
+async function downloadIgnMap(pack){
+  const {version,bounds,centers}=pack.offlineMap;
+  const {id,department}=pack;
+  const map={schema:2,id,department,version,bounds,installation:crypto.randomUUID(),bytes:0,tileCount:0};
+  const previous=offlineMaps.get(id);
+  const tiles=ignTiles({bounds,centers});
+  if(tiles.length>2200)throw Error('Emprise trop grande');
+  const cache=await caches.open(ignCacheName(map));
+  let next=0;
+  let failure;
+  let planCount=0;
+  let reliefCount=0;
+  async function worker(){
+    while(!failure&&next<tiles.length){
+      const {kind,z,x,y}=tiles[next++];
+      const url=ignTileUrl(kind,z,x,y);
+      try{
+        const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(25000)});
+        if(!response.ok||!response.headers.get('Content-Type')?.startsWith('image/png')){
+          throw Error('Tuile IGN indisponible');
+        }
+        const blob=await response.blob();
+        if(blob.size===0)throw Error('Tuile IGN vide');
+        await cache.put(url,new Response(blob,{headers:{'Content-Type':'image/png'}}));
+        map.bytes+=blob.size;
+        map.tileCount++;
+        if(kind==='plan')planCount++;
+        else reliefCount++;
+        if(map.tileCount%12===0){
+          const status=document.querySelector('#packList [role="status"]');
+          if(status)status.textContent='Téléchargement IGN · '+map.tileCount+' / '+tiles.length+' tuiles';
+        }
+      }catch(error){if(kind==='plan')failure=error}
+    }
+  }
+  try{
+    await Promise.all(Array.from({length:6},worker));
+    if(failure||!planCount)throw failure||Error('Carte IGN incomplète');
+    map.reliefCount=reliefCount;
+    const registry=await caches.open(offlineCacheName);
+    await registry.put(offlineMapUrl(id),new Response(JSON.stringify(map),{
+      headers:{'Content-Type':'application/json'}
+    }));
+    offlineMaps.set(id,map);
+  }catch(error){
+    await caches.delete(ignCacheName(map));
+    throw error;
+  }
+  if(previous?.schema===2)await caches.delete(ignCacheName(previous)).catch(()=>{});
+}
+
+async function drawCachedIgnTile(context,cache,kind,{z,x,y}){
+  const start=kind==='relief'?Math.min(z,13):z;
+  for(let level=start;level>=7;level--){
+    const scale=2**(z-level);
+    const response=await cache.match(ignTileUrl(kind,level,Math.floor(x/scale),Math.floor(y/scale)));
+    if(!response)continue;
+    const bitmap=await createImageBitmap(await response.blob());
+    try{
+      const width=bitmap.width/scale,height=bitmap.height/scale;
+      context.drawImage(bitmap,(x%scale)*width,(y%scale)*height,width,height,0,0,256,256);
+      return true;
+    }finally{bitmap.close()}
+  }
+  return false;
+}
+
+function ignOfflineLayer(map){
+  const [west,south,east,north]=map.bounds;
+  const bounds=L.latLngBounds([south,west],[north,east]);
+  const cache=caches.open(ignCacheName(map));
+  const grid=L.gridLayer({
+    bounds,noWrap:true,minNativeZoom:7,maxNativeZoom:16,
+    attribution:'© IGN · Plan IGN et ombrage du relief'
+  });
+  grid.createTile=(coords,done)=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=256;
+    const context=canvas.getContext('2d');
+    cache.then(async storage=>{
+      const drawn=await drawCachedIgnTile(context,storage,'plan',coords);
+      if(drawn){
+        context.globalCompositeOperation='multiply';
+        context.globalAlpha=0.28;
+        await drawCachedIgnTile(context,storage,'relief',coords);
+      }
+    }).then(()=>done(null,canvas),error=>done(error,canvas));
+    return canvas;
+  };
+  grid.getBounds=()=>bounds;
+  return grid;
+}
+
+function offlineMapLabel(map){
+  return (map.schema===2?(map.reliefCount?'Plan IGN et relief hors ligne':'Plan IGN hors ligne'):'Carte de repérage hors ligne')+' · '+map.department;
 }
 
 if(typeof L!=='undefined'){
