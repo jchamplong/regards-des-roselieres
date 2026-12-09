@@ -100,9 +100,9 @@ function downloadProgressLabel({completed,total,bytes,phase}){
 function renderMapDownloadProgress(id){
   const progress=mapDownloadProgress;
   if(progress?.id!==id)return '';
-  return `<div id="mapDownload${id}" style="margin-block:8px">
+  return `<div id="mapDownload${id}" class="pack-progress">
     <progress aria-label="Progression du téléchargement de la carte" max="${progress.total}"
-      value="${progress.completed}" style="width:100%"></progress>
+      value="${progress.completed}"></progress>
     <p>${downloadProgressLabel(progress)}</p></div>`;
 }
 
@@ -114,23 +114,34 @@ function refreshMapDownloadProgress(){
   container.querySelector('p').textContent=downloadProgressLabel(progress);
 }
 
-function offlinePackControls(pack,installing,available){
+function offlinePackControls(pack,canInstallPack,available){
   const map=offlineMaps.get(pack.id);
   const descriptor=available?pack.offlineMap:null;
-  if(!map&&!descriptor)return '';
+  if(!map&&!descriptor)return {panel:'',include:''};
   const disabled=packBusy?'disabled':'';
   const canDownload=descriptor&&(!map||descriptor.version>map.version);
   const size=descriptor?.format==='ign-wmts'
     ? ignTiles(descriptor).length.toLocaleString('fr')+' tuiles'
     : descriptor?(descriptor.bytes/1024).toLocaleString('fr',{maximumFractionDigits:0})+' Ko':'';
-  const installedSize=map?.schema===2?' · '+mapSizeLabel(map.bytes):'';
-  const label=descriptor?.format==='ign-wmts'||map?.schema===2?'Carte IGN hors ligne':'Carte de repérage';
-  return `<p>${label} ${map?'· Installée (v'+map.version+')'+installedSize:size}</p>
-    ${renderMapDownloadProgress(pack.id)}
-    ${descriptor?.format==='ign-wmts'?'<small>Vue départementale, détail autour des lieux du pack. Garde l’application ouverte pendant le téléchargement.</small>':''}
-    ${canDownload?`<button ${disabled} onclick="changeOfflineMap('${pack.id}',true)">${map?'Mettre à jour la carte ('+size+')':'Télécharger la carte'}</button>`:''}
-    ${map?`<button ${disabled} onclick="changeOfflineMap('${pack.id}',false)">Retirer la carte</button>`:''}
-    ${installing&&canDownload?`<label><input id="includeMap${pack.id}" style="width:auto" type="checkbox" ${disabled}> Inclure la carte hors ligne (${size})</label>`:''}`;
+  const installedSize=map?.schema===2?mapSizeLabel(map.bytes):'';
+  const status=map?(canDownload?'Mise à jour disponible':'Installée · v'+map.version):'À télécharger';
+  return {
+    include:canInstallPack&&canDownload?`<label class="pack-include">
+      <input id="includeMap${pack.id}" type="checkbox" ${disabled}> Inclure la carte avec les fiches
+      </label>`:'',
+    panel:`<section class="pack-part">
+      <div class="pack-part-heading"><h4>Carte hors ligne</h4>
+        <span class="pack-state ${map&&!canDownload?'is-installed':''}">${status}</span></div>
+      <p class="pack-meta">${map?.schema===1?'Fond de repérage':'Plan IGN'}${installedSize?' · '+installedSize:''}
+        ${canDownload&&size?' · '+size+' à télécharger':''}</p>
+      ${renderMapDownloadProgress(pack.id)}
+      ${mapDownloadProgress?.id===pack.id?`<p class="pack-meta">Garde l’application ouverte pendant le téléchargement.</p>`:''}
+      <div class="pack-actions">
+        ${canDownload?`<button ${map?'':'class="primary"'} ${disabled} onclick="changeOfflineMap('${pack.id}',true)">${map?'Mettre à jour la carte':'Télécharger la carte'}</button>`:''}
+        ${map?`<button class="pack-remove" ${disabled} onclick="changeOfflineMap('${pack.id}',false)">Retirer la carte</button>`:''}
+      </div>
+    </section>`
+  };
 }
 
 function offlineMapOptions(){
