@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.5.4-ign';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.5.5-neuchatel-swisstopo';const FILES=[
   './',
   './index.html',
   './vendor/leaflet.js',
