@@ -38,7 +38,10 @@
             2.800001
           ]
         ]
-      }
+      },
+      "country": "France",
+      "type": "Département",
+      "region": "Centre-Val de Loire"
     },
     {
       "id": "38",
@@ -89,7 +92,10 @@
             5.68
           ]
         ]
-      }
+      },
+      "country": "France",
+      "type": "Département",
+      "region": "Auvergne-Rhône-Alpes"
     },
     {
       "id": "58",
@@ -128,7 +134,10 @@
             3.1742
           ]
         ]
-      }
+      },
+      "country": "France",
+      "type": "Département",
+      "region": "Bourgogne-Franche-Comté"
     },
     {
       "id": "73",
@@ -167,7 +176,10 @@
             5.8
           ]
         ]
-      }
+      },
+      "country": "France",
+      "type": "Département",
+      "region": "Auvergne-Rhône-Alpes"
     },
     {
       "id": "74",
@@ -214,7 +226,10 @@
             6.148198
           ]
         ]
-      }
+      },
+      "country": "France",
+      "type": "Département",
+      "region": "Auvergne-Rhône-Alpes"
     },
     {
       "id": "01",
@@ -257,7 +272,10 @@
             5.66
           ]
         ]
-      }
+      },
+      "country": "France",
+      "type": "Département",
+      "region": "Auvergne-Rhône-Alpes"
     },
     {
       "id": "CH-NE",
@@ -292,7 +310,9 @@
             7.02162
           ]
         ]
-      }
+      },
+      "country": "Suisse",
+      "type": "Canton"
     },
     {
       "id": "CH-VD",
@@ -327,7 +347,9 @@
             6.92691
           ]
         ]
-      }
+      },
+      "country": "Suisse",
+      "type": "Canton"
     }
   ]
 }
