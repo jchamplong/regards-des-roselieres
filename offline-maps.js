@@ -5,21 +5,29 @@ let mapDownloadProgress = null;
 const offlineMapUrl = id => new URL('./packs/maps/'+id+'.json',location.href).href;
 const offlineMapsReady = restoreOfflineMaps();
 
+function isRasterMap(map){
+  return map?.format==='ign-wmts'||map?.format==='swisstopo-wmts';
+}
+
+function rasterName(map){
+  return map?.format==='swisstopo-wmts'?'swisstopo':'Plan IGN';
+}
+
 function validOfflineDescriptor(map){
   return map && Number.isInteger(map.version) && map.version>0
-    && (map.format==='ign-wmts' ? validMapBounds(map.bounds)
+    && (isRasterMap(map) ? validMapBounds(map.bounds)
       && Array.isArray(map.centers) && map.centers.length>0 && map.centers.length<=30
       && map.centers.every(validMapCenter) : Number.isInteger(map.bytes) && map.bytes>0);
 }
 
 function readOfflineMap(payload,id){
-  if(payload?.schema===2 && payload.id===id && /^\d{2,3}$/.test(id)
+  if(payload?.schema===2 && payload.id===id && /^(?:\d{2,3}|CH-[A-Z]{2})$/.test(id)
     && typeof payload.department==='string' && Number.isInteger(payload.version) && payload.version>0
     && validMapBounds(payload.bounds) && /^[0-9a-f-]{36}$/.test(payload.installation)
     && Number.isInteger(payload.bytes) && payload.bytes>0
     && Number.isInteger(payload.tileCount) && payload.tileCount>0)return payload;
   const features=payload?.features;
-  if(payload?.schema!==1||payload.id!==id||!/^\d{2,3}$/.test(id)
+  if(payload?.schema!==1||payload.id!==id||!/^(?:\d{2,3}|CH-[A-Z]{2})$/.test(id)
     ||typeof payload.department!=='string'||!Number.isInteger(payload.version)||payload.version<1
     ||features?.type!=='FeatureCollection'||!Array.isArray(features.features)||!features.features.length
     ||!features.features.every(f=>f?.type==='Feature' && ['department','commune','water'].includes(f.properties?.kind)
@@ -32,7 +40,7 @@ async function restoreOfflineMaps(){
   try{
     const cache=await caches.open(offlineCacheName);
     await Promise.allSettled((await cache.keys()).map(async request=>{
-      const id=new URL(request.url).pathname.match(/\/packs\/maps\/(\d{2,3})\.json$/)?.[1];
+      const id=new URL(request.url).pathname.match(/\/packs\/maps\/(\d{2,3}|CH-[A-Z]{2})\.json$/)?.[1];
       if(!id)return;
       const response=await cache.match(request);
       const map=readOfflineMap(await response.json(),id);
@@ -47,7 +55,7 @@ async function restoreOfflineMaps(){
 async function downloadOfflineMap(pack){
   const descriptor=pack?.offlineMap;
   if(!validOfflineDescriptor(descriptor))throw Error('Carte indisponible');
-  if(descriptor.format==='ign-wmts')return downloadIgnMap(pack);
+  if(isRasterMap(descriptor))return downloadRasterMap(pack);
   const url=offlineMapUrl(pack.id);
   const response=await fetch(url+'?v='+descriptor.version,{cache:'no-store'});
   if(!response.ok)throw Error('Téléchargement impossible');
@@ -122,8 +130,8 @@ function offlinePackControls(pack,canInstallPack,available){
   if(!map&&!descriptor)return {panel:'',include:''};
   const disabled=packBusy?'disabled':'';
   const canDownload=descriptor&&(!map||descriptor.version>map.version);
-  const size=descriptor?.format==='ign-wmts'
-    ? ignTiles(descriptor).length.toLocaleString('fr')+' tuiles'
+  const size=isRasterMap(descriptor)
+    ? rasterTiles(descriptor).length.toLocaleString('fr')+' tuiles'
     : descriptor?(descriptor.bytes/1024).toLocaleString('fr',{maximumFractionDigits:0})+' Ko':'';
   const installedSize=map?.schema===2?mapSizeLabel(map.bytes):'';
   const status=map?(canDownload?'Mise à jour disponible':'Installée · v'+map.version):'À télécharger';
@@ -134,7 +142,7 @@ function offlinePackControls(pack,canInstallPack,available){
     panel:`<section class="pack-part">
       <div class="pack-part-heading"><h4>Carte hors ligne</h4>
         <span class="pack-state ${map&&!canDownload?'is-installed':''}">${status}</span></div>
-      <p class="pack-meta">${map?.schema===1?'Fond de repérage':'Plan IGN'}${installedSize?' · '+installedSize:''}
+      <p class="pack-meta">${map?.schema===1&&!descriptor?'Fond de repérage':rasterName(descriptor||map)}${installedSize?' · '+installedSize:''}
         ${canDownload&&size?' · '+size+' à télécharger':''}</p>
       ${renderMapDownloadProgress(pack.id)}
       ${mapDownloadProgress?.id===pack.id?`<p class="pack-meta">Garde l’application ouverte pendant le téléchargement.</p>`:''}
@@ -166,7 +174,7 @@ function refreshOfflineMapOptions(){
 }
 
 function offlineLayer(map){
-  if(map.schema===2)return ignOfflineLayer(map);
+  if(map.schema===2)return rasterOfflineLayer(map);
   return L.geoJSON(map.features,{
     attribution:'IGN / ADMIN EXPRESS COG 2018 · INSEE · Natural Earth',
     style:feature=>{
@@ -197,7 +205,7 @@ function validMapBounds(box){
     &&box[2]>box[0]&&box[2]-box[0]<5&&box[3]>box[1]&&box[3]-box[1]<5;
 }
 
-function ignTiles({bounds,centers}){
+function rasterTiles({bounds,centers,format}){
   const tiles=new Map();
   function addBox([west,south,east,north],zoom){
     const scale=2**zoom;
@@ -205,7 +213,7 @@ function ignTiles({bounds,centers}){
     const row=lat=>Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*scale);
     for(let x=column(west);x<=column(east);x++){
       for(let y=row(north);y<=row(south);y++){
-        for(const kind of zoom<=13?['plan','relief']:['plan']){
+        for(const kind of zoom<=13&&format!=='swisstopo-wmts'?['plan','relief']:['plan']){
           tiles.set(kind+'/'+zoom+'/'+x+'/'+y,{kind,z:zoom,x,y});
         }
       }
@@ -223,7 +231,10 @@ function ignTiles({bounds,centers}){
   return [...tiles.values()];
 }
 
-function ignTileUrl(kind,z,x,y){
+function rasterTileUrl(format,kind,z,x,y){
+  if(format==='swisstopo-wmts'){
+    return 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/'+z+'/'+x+'/'+y+'.jpeg';
+  }
   const [layer,style]=ignLayers[kind];
   return 'https://data.geopf.fr/wmts?SERVICE=WMTS&VERSION=1.0.0&REQUEST=GetTile'
     +'&LAYER='+layer+'&STYLE='+style+'&FORMAT=image%2Fpng&TILEMATRIXSET=PM'
@@ -244,11 +255,11 @@ function mapDownloadResult(id){
 
 function mapDownloadError(error){
   if(error?.name==='QuotaExceededError')return 'Téléchargement interrompu : espace de stockage insuffisant.';
-  if(error?.name==='IgnDownloadError')return error.message;
+  if(error?.name==='RasterDownloadError')return error.message;
   return 'Impossible d’enregistrer la carte hors ligne.';
 }
 
-async function fetchIgnTile(url,kind){
+async function fetchRasterTile(url,kind,provider){
   const maxAttempts=kind==='plan'?3:1;
   for(let attempt=1;attempt<=maxAttempts;attempt++){
     try{
@@ -258,15 +269,15 @@ async function fetchIgnTile(url,kind){
         const blob=await response.blob();
         if(blob.size)return blob;
       }
-      const error=new Error(response.ok?'Réponse IGN non cartographique.':'Le serveur IGN a répondu HTTP '+response.status+'.');
-      error.name='IgnDownloadError';
+      const error=new Error(response.ok?'Réponse non cartographique de '+provider+'.':provider+' a répondu HTTP '+response.status+'.');
+      error.name='RasterDownloadError';
       if(response.status!==429&&response.status<500)throw error;
       if(attempt===maxAttempts)throw error;
     }catch(error){
-      if(error.name==='IgnDownloadError')throw error;
+      if(error.name==='RasterDownloadError')throw error;
       if(attempt===maxAttempts){
-        const unavailable=new Error('Le navigateur n’a pas reçu les tuiles IGN après plusieurs tentatives.');
-        unavailable.name='IgnDownloadError';
+        const unavailable=new Error('Le navigateur n’a pas reçu les tuiles de '+provider+' après plusieurs tentatives.');
+        unavailable.name='RasterDownloadError';
         throw unavailable;
       }
     }
@@ -274,16 +285,17 @@ async function fetchIgnTile(url,kind){
   }
 }
 
-async function downloadIgnMap(pack){
-  const {version,bounds,centers}=pack.offlineMap;
+async function downloadRasterMap(pack){
+  const {version,bounds,centers,format}=pack.offlineMap;
   const {id,department}=pack;
-  const map={schema:2,id,department,version,bounds,installation:crypto.randomUUID(),bytes:0,tileCount:0};
+  const map={schema:2,id,department,version,bounds,format,installation:crypto.randomUUID(),bytes:0,tileCount:0};
   const previous=offlineMaps.get(id);
-  const tiles=ignTiles({bounds,centers});
+  const tiles=rasterTiles({bounds,centers,format});
+  const provider=rasterName(map);
   if(tiles.length>2200)throw Error('Emprise trop grande');
   const cache=await caches.open(ignCacheName(map));
   let next=0;
-  const progress={id,total:tiles.length,completed:0,bytes:0,phase:'Téléchargement IGN'};
+  const progress={id,total:tiles.length,completed:0,bytes:0,phase:'Téléchargement '+provider};
   mapDownloadProgress=progress;
   renderPacks('Téléchargement de la carte…');
   let failure;
@@ -293,9 +305,9 @@ async function downloadIgnMap(pack){
   async function worker(){
     while(!failure&&next<tiles.length){
       const {kind,z,x,y}=tiles[next++];
-      const url=ignTileUrl(kind,z,x,y);
+      const url=rasterTileUrl(format,kind,z,x,y);
       try{
-        const blob=await fetchIgnTile(url,kind);
+        const blob=await fetchRasterTile(url,kind,provider);
         if(!blob){
           if(kind==='plan')missingPlan.push({z,x,y});
           continue;
@@ -323,11 +335,11 @@ async function downloadIgnMap(pack){
       let covered=false;
       for(let level=z-1;level>=7&&!covered;level--){
         const scale=2**(z-level);
-        covered=Boolean(await cache.match(ignTileUrl('plan',level,Math.floor(x/scale),Math.floor(y/scale))));
+        covered=Boolean(await cache.match(rasterTileUrl(format,'plan',level,Math.floor(x/scale),Math.floor(y/scale))));
       }
       if(!covered){
-        const error=new Error('Le serveur IGN ne fournit pas de fond pour une partie de la zone.');
-        error.name='IgnDownloadError';
+        const error=new Error(provider+' ne fournit pas de fond pour une partie de la zone.');
+        error.name='RasterDownloadError';
         throw error;
       }
     }
@@ -335,7 +347,7 @@ async function downloadIgnMap(pack){
     map.missingPlanCount=missingPlan.length;
     progress.phase='Enregistrement de la carte';
     refreshMapDownloadProgress();
-    map.reliefCount=reliefCount;
+    if(format!=='swisstopo-wmts')map.reliefCount=reliefCount;
     const registry=await caches.open(offlineCacheName);
     await registry.put(offlineMapUrl(id),new Response(JSON.stringify(map),{
       headers:{'Content-Type':'application/json'}
@@ -350,11 +362,11 @@ async function downloadIgnMap(pack){
   if(previous?.schema===2)await caches.delete(ignCacheName(previous)).catch(()=>{});
 }
 
-async function drawCachedIgnTile(context,cache,kind,{z,x,y}){
+async function drawCachedRasterTile(context,cache,format,kind,{z,x,y}){
   const start=kind==='relief'?Math.min(z,13):z;
   for(let level=start;level>=7;level--){
     const scale=2**(z-level);
-    const response=await cache.match(ignTileUrl(kind,level,Math.floor(x/scale),Math.floor(y/scale)));
+    const response=await cache.match(rasterTileUrl(format,kind,level,Math.floor(x/scale),Math.floor(y/scale)));
     if(!response)continue;
     const bitmap=await createImageBitmap(await response.blob());
     try{
@@ -366,24 +378,24 @@ async function drawCachedIgnTile(context,cache,kind,{z,x,y}){
   return false;
 }
 
-function ignOfflineLayer(map){
+function rasterOfflineLayer(map){
   const [west,south,east,north]=map.bounds;
   const bounds=L.latLngBounds([south,west],[north,east]);
   const cache=caches.open(ignCacheName(map));
   const grid=L.gridLayer({
     bounds,noWrap:true,minNativeZoom:7,maxNativeZoom:16,
-    attribution:'© IGN · Plan IGN et ombrage du relief'
+    attribution:map.format==='swisstopo-wmts'?'© swisstopo':'© IGN · Plan IGN et ombrage du relief'
   });
   grid.createTile=(coords,done)=>{
     const canvas=document.createElement('canvas');
     canvas.width=canvas.height=256;
     const context=canvas.getContext('2d');
     cache.then(async storage=>{
-      const drawn=await drawCachedIgnTile(context,storage,'plan',coords);
-      if(drawn){
+      const drawn=await drawCachedRasterTile(context,storage,map.format,'plan',coords);
+      if(drawn&&map.format!=='swisstopo-wmts'){
         context.globalCompositeOperation='multiply';
         context.globalAlpha=0.28;
-        await drawCachedIgnTile(context,storage,'relief',coords);
+        await drawCachedRasterTile(context,storage,map.format,'relief',coords);
       }
     }).then(()=>done(null,canvas),error=>done(error,canvas));
     return canvas;
@@ -393,7 +405,7 @@ function ignOfflineLayer(map){
 }
 
 function offlineMapLabel(map){
-  return (map.schema===2?(map.reliefCount?'Plan IGN et relief hors ligne':'Plan IGN hors ligne'):'Carte de repérage hors ligne')+' · '+map.department;
+  return (map.schema===2?(rasterName(map)+(map.reliefCount?' et relief':'')+' hors ligne'):'Carte de repérage hors ligne')+' · '+map.department;
 }
 
 if(typeof L!=='undefined'){
