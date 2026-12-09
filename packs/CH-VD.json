@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "id": "CH-VD",
+  "department": "Vaud (Suisse)",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "La Sauge — Centre-nature BirdLife",
+        "Vaud (Suisse)",
+        46.9752,
+        7.05487,
+        "Marais"
+      ],
+      "info": {
+        "description": "Centre-nature à Cudrefin, au bord du canal de la Broye, au voisinage des réserves de Cudrefin et du Fanel.",
+        "access": "Rejoindre le centre de La Sauge depuis la route Cudrefin–Anet. Un parcours extérieur dessert les observatoires du centre.",
+        "rules": "L’accès aux observatoires du centre suit les horaires et le tarif de BirdLife. Consulter le calendrier avant de partir.",
+        "notes": "Guetter le Martin-pêcheur depuis les observatoires, en gardant les mouvements discrets.",
+        "sources": [
+          [
+            "https://www.birdlife.ch/fr/content/la-sauge-le-point-ornithologique-de-la-sauge",
+            "BirdLife Suisse — point ornithologique"
+          ],
+          [
+            "https://www.birdlife.ch/fr/content/la-sauge-fr",
+            "BirdLife Suisse — horaires et accès"
+          ],
+          [
+            "https://mapcarta.com/fr/N420290870",
+            "Repère cartographique de La Sauge"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Alcedo atthis",
+          "note": "Le Martin-pêcheur d’Europe est signalé toute l’année par BirdLife Suisse au centre-nature.",
+          "source": "https://www.birdlife.ch/fr/content/la-sauge-le-point-ornithologique-de-la-sauge"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Chablais de Cudrefin — départ du port",
+        "Vaud (Suisse)",
+        46.95926,
+        7.01419,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Réserve de la Grande Cariçaie sur la rive vaudoise, avec roselières et hauts-fonds fréquentés par les oiseaux d’eau.",
+        "access": "Le repère situe le port de Cudrefin. Rejoindre à pied l’itinéraire balisé vers La Sauge depuis le secteur du camping.",
+        "rules": "Rester sur les chemins autorisés. Seul le chemin principal de la réserve est ouvert aux vélos.",
+        "notes": "En hiver, observer les groupes de canards au large aux jumelles ou à la longue-vue, depuis les ouvertures autorisées.",
+        "sources": [
+          [
+            "https://cdnfiles2.biolovision.net/www.ornitho.ch/pdffiles/newsletter/vosoiseauxnov11mei-2510.pdf#page=3",
+            "Ornitho.ch — présentation du Chablais de Cudrefin"
+          ],
+          [
+            "https://grande-caricaie.ch/fr/adaptation-du-balisage-dans-deux-reserves-naturelles/",
+            "Grande Cariçaie — balisage"
+          ],
+          [
+            "https://grande-caricaie.ch/fr/recherche-de-fonds-pour-un-observatoire-a-cudrefin/",
+            "Grande Cariçaie — chemin entre Cudrefin et La Sauge"
+          ],
+          [
+            "https://explore.predictwind.com/fr/marinas/switzerland/vaud/port-de-cudrefin",
+            "Coordonnées du port"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Netta rufina",
+          "note": "Espèce citée par la feuille de liaison romande d’ornitho.ch pour le secteur vaudois du Chablais de Cudrefin en saison froide.",
+          "source": "https://cdnfiles2.biolovision.net/www.ornitho.ch/pdffiles/newsletter/vosoiseauxnov11mei-2510.pdf#page=3"
+        },
+        {
+          "latin": "Aythya ferina",
+          "note": "Espèce citée par la feuille de liaison romande d’ornitho.ch pour le secteur vaudois du Chablais de Cudrefin en saison froide.",
+          "source": "https://cdnfiles2.biolovision.net/www.ornitho.ch/pdffiles/newsletter/vosoiseauxnov11mei-2510.pdf#page=3"
+        },
+        {
+          "latin": "Aythya fuligula",
+          "note": "Espèce citée par la feuille de liaison romande d’ornitho.ch pour le secteur vaudois du Chablais de Cudrefin en saison froide.",
+          "source": "https://cdnfiles2.biolovision.net/www.ornitho.ch/pdffiles/newsletter/vosoiseauxnov11mei-2510.pdf#page=3"
+        },
+        {
+          "latin": "Cygnus olor",
+          "note": "Espèce citée par la feuille de liaison romande d’ornitho.ch pour le secteur vaudois du Chablais de Cudrefin en saison froide.",
+          "source": "https://cdnfiles2.biolovision.net/www.ornitho.ch/pdffiles/newsletter/vosoiseauxnov11mei-2510.pdf#page=3"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Champ-Pittet — Grèves de Cheseaux",
+        "Vaud (Suisse)",
+        46.7826,
+        6.66395,
+        "Marais"
+      ],
+      "info": {
+        "description": "Porte d’entrée de la Grande Cariçaie à Cheseaux-Noréaz, avec des sentiers à travers les marais et roselières et une tour d’observation.",
+        "access": "Le repère indique le Centre Pro Natura. Suivre les sentiers balisés vers le marais et la tour.",
+        "rules": "Les sentiers extérieurs et la tour sont accessibles librement. L’observatoire au ras de l’eau a des conditions d’accès distinctes indiquées par Pro Natura.",
+        "notes": "La tour permet de repérer les oiseaux sur un vaste secteur. Vérifier les conditions d’accès à l’observatoire bas pour une séance photo au niveau de l’eau.",
+        "sources": [
+          [
+            "https://www.pronatura.ch/fr/wimmelbuch-4",
+            "Pro Natura — faune et tour de Champ-Pittet"
+          ],
+          [
+            "https://www.pronatura-champ-pittet.ch/fr/infos-pratiques",
+            "Pro Natura — accès"
+          ],
+          [
+            "https://yverdonlesbainsregion.ch/en/poi/pro-natura-centre-champ-pittet/",
+            "Tourisme Nord vaudois — coordonnées"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Alcedo atthis",
+          "note": "Le Martin-pêcheur est présenté par Pro Natura dans la fiche de Champ-Pittet.",
+          "source": "https://www.pronatura.ch/fr/wimmelbuch-4"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Les Grangettes — depuis Villeneuve",
+        "Vaud (Suisse)",
+        46.39838,
+        6.92691,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Réserve du delta du Rhône sur le Léman, entre Villeneuve et Noville, avec roselières et forêts alluviales.",
+        "access": "L’épingle marque la gare de Villeneuve, point de départ côté est. Suivre depuis Villeneuve les itinéraires balisés des Grangettes.",
+        "rules": "Respecter le balisage et les zones de tranquillité. Observer depuis les chemins et points de vue aménagés.",
+        "notes": "Prévoir des jumelles ou un téléobjectif pour les secteurs ouverts du lac, notamment en hiver et lors des passages printaniers.",
+        "sources": [
+          [
+            "https://www.vaud.ch/tourisme/activites/reserve-naturelle-des-grangettes/",
+            "Canton de Vaud — itinéraires et faune"
+          ],
+          [
+            "https://www.pronatura.ch/fr/reserve-naturelle-les-grangettes",
+            "Pro Natura — réserve des Grangettes"
+          ],
+          [
+            "https://mapcarta.com/fr/36271288",
+            "Coordonnées de la gare de Villeneuve"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Alcedo atthis",
+          "note": "Le canton de Vaud cite le Martin-pêcheur parmi les oiseaux observables dans la réserve.",
+          "source": "https://www.vaud.ch/tourisme/activites/reserve-naturelle-des-grangettes/"
+        }
+      ]
+    }
+  ]
+}
