@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "id": "CH-NE",
+  "department": "Neuchâtel (Suisse)",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Rives du lac — Marin à Neuchâtel",
+        "Neuchâtel (Suisse)",
+        47.004392,
+        7.020239,
+        "Lac"
+      ],
+      "info": {
+        "description": "Secteur de rive du lac de Neuchâtel suivi par la section neuchâteloise du Groupe des Jeunes de Nos Oiseaux pour les comptages d’hivernants.",
+        "access": "Le repère situe la place de pique-nique de la Ramée, côté Marin. Le rendez-vous du comptage publié est à l’arrêt Marin-Indienne.",
+        "rules": "Observer depuis les accès publics et respecter les restrictions locales.",
+        "notes": "En hiver, scruter l’eau depuis les ouvertures de la rive. Les signalements concernent le secteur de comptage entre Marin et Neuchâtel.",
+        "sources": [
+          [
+            "https://gdj.nosoiseaux.ch/activites/recensement-suisse-des-hivernants-entre-marin-et-neuchatel",
+            "Groupe des Jeunes de Nos Oiseaux"
+          ],
+          [
+            "https://static.mycity.travel/manage/uploads/8/58/106511/2/places-de-pique-nique.pdf#page=6",
+            "Jura Trois-Lacs — repère de la Ramée"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Fulica atra",
+          "note": "Espèce citée lors de la présentation du recensement hivernal de 2026 sur le secteur Marin–Neuchâtel.",
+          "source": "https://gdj.nosoiseaux.ch/activites/recensement-suisse-des-hivernants-entre-marin-et-neuchatel"
+        },
+        {
+          "latin": "Netta rufina",
+          "note": "Espèce citée lors de la présentation du recensement hivernal de 2026 sur le secteur Marin–Neuchâtel.",
+          "source": "https://gdj.nosoiseaux.ch/activites/recensement-suisse-des-hivernants-entre-marin-et-neuchatel"
+        },
+        {
+          "latin": "Anas platyrhynchos",
+          "note": "Espèce citée lors de la présentation du recensement hivernal de 2026 sur le secteur Marin–Neuchâtel.",
+          "source": "https://gdj.nosoiseaux.ch/activites/recensement-suisse-des-hivernants-entre-marin-et-neuchatel"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Lac de Biaufond — côté neuchâtelois",
+        "Neuchâtel (Suisse)",
+        47.16377,
+        6.8584,
+        "Lac"
+      ],
+      "info": {
+        "description": "Retenue du Doubs franco-suisse intéressante pour les oiseaux d’eau en période hivernale.",
+        "access": "Le repère indique l’arrêt « Biaufond, douane », côté La Chaux-de-Fonds. Suivre les itinéraires balisés du bord du Doubs.",
+        "rules": "Rester sur les cheminements autorisés et consulter les indications sur place.",
+        "notes": "Explorer au téléobjectif les oiseaux au large et le long de la rive depuis les ouvertures du parcours.",
+        "sources": [
+          [
+            "https://gdj.nosoiseaux.ch/activites/lac-de-biaufond",
+            "Groupe des Jeunes de Nos Oiseaux"
+          ],
+          [
+            "https://www.j3l.ch/fr/V1599/a-faire/sport-loisirs/randonnee/le-long-du-doubs-franco-suisse",
+            "Neuchâtel Tourisme — itinéraire du Doubs"
+          ],
+          [
+            "https://mapcarta.com/fr/N983858173",
+            "Coordonnées de l’arrêt Biaufond, douane"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Mareca strepera",
+          "note": "Espèce signalée sur le lac dans la présentation de la sortie ornithologique de novembre 2026.",
+          "source": "https://gdj.nosoiseaux.ch/activites/lac-de-biaufond"
+        },
+        {
+          "latin": "Tachybaptus ruficollis",
+          "note": "Espèce signalée sur le lac dans la présentation de la sortie ornithologique de novembre 2026.",
+          "source": "https://gdj.nosoiseaux.ch/activites/lac-de-biaufond"
+        },
+        {
+          "latin": "Ardea alba",
+          "note": "Espèce signalée sur le lac dans la présentation de la sortie ornithologique de novembre 2026.",
+          "source": "https://gdj.nosoiseaux.ch/activites/lac-de-biaufond"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Lac des Taillères — La Brévine",
+        "Neuchâtel (Suisse)",
+        46.97128,
+        6.588105,
+        "Lac"
+      ],
+      "info": {
+        "description": "Lac du Jura neuchâtelois à 1 039 m d’altitude, entre pâturages et lisières.",
+        "parking": "Grand parking du lac, à environ 3 km à l’ouest de La Brévine. Le repère indique ce parking.",
+        "access": "Observer depuis les accès publics du bord du lac.",
+        "rules": "Respecter les clôtures et les consignes affichées.",
+        "notes": "Site de repérage photo. Les espèces restent à renseigner avec des observations récentes et précisément localisées.",
+        "sources": [
+          [
+            "https://www.j3l.ch/fr/P34125/lieux/sites-naturels/lac-des-tailleres",
+            "Neuchâtel Tourisme"
+          ],
+          [
+            "https://static.mycity.travel/manage/uploads/8/58/102691/4/liste-des-bornes-euro-relais.pdf#page=1",
+            "Jura Trois-Lacs — coordonnées du parking"
+          ]
+        ]
+      }
+    }
+  ]
+}
