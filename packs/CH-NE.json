@@ -117,6 +117,61 @@
           ]
         ]
       }
+    },
+    {
+      "site": [
+        "Réserve du Bas-Lac — La Tène",
+        "Neuchâtel (Suisse)",
+        47.00469,
+        7.02162,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Secteur neuchâtelois de la réserve du Bas-Lac, au nord-est du lac de Neuchâtel. Le complexe de zones humides voisin du Fanel et de Cudrefin associe roselières et hauts-fonds où se concentrent des oiseaux d’eau.",
+        "access": "Rejoindre le secteur de La Tène depuis Marin-Épagnier. L’épingle situe le secteur public de la plage de La Tène, un repère de départ distinct du point d’observation. Suivre sur place le balisage vers le chemin du môle de la Thielle.",
+        "rules": "Dans la réserve neuchâteloise, seul le chemin du môle de la Thielle est ouvert au public, selon le gestionnaire. Les tours du Fanel sont réservées aux membres des associations gestionnaires.",
+        "notes": "Observer les oiseaux d’eau depuis le chemin autorisé, aux jumelles ou au téléobjectif. Les espèces citées par BirdLife sont documentées à l’échelle du complexe Fanel–Cudrefin, sans garantie de visibilité depuis La Tène.",
+        "sources": [
+          [
+            "https://grande-caricaie.ch/fr/adaptation-du-balisage-dans-deux-reserves-naturelles/",
+            "Grande Cariçaie — accès et balisage"
+          ],
+          [
+            "https://www.birdlife.ch/fr/node/3752",
+            "BirdLife Suisse — oiseaux et accès au Fanel"
+          ],
+          [
+            "https://www.j3l.ch/fr/P39551/a-faire/sport-loisirs/activites-aquatiques/plage-de-la-tene",
+            "Neuchâtel Tourisme — accès à La Tène"
+          ],
+          [
+            "https://mapcarta.com/fr/36356486",
+            "Repère cartographique du secteur La Tène Plage"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Chroicocephalus ridibundus",
+          "note": "Espèce nicheuse signalée par BirdLife à l’échelle du complexe Fanel–Cudrefin.",
+          "source": "https://www.birdlife.ch/fr/node/3752"
+        },
+        {
+          "latin": "Ixobrychus minutus",
+          "note": "Espèce citée par BirdLife dans les roselières du complexe Fanel–Cudrefin.",
+          "source": "https://www.birdlife.ch/fr/node/3752"
+        },
+        {
+          "latin": "Panurus biarmicus",
+          "note": "Espèce citée par BirdLife dans les roselières du complexe Fanel–Cudrefin.",
+          "source": "https://www.birdlife.ch/fr/node/3752"
+        },
+        {
+          "latin": "Acrocephalus arundinaceus",
+          "note": "Espèce citée par BirdLife dans les roselières du complexe Fanel–Cudrefin.",
+          "source": "https://www.birdlife.ch/fr/node/3752"
+        }
+      ]
     }
   ]
 }
