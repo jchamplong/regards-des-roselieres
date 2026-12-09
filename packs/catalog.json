@@ -258,6 +258,13 @@
           ]
         ]
       }
+    },
+    {
+      "id": "CH-NE",
+      "department": "Neuchâtel (Suisse)",
+      "version": 1,
+      "count": 3,
+      "bytes": 5249
     }
   ]
 }
