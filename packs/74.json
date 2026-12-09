@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "74",
   "department": "Haute-Savoie",
-  "version": 2,
+  "version": 3,
   "entries": [
     {
       "site": [
@@ -28,7 +28,39 @@
             "cen-haute-savoie.org"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Acrocephalus arundinaceus",
+          "note": "Espèce recensée dans l’inventaire public de la réserve naturelle.",
+          "source": "https://reserves-naturelles.org/reserves/bout-du-lac-dannecy/"
+        },
+        {
+          "latin": "Acrocephalus scirpaceus",
+          "note": "Espèce recensée dans l’inventaire public de la réserve naturelle.",
+          "source": "https://reserves-naturelles.org/reserves/bout-du-lac-dannecy/"
+        },
+        {
+          "latin": "Alcedo atthis",
+          "note": "Espèce recensée dans l’inventaire public de la réserve naturelle.",
+          "source": "https://reserves-naturelles.org/reserves/bout-du-lac-dannecy/"
+        },
+        {
+          "latin": "Emberiza schoeniclus",
+          "note": "Espèce recensée dans l’inventaire public de la réserve naturelle.",
+          "source": "https://reserves-naturelles.org/reserves/bout-du-lac-dannecy/"
+        },
+        {
+          "latin": "Fulica atra",
+          "note": "Espèce recensée dans l’inventaire public de la réserve naturelle.",
+          "source": "https://reserves-naturelles.org/reserves/bout-du-lac-dannecy/"
+        },
+        {
+          "latin": "Mergus merganser",
+          "note": "Espèce recensée dans l’inventaire public de la réserve naturelle.",
+          "source": "https://reserves-naturelles.org/reserves/bout-du-lac-dannecy/"
+        }
+      ]
     },
     {
       "site": [
@@ -58,7 +90,39 @@
             "cen-haute-savoie.org"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Alcedo atthis",
+          "note": "Reproduction régulière signalée dans la notice Natura 2000 du delta.",
+          "source": "https://www.ville-publier.fr/wp-content/uploads/2026/02/Rapport-de-presentation_evaluation-environnementale.pdf#page=125"
+        },
+        {
+          "latin": "Aythya fuligula",
+          "note": "Reproduction régulière signalée dans la notice Natura 2000 du delta.",
+          "source": "https://www.ville-publier.fr/wp-content/uploads/2026/02/Rapport-de-presentation_evaluation-environnementale.pdf#page=125"
+        },
+        {
+          "latin": "Tachybaptus ruficollis",
+          "note": "Reproduction régulière signalée dans la notice Natura 2000 du delta.",
+          "source": "https://www.ville-publier.fr/wp-content/uploads/2026/02/Rapport-de-presentation_evaluation-environnementale.pdf#page=125"
+        },
+        {
+          "latin": "Chroicocephalus ridibundus",
+          "note": "Reproduction régulière signalée dans la notice Natura 2000 du delta.",
+          "source": "https://www.ville-publier.fr/wp-content/uploads/2026/02/Rapport-de-presentation_evaluation-environnementale.pdf#page=125"
+        },
+        {
+          "latin": "Mergus merganser",
+          "note": "Le delta est signalé comme site de nourrissage dans la notice Natura 2000.",
+          "source": "https://www.ville-publier.fr/wp-content/uploads/2026/02/Rapport-de-presentation_evaluation-environnementale.pdf#page=125"
+        },
+        {
+          "latin": "Ardea cinerea",
+          "note": "Le delta est signalé comme site de nourrissage dans la notice Natura 2000.",
+          "source": "https://www.ville-publier.fr/wp-content/uploads/2026/02/Rapport-de-presentation_evaluation-environnementale.pdf#page=125"
+        }
+      ]
     },
     {
       "site": [
@@ -84,7 +148,29 @@
             "auvergne-rhone-alpes.lpo.fr"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Egretta garzetta",
+          "note": "Espèce signalée parmi les oiseaux utilisant la prairie inondée comme halte migratoire.",
+          "source": "https://www.thonon-leman-tourisme.com/patrimoine-naturel/domaine-de-guidou/"
+        },
+        {
+          "latin": "Ardea purpurea",
+          "note": "Espèce signalée parmi les oiseaux utilisant la prairie inondée comme halte migratoire.",
+          "source": "https://www.thonon-leman-tourisme.com/patrimoine-naturel/domaine-de-guidou/"
+        },
+        {
+          "latin": "Nycticorax nycticorax",
+          "note": "Espèce signalée parmi les oiseaux utilisant la prairie inondée comme halte migratoire.",
+          "source": "https://www.thonon-leman-tourisme.com/patrimoine-naturel/domaine-de-guidou/"
+        },
+        {
+          "latin": "Anas crecca",
+          "note": "Espèce signalée parmi les oiseaux utilisant la prairie inondée comme halte migratoire.",
+          "source": "https://www.thonon-leman-tourisme.com/patrimoine-naturel/domaine-de-guidou/"
+        }
+      ]
     },
     {
       "site": [
@@ -110,7 +196,34 @@
             "ledauphine.com"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Mergus merganser",
+          "note": "Espèce citée par le Groupe ornithologique du Bassin genevois parmi les oiseaux d’eau observables occasionnellement en hiver dans le secteur du lac.",
+          "source": "https://www.gobg.ch/nouvelles/bois-de-jussy-vallon-du-foron"
+        },
+        {
+          "latin": "Aythya ferina",
+          "note": "Espèce citée par le Groupe ornithologique du Bassin genevois parmi les oiseaux d’eau observables occasionnellement en hiver dans le secteur du lac.",
+          "source": "https://www.gobg.ch/nouvelles/bois-de-jussy-vallon-du-foron"
+        },
+        {
+          "latin": "Mareca strepera",
+          "note": "Espèce citée par le Groupe ornithologique du Bassin genevois parmi les oiseaux d’eau observables occasionnellement en hiver dans le secteur du lac.",
+          "source": "https://www.gobg.ch/nouvelles/bois-de-jussy-vallon-du-foron"
+        },
+        {
+          "latin": "Anas crecca",
+          "note": "Espèce citée par le Groupe ornithologique du Bassin genevois parmi les oiseaux d’eau observables occasionnellement en hiver dans le secteur du lac.",
+          "source": "https://www.gobg.ch/nouvelles/bois-de-jussy-vallon-du-foron"
+        },
+        {
+          "latin": "Netta rufina",
+          "note": "Espèce citée par le Groupe ornithologique du Bassin genevois parmi les oiseaux d’eau observables occasionnellement en hiver dans le secteur du lac.",
+          "source": "https://www.gobg.ch/nouvelles/bois-de-jussy-vallon-du-foron"
+        }
+      ]
     },
     {
       "site": [
@@ -136,7 +249,14 @@
             "hautesavoiemontblanc-tourisme.com"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Acrocephalus scirpaceus",
+          "note": "Rousserolle effarvatte signalée sur le sentier de découverte du marais.",
+          "source": "https://www.lac-annecy.com/parcours-sentier-thematique/marais-de-poisy-poisy/"
+        }
+      ]
     },
     {
       "site": [
@@ -162,7 +282,44 @@
             "patrimoines.savoie.fr"
           ]
         ]
-      }
+      },
+      "species": [
+        {
+          "latin": "Alcedo atthis",
+          "note": "Espèce signalée sur les étangs par l’association locale dans un compte rendu publié par la commune de Bloye.",
+          "source": "https://bloye.fr/association-des-etangs-et-du-moulin-de-crosagny/"
+        },
+        {
+          "latin": "Ixobrychus minutus",
+          "note": "Espèce signalée sur les étangs par l’association locale dans un compte rendu publié par la commune de Bloye.",
+          "source": "https://bloye.fr/association-des-etangs-et-du-moulin-de-crosagny/"
+        },
+        {
+          "latin": "Nycticorax nycticorax",
+          "note": "Espèce signalée sur les étangs par l’association locale dans un compte rendu publié par la commune de Bloye.",
+          "source": "https://bloye.fr/association-des-etangs-et-du-moulin-de-crosagny/"
+        },
+        {
+          "latin": "Ardea cinerea",
+          "note": "Espèce signalée sur les étangs par l’association locale dans un compte rendu publié par la commune de Bloye.",
+          "source": "https://bloye.fr/association-des-etangs-et-du-moulin-de-crosagny/"
+        },
+        {
+          "latin": "Ardea alba",
+          "note": "Espèce signalée sur les étangs par l’association locale dans un compte rendu publié par la commune de Bloye.",
+          "source": "https://bloye.fr/association-des-etangs-et-du-moulin-de-crosagny/"
+        },
+        {
+          "latin": "Aythya ferina",
+          "note": "Espèce signalée sur les étangs par l’association locale dans un compte rendu publié par la commune de Bloye.",
+          "source": "https://bloye.fr/association-des-etangs-et-du-moulin-de-crosagny/"
+        },
+        {
+          "latin": "Circus aeruginosus",
+          "note": "Espèce signalée sur les étangs par l’association locale dans un compte rendu publié par la commune de Bloye.",
+          "source": "https://bloye.fr/association-des-etangs-et-du-moulin-de-crosagny/"
+        }
+      ]
     },
     {
       "site": [
