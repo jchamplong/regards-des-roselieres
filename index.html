@@ -615,6 +615,10 @@ async function refreshPackCatalog(){
 }
 async function changeDepartmentPack(id,download){
   if(packBusy)return;
+  if(!download){
+    const installed=installedPacks.find(pack=>pack.id===id);
+    if(!installed||!confirm('Retirer les fiches du pack '+installed.department+' ? La carte téléchargée et tes données personnelles resteront disponibles.'))return;
+  }
   const descriptor=packCatalog.find(p=>p.id===id);
   if(download&&!descriptor)return;
   const includeMap = download && document.getElementById('includeMap'+id)?.checked;
