@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.5.0-cartes';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.5.1-cartes';const FILES=[
   './',
   './index.html',
   './vendor/leaflet.js',
