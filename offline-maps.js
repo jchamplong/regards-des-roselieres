@@ -62,6 +62,10 @@ async function downloadOfflineMap(pack){
 
 async function changeOfflineMap(id,download){
   if(packBusy)return;
+  if(!download){
+    const installed=offlineMaps.get(id);
+    if(!installed||!confirm('Retirer la carte hors ligne du pack '+installed.department+' ? Les fiches de lieux et tes données personnelles resteront disponibles.'))return;
+  }
   packBusy=true;
   renderPacks(download?'Téléchargement de la carte…':'Retrait de la carte…');
   let message;
