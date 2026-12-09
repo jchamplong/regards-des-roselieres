@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.4.5-carnet';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.4.6-observations';const FILES=[
   './',
   './index.html',
   './manifest.webmanifest',
