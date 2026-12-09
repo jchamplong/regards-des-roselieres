@@ -34,7 +34,11 @@
       "department": "Haute-Savoie",
       "version": 3,
       "count": 7,
-      "bytes": 16033
+      "bytes": 16033,
+      "offlineMap": {
+        "version": 1,
+        "bytes": 375274
+      }
     },
     {
       "id": "01",
