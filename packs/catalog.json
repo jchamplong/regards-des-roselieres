@@ -263,8 +263,8 @@
       "id": "CH-NE",
       "department": "Neuchâtel (Suisse)",
       "version": 1,
-      "count": 3,
-      "bytes": 5249,
+      "count": 4,
+      "bytes": 8023,
       "offlineMap": {
         "version": 1,
         "format": "swisstopo-wmts",
@@ -286,6 +286,10 @@
           [
             46.97128,
             6.588105
+          ],
+          [
+            47.00469,
+            7.02162
           ]
         ]
       }
