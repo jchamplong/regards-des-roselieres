@@ -264,7 +264,31 @@
       "department": "Neuchâtel (Suisse)",
       "version": 1,
       "count": 3,
-      "bytes": 5249
+      "bytes": 5249,
+      "offlineMap": {
+        "version": 1,
+        "format": "swisstopo-wmts",
+        "bounds": [
+          6.43,
+          46.84,
+          7.13,
+          47.23
+        ],
+        "centers": [
+          [
+            47.004392,
+            7.020239
+          ],
+          [
+            47.16377,
+            6.8584
+          ],
+          [
+            46.97128,
+            6.588105
+          ]
+        ]
+      }
     }
   ]
 }
