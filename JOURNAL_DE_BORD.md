@@ -79,14 +79,14 @@ Lot 5 : planche validée par Jean-Marc. Six WebP individuels détourés et véri
 | V2.8 alpha 5 · Cartes | Planifiée | Évaluer les sources cartographiques autorisées et tester le téléchargement puis la consultation hors connexion par département. |
 | V2.8 bêta · Préparation des sorties | Planifiée | Intégrer la saisonnalité, la météo et les observations récentes dans le parcours de préparation. |
 | V2.8 finale · Stabilisation | Planifiée | Vérifier les parcours sur Android, la saisie hors connexion et la sauvegarde/restauration avant de stabiliser la version. |
-| Après la V2.8 · Distribution, comptes et partage | À cadrer | Pilote sur invitation. Valider successivement l’installation via un lien HTTPS, le carnet privé synchronisé et le partage avec retrait d’accès. |
+| Après la V2.8 · Distribution, comptes et partage | À cadrer | Valider l’installation via HTTPS puis la synchronisation privée d’un même compte sur plusieurs appareils. Tester ensuite le partage sur invitation et son retrait. |
 
 Pour les prochaines versions candidates, mettre en service la prévisualisation HTTPS sur une adresse distincte de l’application publique. Elle servira aux tests Android avant fusion.
 ## Publication de l’alpha 4.1
 
 Le 5 décembre 2026, à la demande de Jean-Marc, la [PR nº 13](https://github.com/jchamplong/regards-des-roselieres/pull/13) a été fusionnée (`7114821`) pour permettre les essais sur le site public. [Déploiement GitHub Pages réussi](https://github.com/jchamplong/regards-des-roselieres/actions/runs/47526809676). Validation Android en attente.
 
-## Après la V2.8 — comptes et partage des observations
+## Après la V2.8 — synchronisation personnelle et partage des observations
 
 Chantier de cadrage proposé par Jean-Marc. Objectif : distribuer l’application à d’autres observateurs, leur permettre de créer un compte et de choisir les données qu’ils partagent.
 
@@ -95,7 +95,9 @@ Chantier de cadrage proposé par Jean-Marc. Objectif : distribuer l’applicatio
 - Tester le partage d’observations choisies en lecture seule avec un petit groupe sur invitation. Définir les champs visibles, le retrait du partage et le traitement des coordonnées sensibles, des notes et des photos, y compris les métadonnées GPS des images.
 - Évaluer un service hébergé pour les comptes, la base et les photos. Vérifier les droits d’accès côté serveur et prévoir l’export et la suppression du compte avant ouverture élargie.
 
-Premier jalon proposé : deux comptes de test, une observation créée hors ligne, synchronisée au retour du réseau puis partagée et retirée. Le choix du fournisseur et le calendrier restent à cadrer.
+Premier jalon : utiliser le même compte privé sur un téléphone et un ordinateur. Apporter un carnet existant par import volontaire, saisir une observation hors ligne, la retrouver sur le second appareil après reconnexion, puis vérifier qu’une correction effectuée sur l’ordinateur remonte sur le téléphone. Vérifier ensuite ce parcours sur iPad. Le carnet, les sorties et les lieux personnels sont les données prioritaires. Le traitement des photos et des préférences reste à préciser.
+
+Second jalon : ajouter un autre compte invité et vérifier que seules les observations choisies sont visibles par ce compte, puis que le retrait du partage prend effet. Le choix du fournisseur et le calendrier restent à cadrer.
 
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
