@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.5.8-selecteurs';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.5.9-carte';const FILES=[
   './',
   './index.html',
   './vendor/leaflet.js',
