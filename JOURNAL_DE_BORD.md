@@ -107,6 +107,14 @@ Second jalon : ajouter un autre compte invité et vérifier que seules les obser
 
 Premier essai : ajouter une photo à un lieu sur le téléphone hors connexion, la retrouver sur le PC après reconnexion, puis vérifier le remplacement et la suppression sur les deux appareils.
 
+## Création d’un compte depuis l’application
+
+À prévoir dans la prochaine évolution avec les photos des lieux. Ajouter « Créer un compte » dans « Compte et synchronisation » pour que l’utilisateur puisse saisir son adresse et choisir son mot de passe dans l’application. Utiliser Supabase Auth et confirmer l’adresse avant la première connexion.
+
+Pour le pilote, privilégier les inscriptions sur invitation avec validation côté serveur. Un nouveau compte dispose d’un carnet privé. L’accès au groupe de partage reste soumis à une invitation distincte. Prévoir le parcours de réinitialisation du mot de passe, les erreurs d’inscription et la connexion avec les comptes existants.
+
+Premier essai : depuis un navigateur vierge, créer un compte invité, confirmer l’adresse, se connecter, puis vérifier que le carnet privé fonctionne et qu’aucune observation du groupe n’est visible avant autorisation.
+
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
 ## Prévisualisation HTTPS avant fusion
