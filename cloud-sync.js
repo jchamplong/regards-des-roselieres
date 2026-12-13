@@ -126,6 +126,150 @@
     member = membership.length > 0;
     membersFeed = await api('pilot_observations?select=id,owner,species,observed_on,sector&order=created_at.desc&limit=100');
   }
+  const photoKey = 'reedCloudPhotos';
+  let photoConflict = null;
+  let photoNotice = '';
+  const photoState = () => readStored(localStorage, photoKey);
+  const photoSnapshot = () => JSON.stringify(local().photos());
+  function savePhotoState(revision, hash) {
+    localStorage.setItem(photoKey, JSON.stringify({owner: session.user.id, revision, hash}));
+  }
+  async function photoRemote(includeImage = false) {
+    const fields = includeImage ? 'revision,snapshot' : 'revision';
+    return (await api('private_place_photos?select=' + fields + '&limit=1'))[0] ?? null;
+  }
+  async function pushPhotos(value, remote, hash) {
+    const saved = await api('private_place_photos' + (remote ? '?revision=eq.' + remote.revision : ''), {
+      method: remote ? 'PATCH' : 'POST',
+      body: {revision: (remote?.revision ?? 0) + 1, snapshot: value},
+      prefer: 'return=representation'
+    });
+    if (saved.length !== 1) throw Error('Les photos distantes ont changé.');
+    savePhotoState(saved[0].revision, hash);
+  }
+  async function pullPhotos(expectedRevision, previous) {
+    const remote = await photoRemote(true);
+    if (!remote || remote.revision !== expectedRevision) throw Error('Les photos distantes ont changé.');
+    const hash = await digest(remote.snapshot);
+    if (staleTab || local().editing() || photoSnapshot() !== previous) return false;
+    local().applyPhotos(JSON.parse(remote.snapshot));
+    savePhotoState(remote.revision, hash);
+    return true;
+  }
+  async function syncPhotos(enable = false) {
+    const state = photoState();
+    if ((!enable && !state) || staleTab || local().editing() || photoConflict) return;
+    if (state && state.owner !== session.user.id) throw Error('Photos associées à un autre compte.');
+    const value = photoSnapshot();
+    const [remote, hash] = await Promise.all([photoRemote(), digest(value)]);
+    if (staleTab || local().editing() || photoSnapshot() !== value) return;
+    if (!remote && !state?.revision) {
+      await pushPhotos(value, null, hash);
+    } else if (remote && state?.revision === remote.revision) {
+      if (hash !== state.hash) await pushPhotos(value, remote, hash);
+    } else if (remote && (state?.hash === hash || !state && value === '{}')) {
+      if (!await pullPhotos(remote.revision, value)) return;
+    } else {
+      photoConflict = {remote, value};
+      photoNotice = 'Les photos du compte et de cet appareil diffèrent.';
+      return;
+    }
+    photoNotice = 'Photos synchronisées.';
+  }
+  async function resolvePhotos(useDevice) {
+    const pending = photoConflict;
+    if (!pending || staleTab || local().editing()) return;
+    const remote = await photoRemote();
+    if (photoSnapshot() !== pending.value || remote?.revision !== pending.remote?.revision) {
+      photoConflict = null;
+      await syncPhotos(true);
+      return;
+    }
+    if (useDevice) {
+      const hash = await digest(pending.value);
+      if (staleTab || local().editing() || photoSnapshot() !== pending.value) return;
+      await pushPhotos(pending.value, remote, hash);
+    } else if (!await pullPhotos(remote.revision, pending.value)) return;
+    photoConflict = null;
+    photoNotice = 'Photos synchronisées.';
+  }
+  async function syncPrivate() {
+    await sync();
+    try { await syncPhotos(); }
+    catch { photoNotice = 'Photos en attente de synchronisation.'; }
+  }
+  let authMode = 'login';
+  let recoveryToken;
+  const redirect = new URL('./', location.href).href;
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  if (fragment.get('type') === 'recovery' && fragment.has('access_token')) {
+    recoveryToken = fragment.get('access_token');
+    authMode = 'newPassword';
+    history.replaceState(null, '', location.pathname + location.search);
+  } else if (fragment.get('type') === 'signup' && fragment.has('access_token')) {
+    history.replaceState(null, '', location.pathname + location.search);
+    notice = 'Adresse confirmée. Connecte-toi pour ouvrir ton carnet.';
+  }
+  function drawAuth(view, status) {
+    const mode = authMode;
+    const hasEmail = mode !== 'newPassword';
+    const hasPassword = mode !== 'recover';
+    const labels = {login:'Se connecter', signup:'Créer mon compte', recover:'Envoyer le lien', newPassword:'Enregistrer le mot de passe'};
+    view.innerHTML = status + '<form>' +
+      (hasEmail ? '<label>Adresse e-mail<input name="email" required type="email" autocomplete="username"></label>' : '') +
+      (hasPassword ? '<label>Mot de passe<input name="password" required type="password" '+
+        (mode === 'login' ? 'autocomplete="current-password"' : 'minlength="8" autocomplete="new-password"') + '></label>' : '') +
+      '<button>' + labels[mode] + '</button></form><div class="settings-actions">' +
+      (mode === 'login' ? (config.signupEnabled?'<button data-mode="signup">Créer un compte</button> ':'')+'<button data-mode="recover">Mot de passe oublié</button>' :
+        '<button data-mode="login">Revenir à la connexion</button>') + '</div>';
+    view.querySelectorAll('[data-mode]').forEach(button => button.onclick = () => {
+      if (busy) return;
+      authMode = button.dataset.mode; recoveryToken = null; notice = ''; draw();
+    });
+    view.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      const fields = new FormData(event.currentTarget);
+      event.currentTarget.reset();
+      const email = fields.get('email')?.trim();
+      const password = fields.get('password');
+      run(async () => {
+        if (mode === 'signup') {
+          await request('/auth/v1/signup?redirect_to=' + encodeURIComponent(redirect), {
+            method:'POST', body:{email,password}
+          });
+          authMode = 'login';
+          notice = 'Consulte tes e-mails pour confirmer ton adresse si ton inscription a été autorisée.';
+        } else if (mode === 'recover') {
+          await request('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirect), {
+            method:'POST', body:{email}
+          });
+          authMode = 'login';
+          notice = 'Si ce compte existe, un lien de récupération te sera envoyé.';
+        } else if (mode === 'newPassword') {
+          await request('/auth/v1/user', {method:'PUT', token:recoveryToken, body:{password}});
+          recoveryToken = null;
+          sessionStorage.removeItem(sessionKey);
+          session = null;
+          authMode = 'login';
+          notice = 'Mot de passe mis à jour. Connecte-toi avec ton nouveau mot de passe.';
+        } else {
+          const value = await request('/auth/v1/token?grant_type=password', {
+            method:'POST', body:{email,password}
+          });
+          const anchor = readStored(localStorage, anchorKey);
+          if ([anchor, photoState()].some(state=>state && state.owner !== value.user.id)) {
+            notice = 'Ce carnet est associé à un autre compte. Utilise un profil de navigateur distinct.';
+            return;
+          }
+          keepSession(value);
+          notice = 'Compte connecté.';
+          await syncPrivate();
+        }
+      }, mode === 'signup' ? 'Inscription indisponible. Vérifie ton adresse invitée et réessaie.' :
+        mode === 'newPassword' ? 'Lien expiré ou mot de passe refusé. Demande un nouveau lien de récupération.' :
+        'Action indisponible. Vérifie le réseau et tes identifiants.');
+    };
+  }
   function draw() {
     const view = document.getElementById('cloudPanel');
     if (!view) return;
@@ -135,28 +279,7 @@
       view.innerHTML = '<p>La synchronisation et le partage seront disponibles après activation du service du pilote.</p>';
       return;
     }
-    if (!session) {
-      view.innerHTML = status + '<form id="cloudLogin"><label>Adresse e-mail<input name="email" required type="email" autocomplete="username"></label><label>Mot de passe<input name="password" required type="password" autocomplete="current-password"></label><button>Se connecter</button></form>';
-      view.querySelector('form').onsubmit = event => {
-        event.preventDefault();
-        const fields = new FormData(event.currentTarget);
-        event.currentTarget.reset();
-        run(async () => {
-          const value = await request('/auth/v1/token?grant_type=password', {
-            method: 'POST', body: { email: fields.get('email'), password: fields.get('password') }
-          });
-          const anchor = readStored(localStorage, anchorKey);
-          if (anchor && anchor.owner !== value.user.id) {
-            notice = 'Ce carnet est associé à un autre compte. Utilise un profil de navigateur distinct.';
-            return;
-          }
-          keepSession(value);
-          notice = 'Compte connecté.';
-          await sync();
-        }, 'Connexion ou synchronisation indisponible. Vérifie le réseau et tes identifiants.');
-      };
-      return;
-    }
+    if (!session || authMode === 'newPassword') { drawAuth(view, status); return; }
     const localNotes = local().shares();
     view.innerHTML = '<p>' + esc(session.user.email) + '</p>' + status +
       (staleTab ? '<p>Un autre onglet a modifié le carnet. Recharge cette page pour reprendre la synchronisation.</p>' : '') +
@@ -166,6 +289,11 @@
         : 'Les carnets de cet appareil et du compte diffèrent. Sauvegarde le carnet local avant de choisir la copie à conserver.') +
         '</p><button id="cloudKeepDevice">Utiliser le carnet de cet appareil</button>' +
         (conflict.remote ? ' <button id="cloudKeepRemote">Utiliser le carnet du compte</button>' : '') + '</article>' : '') +
+      '<h3>Photos de lieux</h3><p role="status">'+esc(photoNotice)+'</p>'+
+      '<button id="cloudPhotos">'+(photoState()?'Synchroniser les photos':'Activer la synchronisation des photos')+'</button>'+
+      (photoConflict ? '<p>Exporte une sauvegarde JSON si tu souhaites conserver une copie avant de choisir.</p>'+
+        '<button id="cloudKeepPhotoDevice">Garder les photos de cet appareil</button>'+
+        (photoConflict.remote?' <button id="cloudKeepPhotoRemote">Garder les photos du compte</button>':'') : '')+
       '<h3>Groupe privé</h3><button id="cloudFeed">Actualiser le groupe</button>' +
       (member && localNotes.length ? '<label>Observation à partager<select id="cloudShareChoice">' +
         localNotes.map((note, i) => '<option value="' + i + '">' + esc(note.species + ' · ' + note.date + (note.sector ? ' · ' + note.sector : '')) + '</option>').join('') +
@@ -173,11 +301,23 @@
       '<ul>' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
         (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul>';
     const click = (id, action) => { const el = view.querySelector('#' + id); if (el) el.onclick = action; };
-    click('cloudSync', () => run(sync, 'Synchronisation indisponible. Le carnet reste sur cet appareil.'));
+    click('cloudPhotos', () => {
+      if (!photoState() && !confirm('Synchroniser les photos de lieux avec ton compte privé ?')) return;
+      run(() => syncPhotos(true), 'La synchronisation des photos est indisponible.');
+    });
+    click('cloudKeepPhotoDevice', () => {
+      if (!confirm('Utiliser les photos de cet appareil pour ce compte ?')) return;
+      run(() => resolvePhotos(true), 'Impossible de synchroniser les photos.');
+    });
+    click('cloudKeepPhotoRemote', () => {
+      if (!confirm('Remplacer les photos de cet appareil par celles du compte ?')) return;
+      run(() => resolvePhotos(false), 'Impossible de récupérer les photos.');
+    });
+    click('cloudSync', () => run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.'));
     click('cloudLogout', () => {
       if (busy) return;
       sessionStorage.removeItem(sessionKey);
-      session = null; conflict = null; member = false; membersFeed = []; notice = '';
+      session = null; conflict = null; member = false; membersFeed = []; notice = ''; photoConflict = null; photoNotice = '';
       draw();
     });
     click('cloudKeepDevice', () => {
@@ -208,14 +348,16 @@
   const syncOnline = () => {
     const previousNotice = notice;
     const previousConflict = conflict;
-    if (session && navigator.onLine && document.visibilityState === 'visible')
-      run(sync, 'Synchronisation indisponible. Le carnet reste sur cet appareil.', ()=>notice!==previousNotice||conflict!==previousConflict);
+    const previousPhotoNotice = photoNotice;
+    if (session && authMode !== 'newPassword' && navigator.onLine && document.visibilityState === 'visible')
+      run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.', ()=>notice!==previousNotice||conflict!==previousConflict||photoNotice!==previousPhotoNotice);
   };
   window.addEventListener('storage', event => {
-    if (['reedLogs', 'reedTrips', 'reedSites', 'reedSiteDetails', anchorKey].includes(event.key)) staleTab = true;
+    if (['reedLogs', 'reedTrips', 'reedSites', 'reedSiteDetails', 'reedSitePhotos', anchorKey, photoKey].includes(event.key)) staleTab = true;
   });
   window.addEventListener('online', syncOnline);
   window.addEventListener('focus', syncOnline);
   setInterval(syncOnline, 20000);
   window.openRoselieresCloud = () => { draw(); syncOnline(); };
+  if (recoveryToken || notice) local().openAccount();
 })();
