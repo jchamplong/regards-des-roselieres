@@ -1,6 +1,8 @@
-const CACHE='roselieres-v2.8.0-alpha.5.9-carte';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.0-synchronisation';const FILES=[
   './',
   './index.html',
+  './cloud-config.js',
+  './cloud-sync.js',
   './vendor/leaflet.js',
   './vendor/leaflet.css',
   './offline-maps.js',
