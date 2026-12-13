@@ -99,6 +99,14 @@ Premier jalon : utiliser le même compte privé sur un téléphone et un ordinat
 
 Second jalon : ajouter un autre compte invité et vérifier que seules les observations choisies sont visibles par ce compte, puis que le retrait du partage prend effet. Le choix du fournisseur et le calendrier restent à cadrer.
 
+## Photos des lieux
+
+- Photos personnelles : synchroniser les images entre les appareils du même compte, avec un stockage privé et une association stable au lieu. Prévoir l’envoi à la reconnexion, le remplacement et la suppression. Les photos déjà présentes sur un appareil pourront être importées sur demande.
+- Lieux du catalogue : associer progressivement une photo de référence à chaque fiche, avec crédit, source, licence et miniature. Utiliser des images du lieu dont l’utilisation dans l’application est autorisée.
+- Affichage : utiliser la photo personnelle en priorité, puis la photo de référence. Les lieux personnels peuvent recevoir une photo ajoutée par leur propriétaire.
+
+Premier essai : ajouter une photo à un lieu sur le téléphone hors connexion, la retrouver sur le PC après reconnexion, puis vérifier le remplacement et la suppression sur les deux appareils.
+
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
 ## Prévisualisation HTTPS avant fusion
