@@ -115,6 +115,10 @@ Pour le pilote, privilégier les inscriptions sur invitation avec validation cô
 
 Premier essai : depuis un navigateur vierge, créer un compte invité, confirmer l’adresse, se connecter, puis vérifier que le carnet privé fonctionne et qu’aucune observation du groupe n’est visible avant autorisation.
 
+## Publication de l’alpha 6.1
+
+La PR nº 36 a été fusionnée. Le premier déploiement GitHub Pages a expiré en file d’attente et le redémarrage de cette exécution est resté en attente. Un nouveau déploiement depuis `main` est lancé. La disponibilité publique reste à confirmer.
+
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
 ## Prévisualisation HTTPS avant fusion
