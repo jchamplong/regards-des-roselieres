@@ -129,6 +129,10 @@ Pour chaque nouveau pack, comparer les espèces dont la présence est documenté
 
 Cette règle s’applique dès le pack Stockholm, qui a fait ressortir neuf espèces absentes du catalogue lors de sa préparation.
 
+## Pack Stockholm — 16 décembre 2026
+
+La PR nº 37 a été fusionnée dans `main` (`14da9f6`). L’alpha 6.2 ajoute 10 lieux, 9 fiches d’espèces illustrées et 26 mentions de présence documentée. Le Pigeon colombin et le Chevalier sylvain ont été retouchés après relecture de la planche. Les neuf WebP transparents ont été contrôlés et le cache a été renouvelé. La publication sur GitHub Pages et le test Android restent à vérifier.
+
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
 ## Prévisualisation HTTPS avant fusion
