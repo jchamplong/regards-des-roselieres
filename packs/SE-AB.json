@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "id": "SE-AB",
+  "department": "Stockholm (Suède)",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Isbladskärret — Kärleksstigen",
+        "Stockholm (Suède)",
+        59.323861,
+        18.143706,
+        "Marais"
+      ],
+      "info": {
+        "description": "Petit marais de Djurgården, avec roselières et héronnière. Parmi les espèces signalées figurent Héron cendré, Grèbe esclavon et Canard chipeau.",
+        "access": "Longer les côtés sud et ouest par Kärleksstigen. Le repère Naturkartan indique le secteur de promenade.",
+        "rules": "Observer depuis le sentier et le ponton.",
+        "notes": "Pour la photo, attendre les hérons en quête de nourriture depuis la berge publique.",
+        "sources": [
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/gron-malpunkt-isbladskarret-karleksstigen",
+            "Parc national urbain — accès et oiseaux"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Ardea cinerea",
+          "note": "Hérons observés de la construction des nids au nourrissage estival et automnal.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/gron-malpunkt-isbladskarret-karleksstigen"
+        },
+        {
+          "latin": "Podiceps auritus",
+          "note": "Grèbe esclavon signalé dans le marais.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/gron-malpunkt-isbladskarret-karleksstigen"
+        },
+        {
+          "latin": "Mareca strepera",
+          "note": "Canard chipeau cité parmi les espèces du marais.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/gron-malpunkt-isbladskarret-karleksstigen"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Råstasjön — Solna",
+        "Stockholm (Suède)",
+        59.371434,
+        17.985973,
+        "Lac"
+      ],
+      "info": {
+        "description": "Lac urbain avec roselières, colonie de mouettes et halte migratoire. Parmi les espèces signalées figurent Mouette rieuse.",
+        "access": "À pied depuis Arenastaden ou depuis Lötsjön par les chemins publics. Le repère situe le lac, à observer depuis le chemin de rive.",
+        "rules": "Respecter la signalisation de la réserve et laisser les oiseaux tranquilles.",
+        "notes": "Chercher un fond dégagé et se placer à hauteur d’eau là où le chemin le permet.",
+        "sources": [
+          [
+            "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/rastasjon.html",
+            "Länsstyrelsen — réserve et oiseaux"
+          ],
+          [
+            "https://www.rotter.se/premium/svenska-ortnamn?orderby=forsamling&ordering=ASC&start=265300",
+            "Rötter — repère du lac"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Chroicocephalus ridibundus",
+          "note": "Colonie nicheuse signalée par le gestionnaire.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/rastasjon.html"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Kyrksjön — ponton ouest",
+        "Stockholm (Suède)",
+        59.349427,
+        17.913834,
+        "Lac"
+      ],
+      "info": {
+        "description": "Lac de Bromma avec un ponton d’observation sur la rive ouest. Parmi les espèces signalées figurent Grèbe esclavon, Grèbe huppé, Grèbe castagneux et Foulque macroule.",
+        "access": "Suivre les sentiers de Kyrksjölöten jusqu’au ponton ouest indiqué par la Ville de Stockholm.",
+        "rules": "Rester sur le ponton et les chemins au bord de la végétation.",
+        "notes": "Le ponton permet d’attendre les grèbes et de cadrer les oiseaux sur l’eau.",
+        "sources": [
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/fagelskadning-vid-kyrksjon",
+            "Ville de Stockholm — ponton et oiseaux"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Podiceps auritus",
+          "note": "Reproduction signalée sur ce lac.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fagelskadning-vid-kyrksjon"
+        },
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Reproduction signalée sur ce lac.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fagelskadning-vid-kyrksjon"
+        },
+        {
+          "latin": "Tachybaptus ruficollis",
+          "note": "Reproduction signalée sur ce lac.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fagelskadning-vid-kyrksjon"
+        },
+        {
+          "latin": "Fulica atra",
+          "note": "Foulque régulièrement visible sur le lac selon la Ville.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fagelskadning-vid-kyrksjon"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Judarskogen — lac Judarn",
+        "Stockholm (Suède)",
+        59.33735,
+        17.91355,
+        "Forêt"
+      ],
+      "info": {
+        "description": "Boisements et clairières autour du lac Judarn, dans le quartier de Bromma. Parmi les espèces signalées figurent Pigeon colombin.",
+        "access": "Métro jusqu’à Åkeshov ou Ängbyplan, puis sentier autour du lac. Le repère situe le lac.",
+        "rules": "Rester sur les sentiers dans les secteurs humides.",
+        "notes": "Parcourir lentement les lisières et faire des pauses d’écoute en sous-bois.",
+        "sources": [
+          [
+            "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/judarskogen.html",
+            "Länsstyrelsen — milieux et oiseaux"
+          ],
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/judarskogen",
+            "Ville de Stockholm — accès"
+          ],
+          [
+            "https://www.geonames.org/2702862",
+            "GeoNames — repère du lac"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Columba oenas",
+          "note": "Pigeon colombin nicheur dans la réserve.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/judarskogen.html"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Säbysjön — Västra Järvafältet",
+        "Stockholm (Suède)",
+        59.435612,
+        17.8733,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Lac peu profond bordé de roseaux et de prairies humides à Järfälla. Parmi les espèces signalées figurent Fuligule milouin, Busard des roseaux et Vanneau huppé.",
+        "access": "Depuis Akalla, passer par Hägerstalund vers le sud du lac. Le repère situe le lac. Le club ornithologique indique la tour de Fasanholmen et la rive ouest.",
+        "rules": "Éviter de pénétrer dans la prairie de Säby, surtout au printemps et en période de reproduction.",
+        "notes": "À l’automne, emporter une longue-vue pour les groupes de canards.",
+        "sources": [
+          [
+            "https://jokhemsida.se/?page_id=42",
+            "Club ornithologique de Järvafältet — accès et oiseaux"
+          ],
+          [
+            "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/vastra-jarvafaltet.html",
+            "Länsstyrelsen — réserve"
+          ],
+          [
+            "https://www.rotter.se/premium/svenska-ortnamn?orderby=forsamling&ordering=ASC&start=264400",
+            "Rötter — repère du lac"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Aythya ferina",
+          "note": "Haltes automnales documentées par le club local.",
+          "source": "https://jokhemsida.se/?page_id=42"
+        },
+        {
+          "latin": "Circus aeruginosus",
+          "note": "Espèce signalée en période de reproduction.",
+          "source": "https://jokhemsida.se/?page_id=42"
+        },
+        {
+          "latin": "Vanellus vanellus",
+          "note": "Espèce signalée en période de reproduction.",
+          "source": "https://jokhemsida.se/?page_id=42"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Angarnssjöängen — entrée d’Örsta",
+        "Stockholm (Suède)",
+        59.54108,
+        18.16969,
+        "Marais"
+      ],
+      "info": {
+        "description": "Vaste dépression humide à Vallentuna, avec prairies pâturées et zones d’eau libre. Parmi les espèces signalées figurent Balbuzard pêcheur, Busard des roseaux et Pygargue à queue blanche.",
+        "access": "Prendre le bus jusqu’à Örsta ou se garer à l’entrée d’Örsta, puis suivre les panneaux vers Midsommarberget et le secteur des tours.",
+        "rules": "Suivre le balisage de la réserve et les limites de la zone de protection des oiseaux.",
+        "notes": "Prévoir de la focale pour les rapaces et choisir le point d’observation selon le vent.",
+        "sources": [
+          [
+            "https://www.vallentuna.se/uppleva-och-gora/natur-friluftsliv-och-leder/naturreservat-angarnssjoangen",
+            "Vallentuna — accès et points de vue"
+          ],
+          [
+            "https://www.angarngruppen.se/?page_id=3644",
+            "Angarngruppen — oiseaux et points de vue"
+          ],
+          [
+            "https://mapcarta.com/W240653735",
+            "Mapcarta — entrée d’Örsta"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Pandion haliaetus",
+          "note": "Balbuzard régulièrement signalé à Hackstakullen.",
+          "source": "https://www.angarngruppen.se/?page_id=3644"
+        },
+        {
+          "latin": "Circus aeruginosus",
+          "note": "Busard des roseaux régulièrement signalé dans le marais.",
+          "source": "https://www.angarngruppen.se/?page_id=3644"
+        },
+        {
+          "latin": "Haliaeetus albicilla",
+          "note": "Pygargue à queue blanche signalé toute l’année dans le secteur.",
+          "source": "https://www.angarngruppen.se/?page_id=3644"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Fysingen — entrée d’Åholmen",
+        "Stockholm (Suède)",
+        59.573953,
+        17.912208,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Lac à oiseaux de Sigtuna, avec des passerelles, une tour et de larges roselières. Parmi les espèces signalées figurent Canard souchet, Grèbe huppé et Cygne chanteur.",
+        "access": "Se garer à Åholmen, au repère. En transports, bus jusqu’à Strömmens väg ou train jusqu’à Rosersberg puis marche vers la réserve.",
+        "rules": "Le parking de Ströms gård est annoncé fermé et la liaison Åholmen–tour fait l’objet de travaux. Vérifier l’état du chemin avant la visite.",
+        "notes": "Depuis les plateformes ouvertes, regarder les oiseaux d’eau et les rapaces qui longent la lisière des roseaux.",
+        "sources": [
+          [
+            "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/fysingen.html",
+            "Länsstyrelsen — accès et oiseaux"
+          ],
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/parkering-sodra",
+            "Naturkartan — repère d’Åholmen"
+          ],
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/fysingen?guide_id=15",
+            "Naturkartan — état du chemin"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Spatula clypeata",
+          "note": "Canard souchet nicheur signalé dans la réserve.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/fysingen.html"
+        },
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Grèbe huppé nicheur signalé dans la réserve.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/fysingen.html"
+        },
+        {
+          "latin": "Cygnus cygnus",
+          "note": "Cygne chanteur nicheur signalé dans la réserve.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/fysingen.html"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Ågestasjön — observatoire",
+        "Stockholm (Suède)",
+        59.220782,
+        18.076729,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Lac de Huddinge avec vasières, roselières et colonie de mouettes. Parmi les espèces signalées figurent Butor étoilé, Balbuzard pêcheur et Busard des roseaux.",
+        "access": "Rejoindre la tour indiquée sur Naturkartan. La plateforme inférieure est annoncée accessible aux fauteuils et poussettes.",
+        "rules": "Zone de protection fermée au public du 15 avril au 15 juillet selon Naturkartan. Suivre la signalisation pour l’accès au point d’observation.",
+        "notes": "Au printemps, écouter la roselière en soirée depuis la zone accessible.",
+        "sources": [
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/fageltorn-vid-agestasjon",
+            "Huddinge — observatoire, accès et oiseaux"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Botaurus stellaris",
+          "note": "Butor étoilé signalé à l’écoute au printemps.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fageltorn-vid-agestasjon"
+        },
+        {
+          "latin": "Pandion haliaetus",
+          "note": "Balbuzard cité parmi les espèces à guetter.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fageltorn-vid-agestasjon"
+        },
+        {
+          "latin": "Circus aeruginosus",
+          "note": "Busard des roseaux cité parmi les espèces à guetter.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fageltorn-vid-agestasjon"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Sandemar — départ vers les prés salés",
+        "Stockholm (Suède)",
+        59.12738,
+        18.35601,
+        "Littoral"
+      ],
+      "info": {
+        "description": "Prairies littorales pâturées et hauts-fonds de Svärdsnäsviken, près de Dalarö. Parmi les espèces signalées figurent Chevalier sylvain, Combattant varié et Fuligule morillon.",
+        "access": "Suivre le sentier balisé depuis le départ indiqué près du parking. Le gestionnaire annonce que la tour a été démontée.",
+        "rules": "Certaines prairies sont fermées du 1er mars au 31 août. Observer depuis les chemins ouverts.",
+        "notes": "Privilégier la longue-vue pour les limicoles et les groupes de fuligules.",
+        "sources": [
+          [
+            "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/sandemar",
+            "Länsstyrelsen — tour, réglementation et oiseaux"
+          ],
+          [
+            "https://utflyktskartan.se/leder/vandringsstig-till-fageltornet-sandemar-haninge/",
+            "Utflyktskartan — repère de départ du sentier"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Tringa glareola",
+          "note": "Chevalier sylvain cité lors des haltes migratoires.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/sandemar"
+        },
+        {
+          "latin": "Calidris pugnax",
+          "note": "Combattant varié cité lors des haltes migratoires.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/sandemar"
+        },
+        {
+          "latin": "Aythya fuligula",
+          "note": "Groupes hivernaux signalés avant la prise des glaces.",
+          "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/sandemar"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Gålö — Skälåker et Havtornsudd",
+        "Stockholm (Suède)",
+        59.09825,
+        18.322478,
+        "Littoral"
+      ],
+      "info": {
+        "description": "Cap rocheux et eaux ouvertes de Mysingen dans l’archipel sud. Parmi les espèces signalées figurent Eider à duvet et Harelde boréale.",
+        "access": "Le repère situe la plage de Skälåker. Prendre le sentier côtier vers Havtornsudd pour l’observation en mer.",
+        "rules": "Respecter le balisage de la réserve et observer depuis la terre ferme.",
+        "notes": "Longue-vue utile par mer calme. Le passage des oiseaux marins est documenté au printemps et à l’automne.",
+        "sources": [
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/skalaker-och-havtornsudd",
+            "Naturkartan — sentier et migration"
+          ],
+          [
+            "https://svenska-badplatser.se/badplatser/galo-skalaker/",
+            "Svenska Badplatser — repère de Skälåker"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Somateria mollissima",
+          "note": "Rassemblements à la débâcle signalés au large du cap.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/skalaker-och-havtornsudd"
+        },
+        {
+          "latin": "Clangula hyemalis",
+          "note": "Rassemblements à la débâcle signalés au large du cap.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/skalaker-och-havtornsudd"
+        }
+      ]
+    }
+  ]
+}
