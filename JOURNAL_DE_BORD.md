@@ -119,6 +119,16 @@ Premier essai : depuis un navigateur vierge, créer un compte invité, confirmer
 
 La PR nº 36 a été fusionnée. Le premier déploiement GitHub Pages a expiré en file d’attente et le redémarrage de cette exécution est resté en attente. Un nouveau déploiement depuis `main` est lancé. La disponibilité publique reste à confirmer.
 
+## Règle de création des packs géographiques
+
+Pour chaque nouveau pack, comparer les espèces dont la présence est documentée sur les lieux du pack avec le catalogue de Regards des roselières, en utilisant les noms scientifiques pour éviter les doublons.
+
+- Réutiliser les fiches et les illustrations des espèces déjà au catalogue.
+- Pour chaque espèce absente, créer une fiche et une illustration dédiée dans le même lot que le pack. Prévoir un WebP individuel sur fond transparent, au cadrage et à l’échelle cohérents avec les séries validées, avec le nom de l’espèce affiché sous le visuel. Vérifier le détourage sur fond clair et sombre, puis intégrer le visuel au cache hors connexion.
+- Rattacher chaque présence documentée au lieu concerné avec sa source et, si elle est connue, la période d’observation. Vérifier avant publication que les fiches sont accessibles depuis les lieux et que les illustrations s’affichent hors connexion après installation.
+
+Cette règle s’applique dès le pack Stockholm, qui a fait ressortir neuf espèces absentes du catalogue lors de sa préparation.
+
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
 ## Prévisualisation HTTPS avant fusion
