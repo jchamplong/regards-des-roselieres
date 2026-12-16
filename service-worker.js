@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.2-stockholm-especes-v2';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.3-carte-packs';const FILES=[
   './',
   './index.html',
   './cloud-config.js',
