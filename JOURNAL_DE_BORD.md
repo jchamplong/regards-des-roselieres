@@ -133,6 +133,10 @@ Cette règle s’applique dès le pack Stockholm, qui a fait ressortir neuf esp�
 
 La PR nº 37 a été fusionnée dans `main` (`14da9f6`). L’alpha 6.2 ajoute 10 lieux, 9 fiches d’espèces illustrées et 26 mentions de présence documentée. Le Pigeon colombin et le Chevalier sylvain ont été retouchés après relecture de la planche. Les neuf WebP transparents ont été contrôlés et le cache a été renouvelé. La publication sur GitHub Pages et le test Android restent à vérifier.
 
+## Stockholm v2 · Rapprochement des lieux personnels
+
+La PR nº 41 a été fusionnée (`b7d1dfa`). Le pack atteint 13 lieux avec Tyresta by, Lissmasjön et Rågsved. L’alpha 6.5 propose de relier les doublons détectés aux fiches du pack, après choix de l’utilisateur. Le rapprochement est réversible. Les règles de rapprochement et de dissociation ont été vérifiées sur des données simulées.
+
 ## Procédure de maintenance
 À chaque fusion : ajouter version, date, PR/commit, propositions concernées, état de publication, anomalies connues et tests attendus. Après retour utilisateur : consigner résultats, corrections et statut. Mettre à jour la copie projet et le fichier GitHub. Ne pas écraser les anciennes décisions. Les mises à jour sont réalisées lors des échanges, pas automatiquement en arrière-plan.
 ## Prévisualisation HTTPS avant fusion
