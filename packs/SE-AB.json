@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "SE-AB",
   "department": "Stockholm (Suède)",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "site": [
@@ -405,6 +405,149 @@
           "latin": "Clangula hyemalis",
           "note": "Rassemblements à la débâcle signalés au large du cap.",
           "source": "https://www.naturkartan.se/sv/stockholms-lan/skalaker-och-havtornsudd"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Tyresta by — observatoire",
+        "Stockholm (Suède)",
+        59.163023,
+        18.244487,
+        "Étang"
+      ],
+      "info": {
+        "description": "Observatoire ouvert sur le petit plan d’eau et les prairies de Tyresta by.",
+        "access": "Depuis le naturum, traverser le village, passer la grande grange et suivre le chemin de gravier à droite vers l’observatoire.",
+        "rules": "Suivre le balisage local à travers les pâtures.",
+        "notes": "Regarder les canards au printemps depuis l’observatoire. Une focale longue permet de cadrer les oiseaux sur l’eau.",
+        "sources": [
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/fageltornet",
+            "Naturkartan et Stiftelsen Tyrestaskogen — observatoire et oiseaux"
+          ],
+          [
+            "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/tyresta-naturreservat",
+            "Länsstyrelsen — réserve et accès"
+          ],
+          [
+            "https://freakmaps.com/fr/sweden-stockholm-county/protected-areas",
+            "Freakmaps / OpenStreetMap — carte des aires protégées du comté"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Anas crecca",
+          "note": "Sarcelle d’hiver signalée au printemps depuis l’observatoire.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fageltornet"
+        },
+        {
+          "latin": "Anas platyrhynchos",
+          "note": "Canard colvert signalé au printemps depuis l’observatoire.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/fageltornet"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Lissmasjön — plateforme est",
+        "Stockholm (Suède)",
+        59.174916,
+        18.071849,
+        "Marais"
+      ],
+      "info": {
+        "description": "Lac peu profond de la réserve de Lissmadalen, entouré de pâtures et de zones inondables.",
+        "access": "Suivre le parcours depuis le parking de l’entrée Lissmasjön jusqu’à la plateforme de la rive est. Le gestionnaire indique un accès adapté aux fauteuils et poussettes.",
+        "rules": "Observer depuis les aménagements et respecter les consignes près des pâtures.",
+        "notes": "Au printemps, écouter la Bécassine des marais en soirée depuis le ponton.",
+        "sources": [
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/spana-efter-faglar-fran-tillganglig-plattform-vid-lissmasjon",
+            "Naturkartan et Huddinge — plateforme, accès et oiseaux"
+          ],
+          [
+            "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/Lissmadalen",
+            "Länsstyrelsen — réserve"
+          ],
+          [
+            "https://freakmaps.com/fr/sweden-stockholm-county/protected-areas",
+            "Freakmaps / OpenStreetMap — carte des aires protégées du comté"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Chroicocephalus ridibundus",
+          "note": "Nidification signalée par Huddinge.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/spana-efter-faglar-fran-tillganglig-plattform-vid-lissmasjon"
+        },
+        {
+          "latin": "Cygnus cygnus",
+          "note": "Nidification signalée par Huddinge.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/spana-efter-faglar-fran-tillganglig-plattform-vid-lissmasjon"
+        },
+        {
+          "latin": "Circus aeruginosus",
+          "note": "Reproduction signalée dans le secteur.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/spana-efter-faglar-fran-tillganglig-plattform-vid-lissmasjon"
+        },
+        {
+          "latin": "Gallinago gallinago",
+          "note": "Parades sonores signalées les soirs de printemps.",
+          "source": "https://www.naturkartan.se/sv/stockholms-lan/spana-efter-faglar-fran-tillganglig-plattform-vid-lissmasjon"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Rågsved — tour de Magelungen",
+        "Stockholm (Suède)",
+        59.249427,
+        18.047725,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Tour donnant sur Magelungen et les roselières de Fagersjöviken dans la réserve de Rågsved.",
+        "access": "Rejoindre la tour par les sentiers indiqués sur la carte de la Ville. Le repère est celui de l’observatoire Naturkartan.",
+        "rules": "Suivre la signalisation de la réserve et observer les roselières depuis les aménagements.",
+        "notes": "Balayer d’abord l’eau libre aux jumelles, puis attendre les oiseaux en bordure des roseaux.",
+        "sources": [
+          [
+            "https://parker.stockholm/naturreservat/ragsved/",
+            "Ville de Stockholm — réserve et espèces"
+          ],
+          [
+            "https://www.naturkartan.se/sv/stockholms-lan/fageltorn-ragsveds-naturreservat",
+            "Naturkartan — repère de la tour"
+          ],
+          [
+            "https://freakmaps.com/fr/sweden-stockholm-county/protected-areas",
+            "Freakmaps / OpenStreetMap — carte des aires protégées du comté"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Grèbe huppé signalé sur l’eau libre de la réserve.",
+          "source": "https://parker.stockholm/naturreservat/ragsved/"
+        },
+        {
+          "latin": "Aythya fuligula",
+          "note": "Fuligule morillon signalé sur l’eau libre.",
+          "source": "https://parker.stockholm/naturreservat/ragsved/"
+        },
+        {
+          "latin": "Mareca strepera",
+          "note": "Canard chipeau signalé sur l’eau libre.",
+          "source": "https://parker.stockholm/naturreservat/ragsved/"
+        },
+        {
+          "latin": "Panurus biarmicus",
+          "note": "Panure à moustaches citée parmi les visiteurs des roselières.",
+          "source": "https://parker.stockholm/naturreservat/ragsved/"
         }
       ]
     }

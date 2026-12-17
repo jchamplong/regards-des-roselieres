@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.4-renommage-lieux';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.5-stockholm';const FILES=[
   './',
   './index.html',
   './cloud-config.js',
