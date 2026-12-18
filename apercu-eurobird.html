@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Répartition en Europe · Regards des roselières</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3eb;color:#213b30;font:1rem/1.55 system-ui,sans-serif}main{max-width:740px;margin:0 auto;padding:1.3rem}header a,a{color:#235841}header a{font-weight:700}h1{font:700 clamp(1.8rem,5vw,2.7rem)/1.15 Georgia,serif;margin:1.4rem 0}article{padding:1rem;background:#fff;border-radius:1rem;border:1px solid #d9e1d5}label,select{display:block;width:100%}select{font:inherit;margin:.25rem 0 1rem;padding:.65rem;color:inherit;border:1px solid #75867d;border-radius:.5rem;background:white}h2{font-size:1.25rem;margin:0}i{display:block;margin-bottom:1rem}iframe{display:block;width:100%;height:clamp(340px,72vw,520px);border:0}img{max-width:100%;height:auto}summary{cursor:pointer;font-weight:700}
+</style></head>
+<body><main><header><a href="./">Regards des roselières</a><h1>Répartition en Europe</h1></header>
+<p>Explore les observations des 52 dernières semaines. Choisis une espèce, puis utilise le lecteur sous la carte pour parcourir les semaines. Une zone sans signalement peut aussi manquer de données.</p>
+<article><label for="species">Espèce</label><select id="species"><option value="22680149">Canard chipeau</option><option value="22695137">Pygargue à queue blanche</option><option value="22680427">Harelde boréale</option></select>
+<h2 id="name"></h2><i id="latin"></i><iframe id="map" allowfullscreen></iframe>
+<p><a id="open" target="_blank" rel="noopener">Ouvrir la carte dans EuroBirdPortal</a></p>
+<details id="seasonal"><summary>Comparer avec la carte saisonnière du Canard chipeau</summary>
+<figure><img src="./repartition/canard-chipeau.webp" alt="Carte des aires du Canard chipeau en Europe occidentale" width="360" height="374" loading="lazy"><figcaption>Orange · nidification. Bleu · hivernage. Violet · présence à l’année. <a href="https://commons.wikimedia.org/wiki/File:Mareca_strepera_map.svg">Cephas</a>, recadrage et conversion en WebP · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure></details></article>
+</main><script>
+const birds=[{"name":"Canard chipeau","latin":"Mareca strepera","code":"22680149"},{"name":"Pygargue à queue blanche","latin":"Haliaeetus albicilla","code":"22695137"},{"name":"Harelde boréale","latin":"Clangula hyemalis","code":"22680427"}];
+const selector=document.getElementById('species');
+function showBird(){
+  const bird=birds.find(item=>item.code===selector.value);
+  const url='https://eurobirdportal.org/embedded/ebp/fr/'+bird.code+'/counts/52weeks';
+  document.getElementById('name').textContent=bird.name;
+  document.getElementById('latin').textContent=bird.latin;
+  const frame=document.getElementById('map');
+  frame.title='Carte européenne · '+bird.name;
+  frame.src=url;
+  document.getElementById('open').href=url;
+  document.getElementById('seasonal').hidden=bird.latin!=='Mareca strepera';
+}
+selector.addEventListener('change',showBird);
+showBird();
+</script></body></html>
