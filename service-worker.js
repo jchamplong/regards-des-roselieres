@@ -1,4 +1,12 @@
-const CACHE='roselieres-v2.8.0-alpha.6.8-fiches-guide';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.8-fiches-guide-oiseaux-1';const FILES=[
+  './rougegorge-familier.webp',
+  './mesange-bleue.webp',
+  './mesange-charbonniere.webp',
+  './chocard-a-bec-jaune.webp',
+  './accenteur-mouchet.webp',
+  './aigle-royal.webp',
+  './alouette-des-champs.webp',
+  './bec-croise-des-sapins.webp',
   './',
   './index.html',
   './cloud-config.js',

@@ -171,3 +171,7 @@ Les six WebP du lot Lacs ont été remplacés par les détourages corrigés et v
 ## Retour Android sur l’alpha 4.1
 
 Jean-Marc a exécuté les 12 tests de la grille. Il signale que le formulaire prérempli ouvert depuis la fiche d’un lieu affiche le bas de la page. Aucun autre problème signalé. Il souhaite aussi retrouver dans la sortie les espèces à présence documentée et celles dont l’habitat est favorable. La candidate alpha 4.3 corrige le défilement et propose deux listes repliables avec miniatures. Essai Android de la candidate à faire.
+
+### Illustrations et repères d’identification — 18 décembre 2026
+
+Huit illustrations ajoutées au catalogue et au cache hors connexion, avec des repères cliquables dans les fiches espèces.
