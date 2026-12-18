@@ -20,6 +20,7 @@ body.dark .field-arrows{color:#b4d9ad}
 .range-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0}
 .range-legend i{display:inline-block;width:1em;height:1em;vertical-align:-.1em;margin-right:.35em;border:1px solid currentColor}
 .birdart .bird-identification-caption{font-size:clamp(.875rem,2.4vw,1rem);text-align:left}.bird-identification-caption .field-criteria{margin:.5rem 0 0;padding-inline-start:1.5rem}.bird-identification-caption li+li{margin-block-start:.35rem}
+.field-illustration.positioned-marks{width:calc(100% - 54px);max-width:520px}
 </style><style>
 #packList{display:grid;gap:14px}
 #packList section>.department-pack+.department-pack,#packList .pack-group>.department-pack{margin-top:8px}
@@ -1487,6 +1488,65 @@ const additionalFieldMarks = new Map([
   ["Alauda arvensis", [{"x":96.7,"y":7,"targetX":72.1,"targetY":10,"label":"Petite huppe","description":"Les plumes du sommet de la tête peuvent se hérisser."},{"x":93.5,"y":50.1,"targetX":69.1,"targetY":42.6,"label":"Poitrine striée","description":"Les stries sombres de la poitrine contrastent avec le ventre plus clair."}]],
   ["Loxia curvirostra", [{"x":96.9,"y":31.8,"targetX":88.6,"targetY":20.2,"label":"Mandibules croisées","description":"Les pointes du bec se croisent et aident à écarter les écailles des cônes."},{"x":38.9,"y":10,"targetX":66.2,"targetY":10.2,"label":"Plumage rougeâtre","description":"Le mâle adulte présente souvent des teintes rouge brique."}]],
 ]);
+const positionedFieldMarks = new Map([
+  ["Alcedo atthis", [{"x":104,"y":21,"targetX":77.5,"targetY":21,"label":"Long bec droit"},{"x":-4,"y":55,"targetX":56.5,"targetY":55,"label":"Ventre orange"}]],
+  ["Ardea alba", [{"x":104,"y":13.5,"targetX":88,"targetY":13.5,"label":"Bec jaune sur cette illustration"},{"x":-4,"y":51,"targetX":46.5,"targetY":51,"label":"Plumage blanc"}]],
+  ["Ardea cinerea", [{"x":104,"y":9,"targetX":68,"targetY":9,"label":"Calotte et bande noires"},{"x":-4,"y":46.5,"targetX":39.5,"targetY":46.5,"label":"Aile grise"}]],
+  ["Luscinia svecica", [{"x":104,"y":35.5,"targetX":69.5,"targetY":35.5,"label":"Gorge bleue du mâle"},{"x":-4,"y":58,"targetX":29.5,"targetY":58,"label":"Base rousse de la queue"}]],
+  ["Podiceps cristatus", [{"x":104,"y":12,"targetX":60,"targetY":12,"label":"Double huppe"},{"x":-4,"y":29.5,"targetX":59,"targetY":29.5,"label":"Collerette rousse et noire"}]],
+  ["Acrocephalus schoenobaenus", [{"x":104,"y":15,"targetX":67,"targetY":15,"label":"Sourcil crème"},{"x":-4,"y":44,"targetX":47.5,"targetY":44,"label":"Dos strié"}]],
+  ["Emberiza schoeniclus", [{"x":104,"y":14.5,"targetX":69.5,"targetY":14.5,"label":"Tête noire du mâle nuptial"},{"x":-4,"y":23,"targetX":60,"targetY":23,"label":"Collier blanc"}]],
+  ["Chloris chloris", [{"x":104,"y":20.5,"targetX":76,"targetY":20.5,"label":"Bec conique"},{"x":-4,"y":57.5,"targetX":48.5,"targetY":57.5,"label":"Jaune sur l’aile"}]],
+  ["Luscinia megarhynchos", [{"x":104,"y":24,"targetX":69.5,"targetY":24,"label":"Dessus brun uni"},{"x":-4,"y":71.5,"targetX":27.5,"targetY":71.5,"label":"Queue rousse"}]],
+  ["Sturnus vulgaris", [{"x":104,"y":10,"targetX":83,"targetY":10,"label":"Bec jaune"},{"x":-4,"y":38.5,"targetX":64.5,"targetY":38.5,"label":"Plumage sombre irisé et ponctué"}]],
+  ["Sylvia borin", [{"x":104,"y":13.5,"targetX":83.5,"targetY":13.5,"label":"Bec court"},{"x":-4,"y":38,"targetX":49.5,"targetY":38,"label":"Plumage brun-gris uniforme"}]],
+  ["Phylloscopus trochilus", [{"x":104,"y":12,"targetX":70.5,"targetY":12,"label":"Sourcil clair"},{"x":-4,"y":75.5,"targetX":56.5,"targetY":75.5,"label":"Pattes claires"}]],
+  ["Riparia riparia", [{"x":104,"y":44.5,"targetX":81.5,"targetY":44.5,"label":"Bande pectorale brune"},{"x":-4,"y":43.5,"targetX":47.5,"targetY":43.5,"label":"Dessus brun"}]],
+  ["Hirundo rustica", [{"x":104,"y":47.5,"targetX":89,"targetY":47.5,"label":"Gorge rousse"},{"x":-4,"y":84,"targetX":24.5,"targetY":84,"label":"Longs filets de la queue"}]],
+  ["Delichon urbicum", [{"x":104,"y":55.5,"targetX":36,"targetY":55.5,"label":"Croupion blanc"},{"x":-4,"y":45,"targetX":85.5,"targetY":45,"label":"Dessous blanc"}]],
+  ["Apus apus", [{"x":104,"y":15,"targetX":35,"targetY":15,"label":"Aile en faucille"},{"x":-4,"y":45,"targetX":83,"targetY":45,"label":"Silhouette sombre"}]],
+  ["Locustella luscinioides", [{"x":104,"y":39.5,"targetX":54.5,"targetY":39.5,"label":"Dessus brun-roux"},{"x":-4,"y":75,"targetX":29,"targetY":75,"label":"Queue arrondie"}]],
+  ["Acrocephalus arundinaceus", [{"x":104,"y":7,"targetX":75.5,"targetY":5,"label":"Bec robuste"},{"x":-4,"y":12.5,"targetX":59.5,"targetY":12.5,"label":"Sourcil pâle"}]],
+  ["Acrocephalus scirpaceus", [{"x":104,"y":10.5,"targetX":87.5,"targetY":10.5,"label":"Bec fin"},{"x":-4,"y":42,"targetX":72.5,"targetY":42,"label":"Dessous crème"}]],
+  ["Panurus biarmicus", [{"x":104,"y":25,"targetX":85,"targetY":25,"label":"Moustache noire du mâle"},{"x":-4,"y":67.5,"targetX":28.5,"targetY":67.5,"label":"Longue queue rousse"}]],
+  ["Remiz pendulinus", [{"x":104,"y":15,"targetX":77,"targetY":15,"label":"Masque noir"},{"x":-4,"y":35.5,"targetX":50.5,"targetY":35.5,"label":"Dos roux"}]],
+  ["Buteo buteo", [{"x":104,"y":23,"targetX":17,"targetY":23,"label":"Ailes larges"},{"x":-4,"y":84,"targetX":48,"targetY":84,"label":"Queue arrondie"}]],
+  ["Circus cyaneus", [{"x":104,"y":21,"targetX":85.5,"targetY":21,"label":"Pointes des ailes noires"},{"x":-4,"y":70,"targetX":59,"targetY":70,"label":"Plumage gris du mâle"}]],
+  ["Circus aeruginosus", [{"x":104,"y":58,"targetX":46.5,"targetY":58,"label":"Partie brune du plumage"},{"x":-4,"y":73.5,"targetX":82.5,"targetY":73.5,"label":"Aile grise à extrémité noire"}]],
+  ["Gallinago gallinago", [{"x":104,"y":37.5,"targetX":86,"targetY":37.5,"label":"Très long bec droit"},{"x":-4,"y":42,"targetX":30,"targetY":42,"label":"Bandes claires du dos"}]],
+  ["Ardea purpurea", [{"x":104,"y":33,"targetX":58,"targetY":33,"label":"Cou roux rayé de sombre"},{"x":-4,"y":49.5,"targetX":32.5,"targetY":49.5,"label":"Aile gris ardoise"}]],
+  ["Ixobrychus minutus", [{"x":104,"y":7,"targetX":54.5,"targetY":4.5,"label":"Calotte noire du mâle"},{"x":-4,"y":41.5,"targetX":37.5,"targetY":41.5,"label":"Plage alaire crème"}]],
+  ["Botaurus stellaris", [{"x":104,"y":27,"targetX":65.5,"targetY":27,"label":"Cou épais tendu"},{"x":-4,"y":61,"targetX":32.5,"targetY":61,"label":"Plumage brun doré strié"}]],
+  ["Rallus aquaticus", [{"x":104,"y":24.5,"targetX":88.5,"targetY":24.5,"label":"Long bec rougeâtre"},{"x":-4,"y":53,"targetX":33,"targetY":53,"label":"Flancs barrés"}]],
+  ["Cuculus canorus", [{"x":104,"y":44,"targetX":73,"targetY":44,"label":"Dessous barré"},{"x":-4,"y":78,"targetX":21,"targetY":78,"label":"Longue queue"}]],
+  ["Tachybaptus ruficollis", [{"x":104,"y":24.5,"targetX":71.5,"targetY":24.5,"label":"Joue rousse"},{"x":-4,"y":26.5,"targetX":82.5,"targetY":26.5,"label":"Tache claire à la commissure"}]],
+  ["Cettia cetti", [{"x":104,"y":39.5,"targetX":61.5,"targetY":39.5,"label":"Dessus brun-roux"},{"x":-4,"y":21.5,"targetX":19.5,"targetY":21.5,"label":"Queue arrondie"}]],
+  ["Gallinula chloropus", [{"x":104,"y":17,"targetX":92,"targetY":17,"label":"Bec rouge à pointe jaune"},{"x":-4,"y":44,"targetX":46,"targetY":44,"label":"Ligne blanche sur le flanc"}]],
+  ["Nycticorax nycticorax", [{"x":104,"y":8.5,"targetX":61.5,"targetY":8.5,"label":"Calotte noire"},{"x":-4,"y":54,"targetX":30.5,"targetY":54,"label":"Aile grise"}]],
+  ["Porzana porzana", [{"x":104,"y":33,"targetX":50,"targetY":33,"label":"Ponctuations blanches"},{"x":-4,"y":18,"targetX":92.5,"targetY":18,"label":"Bec court jaune verdâtre"}]],
+  ["Egretta garzetta", [{"x":104,"y":15.5,"targetX":88.5,"targetY":15.5,"label":"Bec noir"},{"x":-4,"y":90.5,"targetX":54.5,"targetY":90.5,"label":"Pieds jaunes"}]],
+  ["Fulica atra", [{"x":104,"y":32,"targetX":92,"targetY":32,"label":"Bec blanc"},{"x":-4,"y":26.5,"targetX":87,"targetY":26.5,"label":"Plaque frontale blanche"}]],
+  ["Anas platyrhynchos", [{"x":104,"y":22,"targetX":72,"targetY":22,"label":"Tête verte du mâle"},{"x":-4,"y":65,"targetX":35,"targetY":65,"label":"Miroir alaire bleu"}]],
+  ["Netta rufina", [{"x":104,"y":21,"targetX":75,"targetY":21,"label":"Tête orange du mâle"},{"x":-4,"y":40.5,"targetX":89,"targetY":40.5,"label":"Bec rouge"}]],
+  ["Aythya fuligula", [{"x":104,"y":17,"targetX":61,"targetY":17,"label":"Huppe retombante"},{"x":-4,"y":70,"targetX":44,"targetY":70,"label":"Flanc blanc du mâle"}]],
+  ["Anas crecca", [{"x":104,"y":18.5,"targetX":73,"targetY":18.5,"label":"Bande verte autour de l’œil"},{"x":-4,"y":33.5,"targetX":65,"targetY":33.5,"label":"Tête rousse du mâle"}]],
+  ["Vanellus vanellus", [{"x":104,"y":14,"targetX":70,"targetY":14,"label":"Longue huppe fine"},{"x":-4,"y":50,"targetX":56,"targetY":50,"label":"Dos irisé"}]],
+  ["Pandion haliaetus", [{"x":104,"y":49.5,"targetX":51.5,"targetY":49.5,"label":"Masque sombre"},{"x":-4,"y":65.5,"targetX":74,"targetY":65.5,"label":"Aile longue et coudée"}]],
+  ["Mergus merganser", [{"x":104,"y":27.5,"targetX":89,"targetY":27.5,"label":"Bec rouge, long et étroit"},{"x":-4,"y":83,"targetX":53,"targetY":83,"label":"Flanc blanc du mâle"}]],
+  ["Phalacrocorax carbo", [{"x":104,"y":7,"targetX":69.5,"targetY":5.5,"label":"Bec crochu"},{"x":-4,"y":9.5,"targetX":61.5,"targetY":9.5,"label":"Commissure jaune"}]],
+  ["Aythya ferina", [{"x":104,"y":23,"targetX":72,"targetY":23,"label":"Tête châtain du mâle"},{"x":-4,"y":71.5,"targetX":46,"targetY":71.5,"label":"Flanc gris du mâle"}]],
+  ["Cygnus olor", [{"x":104,"y":34,"targetX":94,"targetY":34,"label":"Bec orange"},{"x":-4,"y":22,"targetX":91,"targetY":22,"label":"Tubercule noir à la base du bec"}]],
+  ["Chroicocephalus ridibundus", [{"x":104,"y":14.5,"targetX":76.5,"targetY":14.5,"label":"Tache sombre derrière l’œil"},{"x":-4,"y":90.5,"targetX":61,"targetY":90.5,"label":"Pattes rouges"}]],
+  ["Podiceps auritus", [{"x":104,"y":34.5,"targetX":64,"targetY":34.5,"label":"Aigrettes dorées"},{"x":-4,"y":56.5,"targetX":72.5,"targetY":56.5,"label":"Cou roux en plumage nuptial"}]],
+  ["Columba oenas", [{"x":104,"y":28.5,"targetX":78.5,"targetY":28.5,"label":"Reflet vert du cou"},{"x":-4,"y":56,"targetX":45,"targetY":56,"label":"Courtes barres noires sur l’aile"}]],
+  ["Haliaeetus albicilla", [{"x":104,"y":14,"targetX":84,"targetY":14,"label":"Bec massif"},{"x":-4,"y":83.5,"targetX":23.5,"targetY":83.5,"label":"Queue blanche chez l’adulte"}]],
+  ["Spatula clypeata", [{"x":104,"y":46.5,"targetX":85.5,"targetY":46.5,"label":"Bec large en spatule"},{"x":-4,"y":62,"targetX":49.5,"targetY":62,"label":"Flanc marron du mâle"}]],
+  ["Cygnus cygnus", [{"x":104,"y":27.5,"targetX":83.5,"targetY":27.5,"label":"Jaune du bec en pointe vers l’avant"},{"x":-4,"y":46,"targetX":76,"targetY":46,"label":"Long cou assez droit"}]],
+  ["Tringa glareola", [{"x":104,"y":20,"targetX":65,"targetY":20,"label":"Sourcil clair prolongé derrière l’œil"},{"x":-4,"y":74,"targetX":44.5,"targetY":74,"label":"Pattes jaune verdâtre"}]],
+  ["Calidris pugnax", [{"x":104,"y":38,"targetX":69,"targetY":38,"label":"Collerette du mâle nuptial"},{"x":-4,"y":14,"targetX":62.5,"targetY":14,"label":"Touffes de la tête"}]],
+  ["Somateria mollissima", [{"x":104,"y":44.5,"targetX":87,"targetY":44.5,"label":"Profil de la tête en coin"},{"x":-4,"y":64.5,"targetX":49.5,"targetY":64.5,"label":"Dessous noir du mâle nuptial"}]],
+  ["Clangula hyemalis", [{"x":104,"y":45,"targetX":74,"targetY":45,"label":"Tache sombre sur la joue du mâle en hiver"},{"x":-4,"y":47,"targetX":12.5,"targetY":47,"label":"Longs filets de la queue"}]],
+]);
 const visualIdentificationCriteria = new Map([
   ["Alcedo atthis", ["Long bec droit","Dos bleu turquoise","Ventre orange"]],
   ["Ardea alba", ["Plumage blanc","Long cou","Bec souvent jaune hors reproduction"]],
@@ -1547,7 +1607,7 @@ const visualIdentificationCriteria = new Map([
   ["Clangula hyemalis", ["Tête ronde et bec court","Tache sombre sur la joue du mâle en hiver","Longs filets de la queue du mâle adulte"]],
 ]);
 function birdFieldIllustration(b,i){
-  const marks = b.latin === 'Mareca strepera' ? chipeauFieldMarks : additionalFieldMarks.get(b.latin);
+  const marks = b.latin === 'Mareca strepera' ? chipeauFieldMarks : additionalFieldMarks.get(b.latin) ?? positionedFieldMarks.get(b.latin);
   const localImage = localBirdArt.get(b.latin);
   if (!localImage) return birdArt(i,'large');
   if (!marks) {
@@ -1563,7 +1623,7 @@ function birdFieldIllustration(b,i){
   }
   const alt = b.latin === 'Mareca strepera' ? 'Canard chipeau mâle en plumage nuptial' : 'Illustration de ' + b.name;
   return `<h3>Repères d’identification</h3>
-    <div class="field-illustration">
+    <div class="field-illustration${positionedFieldMarks.has(b.latin) ? ' positioned-marks' : ''}">
       <img src="${localImage}" alt="${esc(alt)}">
       <svg class="field-arrows" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         <defs><marker id="field-arrow-tip" markerWidth="5" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 5 7"><path d="M0 0 L5 3.5 L0 7" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></marker></defs>
@@ -1574,7 +1634,7 @@ function birdFieldIllustration(b,i){
         onclick="document.getElementById('field-mark-${index}').focus()"><span>${index+1}</span></button>`).join('')}
     </div>
     <ol class="field-criteria">${marks.map(({label,description},index)=>`
-      <li id="field-mark-${index}" tabindex="-1"><strong>${label}.</strong> ${description}</li>`).join('')}
+      <li id="field-mark-${index}" tabindex="-1"><strong>${esc(label)}${description ? '.' : ''}</strong>${description ? ' ' + esc(description) : ''}</li>`).join('')}
     </ol>`;
 }
 function birdRange(b){

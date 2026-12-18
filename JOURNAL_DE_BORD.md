@@ -179,3 +179,5 @@ Huit illustrations ajoutées au catalogue et au cache hors connexion, avec des r
 ### Repères des espèces illustrées — 18 décembre 2026
 
 Les 66 fiches illustrées proposent des critères visuels. Les neuf fiches déjà annotées proposent des flèches cliquables. Les 57 autres affichent leurs critères sous l’illustration.
+
+Les 57 illustrations restantes ont reçu deux flèches d’identification chacune, positionnées sur les détails visibles des images publiées. Les 66 fiches illustrées disposent désormais de repères cliquables.
