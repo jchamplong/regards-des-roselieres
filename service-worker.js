@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.7-reperes';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.8-fiches-guide';const FILES=[
   './',
   './index.html',
   './cloud-config.js',
