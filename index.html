@@ -19,6 +19,7 @@ body.dark .field-arrows{color:#b4d9ad}
 .bird-range img{display:block;max-width:100%;height:auto}
 .range-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0}
 .range-legend i{display:inline-block;width:1em;height:1em;vertical-align:-.1em;margin-right:.35em;border:1px solid currentColor}
+.birdart .bird-identification-caption{font-size:clamp(.875rem,2.4vw,1rem);text-align:left}.bird-identification-caption .field-criteria{margin:.5rem 0 0;padding-inline-start:1.5rem}.bird-identification-caption li+li{margin-block-start:.35rem}
 </style><style>
 #packList{display:grid;gap:14px}
 #packList section>.department-pack+.department-pack,#packList .pack-group>.department-pack{margin-top:8px}
@@ -1486,10 +1487,80 @@ const additionalFieldMarks = new Map([
   ["Alauda arvensis", [{"x":96.7,"y":7,"targetX":72.1,"targetY":10,"label":"Petite huppe","description":"Les plumes du sommet de la tête peuvent se hérisser."},{"x":93.5,"y":50.1,"targetX":69.1,"targetY":42.6,"label":"Poitrine striée","description":"Les stries sombres de la poitrine contrastent avec le ventre plus clair."}]],
   ["Loxia curvirostra", [{"x":96.9,"y":31.8,"targetX":88.6,"targetY":20.2,"label":"Mandibules croisées","description":"Les pointes du bec se croisent et aident à écarter les écailles des cônes."},{"x":38.9,"y":10,"targetX":66.2,"targetY":10.2,"label":"Plumage rougeâtre","description":"Le mâle adulte présente souvent des teintes rouge brique."}]],
 ]);
+const visualIdentificationCriteria = new Map([
+  ["Alcedo atthis", ["Long bec droit","Dos bleu turquoise","Ventre orange"]],
+  ["Ardea alba", ["Plumage blanc","Long cou","Bec souvent jaune hors reproduction"]],
+  ["Ardea cinerea", ["Ailes grises","Tête blanche marquée de noir","Long bec pointu"]],
+  ["Luscinia svecica", ["Sourcil clair","Gorge bleue du mâle nuptial","Base de la queue rousse"]],
+  ["Podiceps cristatus", ["Double huppe","Collerette nuptiale","Long cou"]],
+  ["Acrocephalus schoenobaenus", ["Large sourcil crème","Dos strié"]],
+  ["Emberiza schoeniclus", ["Tête noire du mâle nuptial","Collier blanc du mâle","Dos brun strié"]],
+  ["Chloris chloris", ["Bec conique robuste","Jaune aux ailes et à la queue"]],
+  ["Luscinia megarhynchos", ["Queue rousse","Dessus brun uni","Dessous clair"]],
+  ["Sturnus vulgaris", ["Plumage sombre irisé","Points clairs surtout en hiver","Bec jaune en période nuptiale"]],
+  ["Sylvia borin", ["Plumage brun-gris uniforme","Bec court"]],
+  ["Phylloscopus trochilus", ["Sourcil clair","Pattes souvent claires","Ailes relativement longues"]],
+  ["Riparia riparia", ["Bande pectorale brune","Dessus brun","Dessous blanc"]],
+  ["Hirundo rustica", ["Gorge rousse","Dessus bleu-noir","Longue queue fourchue"]],
+  ["Delichon urbicum", ["Croupion blanc","Dessous blanc","Queue courte et fourchue"]],
+  ["Apus apus", ["Ailes en faucille","Silhouette sombre","Gorge plus claire"]],
+  ["Locustella luscinioides", ["Dessus brun-roux","Queue arrondie"]],
+  ["Acrocephalus arundinaceus", ["Bec robuste","Sourcil clair","Silhouette de grande rousserolle"]],
+  ["Acrocephalus scirpaceus", ["Bec fin","Dessus brun chaud","Dessous crème"]],
+  ["Panurus biarmicus", ["Longue queue rousse","Tête gris-bleu du mâle","Moustaches noires du mâle"]],
+  ["Remiz pendulinus", ["Masque noir","Tête gris clair","Dos roux"]],
+  ["Buteo buteo", ["Ailes larges","Queue arrondie","Plumage de teinte variable"]],
+  ["Circus cyaneus", ["Mâle gris aux pointes d’ailes noires","Femelle brune à croupion blanc"]],
+  ["Circus aeruginosus", ["Femelle brune à calotte claire","Mâle souvent brun, gris et noir"]],
+  ["Gallinago gallinago", ["Très long bec droit","Bandes claires sur le dos"]],
+  ["Ardea purpurea", ["Long cou roux rayé de sombre","Ailes gris ardoise","Silhouette élancée"]],
+  ["Ixobrychus minutus", ["Petite silhouette de héron","Dos noir du mâle","Plages alaires crème du mâle"]],
+  ["Botaurus stellaris", ["Plumage brun doré strié","Cou épais","Posture verticale de camouflage"]],
+  ["Rallus aquaticus", ["Long bec rougeâtre","Face gris ardoise","Flancs barrés noir et blanc"]],
+  ["Cuculus canorus", ["Longue queue","Dessous barré","Dessus gris chez le mâle adulte"]],
+  ["Tachybaptus ruficollis", ["Corps petit et rond","Joues rousses en plumage nuptial","Commissure claire en plumage nuptial"]],
+  ["Cettia cetti", ["Dessus brun-roux","Queue arrondie"]],
+  ["Gallinula chloropus", ["Bec rouge à pointe jaune","Ligne blanche sur les flancs"]],
+  ["Nycticorax nycticorax", ["Calotte et dos noirs chez l’adulte","Ailes grises"]],
+  ["Porzana porzana", ["Ponctuations blanches","Bec court jaune verdâtre"]],
+  ["Egretta garzetta", ["Plumage blanc","Bec noir","Pieds jaunes"]],
+  ["Fulica atra", ["Plaque frontale blanche","Bec blanc","Corps sombre"]],
+  ["Anas platyrhynchos", ["Tête verte du mâle nuptial","Miroir alaire bleu","Femelle brune"]],
+  ["Netta rufina", ["Tête orange du mâle","Bec rouge du mâle","Joues pâles de la femelle"]],
+  ["Aythya fuligula", ["Huppe retombante","Flancs blancs du mâle","Tête et dos noirs du mâle"]],
+  ["Anas crecca", ["Petite silhouette de canard","Tête rousse du mâle nuptial","Bande verte autour de l’œil du mâle"]],
+  ["Vanellus vanellus", ["Longue huppe fine","Dos irisé","Ailes larges"]],
+  ["Pandion haliaetus", ["Masque sombre","Ailes longues et coudées","Dessous clair"]],
+  ["Mergus merganser", ["Bec rouge, long et étroit","Tête sombre du mâle nuptial","Tête rousse de la femelle"]],
+  ["Phalacrocorax carbo", ["Bec crochu","Commissure jaune","Gorge claire"]],
+  ["Aythya ferina", ["Tête châtain du mâle","Œil rouge du mâle","Poitrine noire et flancs gris du mâle"]],
+  ["Cygnus olor", ["Plumage blanc de l’adulte","Bec orange","Tubercule noir à la base du bec"]],
+  ["Chroicocephalus ridibundus", ["Bec et pattes rouges chez l’adulte","Tache sombre derrière l’œil en hiver","Capuchon brun chocolat en période nuptiale"]],
+  ["Podiceps auritus", ["Aigrettes dorées au printemps","Cou roux en plumage nuptial","Joues claires en hiver"]],
+  ["Columba oenas", ["Œil sombre","Reflets verts au cou","Deux courtes barres noires sur l’aile"]],
+  ["Haliaeetus albicilla", ["Ailes larges","Bec massif","Queue blanche en coin chez l’adulte"]],
+  ["Spatula clypeata", ["Bec large en spatule","Tête verte du mâle nuptial","Flancs marron du mâle"]],
+  ["Cygnus cygnus", ["Cou souvent droit","Jaune du bec en pointe vers l’avant"]],
+  ["Tringa glareola", ["Pattes jaune verdâtre","Dos ponctué de pâle","Sourcil clair prolongé derrière l’œil"]],
+  ["Calidris pugnax", ["Collerette et touffes chez le mâle nuptial","Petite tête","Bec légèrement courbé"]],
+  ["Somateria mollissima", ["Profil de tête en coin","Mâle nuptial blanc dessus et noir dessous","Femelle brune finement barrée"]],
+  ["Clangula hyemalis", ["Tête ronde et bec court","Tache sombre sur la joue du mâle en hiver","Longs filets de la queue du mâle adulte"]],
+]);
 function birdFieldIllustration(b,i){
   const marks = b.latin === 'Mareca strepera' ? chipeauFieldMarks : additionalFieldMarks.get(b.latin);
   const localImage = localBirdArt.get(b.latin);
-  if (!marks || !localImage) return birdArt(i,'large');
+  if (!localImage) return birdArt(i,'large');
+  if (!marks) {
+    const criteria = visualIdentificationCriteria.get(b.latin);
+    if (!criteria) return birdArt(i,'large');
+    return `<h3>Repères d’identification</h3>
+      <figure class="birdart large">
+        <img src="${localImage}" alt="Illustration de ${esc(b.name)}">
+        <figcaption class="bird-identification-caption">
+          <ul class="field-criteria">${criteria.map(criterion => `<li>${esc(criterion)}</li>`).join('')}</ul>
+        </figcaption>
+      </figure>`;
+  }
   const alt = b.latin === 'Mareca strepera' ? 'Canard chipeau mâle en plumage nuptial' : 'Illustration de ' + b.name;
   return `<h3>Repères d’identification</h3>
     <div class="field-illustration">

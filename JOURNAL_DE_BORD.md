@@ -175,3 +175,7 @@ Jean-Marc a exécuté les 12 tests de la grille. Il signale que le formulaire pr
 ### Illustrations et repères d’identification — 18 décembre 2026
 
 Huit illustrations ajoutées au catalogue et au cache hors connexion, avec des repères cliquables dans les fiches espèces.
+
+### Repères des espèces illustrées — 18 décembre 2026
+
+Les 66 fiches illustrées proposent des critères visuels. Les neuf fiches déjà annotées proposent des flèches cliquables. Les 57 autres affichent leurs critères sous l’illustration.
