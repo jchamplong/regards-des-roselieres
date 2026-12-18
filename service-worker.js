@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.8-fiches-guide-oiseaux-1-reperes-fleches-lot-02-lots-03-04';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.8.1-eurobird-pilote';const FILES=[
   './bruant-zizi.webp',
   './chardonneret-elegant.webp',
   './chevalier-aboyeur.webp',
