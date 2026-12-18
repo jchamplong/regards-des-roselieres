@@ -16,7 +16,7 @@ body.dark .field-arrows{color:#b4d9ad}
 .field-criteria li:focus{outline:2px solid currentColor;outline-offset:3px}
 .bird-range summary{padding:.75rem 0;font-weight:700;cursor:pointer}
 .bird-range figure{margin:.5rem 0}
-.bird-range img{display:block;max-width:100%;height:auto}
+.bird-range iframe{display:block;width:100%;height:clamp(340px,72vw,520px);border:0}.bird-range img{display:block;max-width:100%;height:auto}
 .range-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;padding:0}
 .range-legend i{display:inline-block;width:1em;height:1em;vertical-align:-.1em;margin-right:.35em;border:1px solid currentColor}
 .birdart .bird-identification-caption{font-size:clamp(.875rem,2.4vw,1rem);text-align:left}.bird-identification-caption .field-criteria{margin:.5rem 0 0;padding-inline-start:1.5rem}.bird-identification-caption li+li{margin-block-start:.35rem}
@@ -880,7 +880,7 @@ const sites=[['Marais de Lavours','Ain',45.83,5.75,'Marais'],['Dombes (Villars-l
 function obsoleteTripView(v){v.innerHTML=`<h2>Préparer une sortie</h2><label>Département<select id="td" onchange="tripResults()">${['Ain','Savoie','Haute-Savoie','Isère'].map(x=>`<option>${x}</option>`)}</select></label><label>Mois<select id="tm" onchange="tripResults()">${Array.from({length:12},(_,i)=>`<option value="${i+1}">${new Date(2026,i,1).toLocaleString('fr',{month:'long'})}</option>`)}</select></label><button class="primary" onclick="newTrip(document.getElementById('td').value,+document.getElementById('tm').value)">Enregistrer une préparation</button><div id="tripResults"></div>`;document.getElementById('tm').value=new Date().getMonth()+1;tripResults()}function tripResults(){let d=document.getElementById('td').value,m=+document.getElementById('tm').value;document.getElementById('tripResults').innerHTML=`<h3>Sites à explorer</h3>${sites.filter(s=>s[1]===d).map(s=>`<article>${s[0]} · ${s[4]}</article>`).join('')}<h3>Espèces en saison indicative</h3><p>Liste régionale générale, non confirmée pour ce département.</p>${birds.map((b,i)=>inMonth(b,m)?`<button class="result" onclick="go('Espèces');openBird(${i})">${esc(b.name)}</button>`:'').join('')}`}
 function identifyView(v){v.innerHTML=`<h2>Identification assistée</h2><p>Prends une photo puis compare les critères visibles. Aucun moteur de reconnaissance automatique n’est intégré.</p><label>Appareil photo<input type="file" accept="image/*" capture="environment" onchange="preview(this)"></label><label>Galerie<input type="file" accept="image/*" onchange="preview(this)"></label><img id="preview" style="max-width:100%;max-height:350px" alt=""><label>Silhouette<select id="ig" onchange="identifyResults()"><option value="">Toutes</option>${[...new Set(birds.map(b=>b.group))].map(g=>`<option>${g}</option>`)}</select></label><label>Indice de plumage ou de bec<input id="ic" oninput="identifyResults()" placeholder="Ex. bec rouge, tête noire"></label><div id="ir"></div><p><a href="https://merlin.allaboutbirds.org/" target="_blank">Reconnaissance automatique : application Merlin Bird ID (externe)</a></p>`;identifyResults()}let photoUrl;function preview(el){if(!el.files[0])return;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(el.files[0]);document.getElementById('preview').src=photoUrl}function identifyResults(){let g=document.getElementById('ig').value,q=norm(document.getElementById('ic').value).trim();document.getElementById('ir').innerHTML=birds.map((b,i)=>(!g||b.group===g)&&(!q||norm(b.sections[0]).includes(q))?`<button class="result" onclick="go('Espèces');openBird(${i})">${esc(b.name)}<br><small>${esc(b.sections[0])}</small></button>`:'').join('')||'Aucune correspondance. Simplifie les critères.'}
 async function loadPhoto(i){let el=document.getElementById('birdPhoto');el.textContent='Chargement…';try{let u='https://fr.wikipedia.org/w/api.php?origin=*&action=query&generator=search&gsrsearch='+encodeURIComponent(birds[i].latin)+'&gsrlimit=1&prop=pageimages|info&inprop=url&pithumbsize=640&format=json';let r=await fetch(u),j=await r.json(),p=Object.values(j.query.pages)[0];if(!p.thumbnail)throw Error();if(!el.isConnected)return;let img=document.createElement('img');img.src=p.thumbnail.source;img.alt=birds[i].name;img.style='width:100%;max-height:380px;object-fit:contain';el.replaceChildren(img);let a=document.createElement('a');a.href=p.fullurl;a.target='_blank';a.textContent='Source Wikipédia – vérifier auteur, licence et identification';el.append(a)}catch{el.textContent='Photo indisponible. Utilise le lien Wikimedia Commons.'}}
-const APP_VERSION='2.8.0-alpha.6.8';function lastBackup(){try{return localStorage.getItem('reedLastBackup')}catch{return null}}function backupStatus(){let d=lastBackup();return d?'Dernier export lancé : '+new Date(d).toLocaleString('fr-FR'):'Aucun export enregistré sur cet appareil'}function versionPanel(){let d=lastBackup(),due=!d||Date.now()-Date.parse(d)>7*86400000;return `<article><div class="line"><b>Version ${APP_VERSION}</b><button onclick="go('Nouveautés')">Nouveautés</button></div><p id="backupStatus">${backupStatus()}</p>${due?'<p> Pensez à sauvegarder vos données.</p><button onclick="backup()">Sauvegarder maintenant</button>':''}</article>`}function releaseNotes(){return `<button onclick="go('Accueil')">← Accueil</button><h2>Nouveautés et historique</h2><article><h3>Version ${APP_VERSION}</h3><ul><li>Trois réserves du comté de Stockholm et rapprochement des doublons avec les lieux personnels.</li><li>Correction du nom des lieux personnels depuis leur fiche.</li><li>Filtre des lieux personnels et rattachement à un territoire existant ou créé depuis la fiche.</li><li>Création de compte sur invitation et récupération du mot de passe.</li><li>Synchronisation privée des photos personnelles et premières photos de référence des lieux.</li><li>Les réglages sont regroupés par usage, avec des textes actualisés sur la synchronisation, les sauvegardes et les sources.</li><li>Pilote de synchronisation privée et de partage sur invitation.</li><li>Les groupes de notes sont repliés à l’ouverture du carnet.</li><li>Les filtres des lieux et le fond de carte sont présentés dans deux blocs distincts.</li><li>Les filtres d’espèce de la carte et du carnet, ainsi que les objectifs photo, utilisent les miniatures du catalogue.</li><li>Le téléchargement des cartes IGN affiche sa progression et le volume reçu.</li><li>Six packs département proposent le Plan IGN et le relief hors ligne, avec davantage de détails autour des lieux d’observation.</li><li>Les fiches de lieux affichent le fond en ligne dès que la connexion est disponible et utilisent la carte téléchargée en secours.</li><li>Le pack Haute-Savoie propose une carte de repérage téléchargeable séparément.</li><li>Les fiches espèces regroupent tes observations par lieu. Les fiches de lieux affichent les espèces que tu y as observées ou photographiées.</li><li>Dans le carnet, les espèces photographiées ou observées se choisissent dans une grille de miniatures.</li><li>Les fiches de lieux, les observations et les sorties partagent les mêmes miniatures. Depuis une sortie, une espèce ouvre sa fiche avec retour au formulaire.</li><li>Depuis un lieu, le formulaire de sortie s’ouvre en haut de page. Deux listes repliables présentent les espèces documentées et celles dont l’habitat est favorable.</li><li>Les fiches de lieux indiquent leurs coordonnées et distinguent le repère indicatif de la position ajustée.</li><li>La fiche reste lisible lorsque la carte locale est indisponible.</li><li>Les packs département ajoutent des fiches de lieux consultables hors connexion.</li><li>Le catalogue des espèces se filtre par milieu. Les packs peuvent relier les lieux aux fiches espèces lorsqu’une source confirme leur présence.</li></ul></article><article><h3>Version 2.8.0-alpha.3</h3><ul><li>36 aquarelles dans le catalogue et les fiches espèces, disponibles hors connexion après installation du cache.</li></ul></article><article><h3>Version 2.8.0-alpha.2.2</h3><ul><li>Carnet : regroupements, tri et filtres cumulables avec compteur et critères actifs.</li></ul></article><article><h3>Version 2.8.0-alpha.2.1</h3><ul><li>Trois modes de saisie du lieu dans le carnet : libre, assistée et carte.</li><li>Liste des lieux filtrés affichée directement pendant la recherche dans les sorties.</li></ul></article><article><h3>Version 2.8.0-alpha.2</h3><ul><li>Assistance à la saisie du lieu harmonisée dans le carnet et les sorties, filtre département et retour contextuel.</li><li>Indication animée de recherche GPS et précision.</li></ul></article><article><h3>Version 2.8.0-alpha.1</h3><ul><li>Le carnet s’ouvre sur les notes et propose un formulaire séparé.</li><li>Recherche de lieux et sélection sur carte, espèces photographiées ou observées, filtre photo.</li></ul></article><article><h3>Version 2.7.5</h3><ul><li>Paysage aquarellé à l’accueil et six nouvelles illustrations dans le catalogue et les fiches, dont la Gorgebleue à miroir.</li><li>Les sept images sont disponibles hors connexion après installation du cache.</li><li>Icônes et boutons d’accueil harmonisés, compteurs corrigés.</li><li>Superposition des cartes et de la navigation corrigée.</li><li>Espacements du carnet et boutons de sauvegarde harmonisés.</li></ul></article><article><h3>Version 2.7.4</h3><ul><li>Accueil illustré et accès rapides aux quatre rubriques.</li><li>Palette naturelle et adaptation au thème sombre.</li><li>Présentation harmonisée du catalogue et des fiches espèces.</li></ul></article><article><h3>Version 2.7.3</h3><ul><li>Retour du carnet vers la fiche oiseau puis vers le lieu initial.</li><li>Préremplissage du lieu depuis la fiche oiseau.</li><li>Actions rapides et présentation des fiches espèces.</li></ul></article><article><h3>Version 2.7.2</h3><ul><li>Consultation et modification des observations.</li><li>Vérification des objectifs de sortie après modification ou suppression.</li><li>Retour contextuel depuis les fiches espèces ouvertes depuis un lieu ou le carnet.</li></ul></article><article><h3>Version 2.7.1</h3><ul><li>Fermeture des fiches accessible pendant le défilement.</li><li>Conservation de la carte générale lors de la fermeture.</li><li>Date du dernier export et rappel après sept jours.</li><li>Export des préférences de thème et de fond cartographique.</li><li>Version visible sur l’accueil et historique.</li></ul></article><article><h3>Version 2.7</h3><p>Application installable, interface revue, ajustement du lieu depuis la carte locale et navigation externe.</p></article>`}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2.7,appVersion:APP_VERSION,preferences:{theme:document.body.classList.contains('dark')?'dark':'light',base:baseChoice},siteDetails,fav,logs,trips,personalSites,sitePhotos})],{type:'application/json'}));a.download='roselieres-sauvegarde.json';a.click();try{localStorage.setItem('reedLastBackup',new Date().toISOString())}catch{}let status=document.getElementById('backupStatus');if(status)status.textContent=backupStatus();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(el){try{let j=JSON.parse(await el.files[0].text());if(!Array.isArray(j.fav)||!Array.isArray(j.logs)||!j.fav.every(i=>Number.isInteger(i)&&birds[i])||!j.logs.every(validLog))throw Error();if(j.trips!==undefined&&(!Array.isArray(j.trips)||!j.trips.every(validTrip)))throw Error();if(confirm('Remplacer le carnet, les favoris et les sorties par cette sauvegarde ?')){fav=j.fav;logs=j.logs;trips=j.trips||[];personalSites=Array.isArray(j.personalSites)?j.personalSites.filter(validSite):[];sitePhotos=j.sitePhotos&&typeof j.sitePhotos==='object'?Object.fromEntries(Object.entries(j.sitePhotos).filter(([k,v])=>typeof v==='string'&&v.startsWith('data:image/jpeg;base64,'))):{};siteDetails=j.siteDetails&&typeof j.siteDetails==='object'?j.siteDetails:{};if(j.preferences){if(['dark','light'].includes(j.preferences.theme)){document.body.classList.toggle('dark',j.preferences.theme==='dark');try{localStorage.setItem('reedTheme',j.preferences.theme)}catch{}}if(['topo','osm'].includes(j.preferences.base)){baseChoice=j.preferences.base;try{localStorage.setItem('reedBase',JSON.stringify(baseChoice))}catch{}}}saveDetails();saveSitePhotos();saveSites();save();saveTrips();render()}}catch{alert('Sauvegarde invalide.')}}
+const APP_VERSION='2.8.0-alpha.6.9';function lastBackup(){try{return localStorage.getItem('reedLastBackup')}catch{return null}}function backupStatus(){let d=lastBackup();return d?'Dernier export lancé : '+new Date(d).toLocaleString('fr-FR'):'Aucun export enregistré sur cet appareil'}function versionPanel(){let d=lastBackup(),due=!d||Date.now()-Date.parse(d)>7*86400000;return `<article><div class="line"><b>Version ${APP_VERSION}</b><button onclick="go('Nouveautés')">Nouveautés</button></div><p id="backupStatus">${backupStatus()}</p>${due?'<p> Pensez à sauvegarder vos données.</p><button onclick="backup()">Sauvegarder maintenant</button>':''}</article>`}function releaseNotes(){return `<button onclick="go('Accueil')">← Accueil</button><h2>Nouveautés et historique</h2><article><h3>Version ${APP_VERSION}</h3><ul><li>Cartes de répartition européenne dans les 154 fiches d’espèces.</li><li>Trois réserves du comté de Stockholm et rapprochement des doublons avec les lieux personnels.</li><li>Correction du nom des lieux personnels depuis leur fiche.</li><li>Filtre des lieux personnels et rattachement à un territoire existant ou créé depuis la fiche.</li><li>Création de compte sur invitation et récupération du mot de passe.</li><li>Synchronisation privée des photos personnelles et premières photos de référence des lieux.</li><li>Les réglages sont regroupés par usage, avec des textes actualisés sur la synchronisation, les sauvegardes et les sources.</li><li>Pilote de synchronisation privée et de partage sur invitation.</li><li>Les groupes de notes sont repliés à l’ouverture du carnet.</li><li>Les filtres des lieux et le fond de carte sont présentés dans deux blocs distincts.</li><li>Les filtres d’espèce de la carte et du carnet, ainsi que les objectifs photo, utilisent les miniatures du catalogue.</li><li>Le téléchargement des cartes IGN affiche sa progression et le volume reçu.</li><li>Six packs département proposent le Plan IGN et le relief hors ligne, avec davantage de détails autour des lieux d’observation.</li><li>Les fiches de lieux affichent le fond en ligne dès que la connexion est disponible et utilisent la carte téléchargée en secours.</li><li>Le pack Haute-Savoie propose une carte de repérage téléchargeable séparément.</li><li>Les fiches espèces regroupent tes observations par lieu. Les fiches de lieux affichent les espèces que tu y as observées ou photographiées.</li><li>Dans le carnet, les espèces photographiées ou observées se choisissent dans une grille de miniatures.</li><li>Les fiches de lieux, les observations et les sorties partagent les mêmes miniatures. Depuis une sortie, une espèce ouvre sa fiche avec retour au formulaire.</li><li>Depuis un lieu, le formulaire de sortie s’ouvre en haut de page. Deux listes repliables présentent les espèces documentées et celles dont l’habitat est favorable.</li><li>Les fiches de lieux indiquent leurs coordonnées et distinguent le repère indicatif de la position ajustée.</li><li>La fiche reste lisible lorsque la carte locale est indisponible.</li><li>Les packs département ajoutent des fiches de lieux consultables hors connexion.</li><li>Le catalogue des espèces se filtre par milieu. Les packs peuvent relier les lieux aux fiches espèces lorsqu’une source confirme leur présence.</li></ul></article><article><h3>Version 2.8.0-alpha.3</h3><ul><li>36 aquarelles dans le catalogue et les fiches espèces, disponibles hors connexion après installation du cache.</li></ul></article><article><h3>Version 2.8.0-alpha.2.2</h3><ul><li>Carnet : regroupements, tri et filtres cumulables avec compteur et critères actifs.</li></ul></article><article><h3>Version 2.8.0-alpha.2.1</h3><ul><li>Trois modes de saisie du lieu dans le carnet : libre, assistée et carte.</li><li>Liste des lieux filtrés affichée directement pendant la recherche dans les sorties.</li></ul></article><article><h3>Version 2.8.0-alpha.2</h3><ul><li>Assistance à la saisie du lieu harmonisée dans le carnet et les sorties, filtre département et retour contextuel.</li><li>Indication animée de recherche GPS et précision.</li></ul></article><article><h3>Version 2.8.0-alpha.1</h3><ul><li>Le carnet s’ouvre sur les notes et propose un formulaire séparé.</li><li>Recherche de lieux et sélection sur carte, espèces photographiées ou observées, filtre photo.</li></ul></article><article><h3>Version 2.7.5</h3><ul><li>Paysage aquarellé à l’accueil et six nouvelles illustrations dans le catalogue et les fiches, dont la Gorgebleue à miroir.</li><li>Les sept images sont disponibles hors connexion après installation du cache.</li><li>Icônes et boutons d’accueil harmonisés, compteurs corrigés.</li><li>Superposition des cartes et de la navigation corrigée.</li><li>Espacements du carnet et boutons de sauvegarde harmonisés.</li></ul></article><article><h3>Version 2.7.4</h3><ul><li>Accueil illustré et accès rapides aux quatre rubriques.</li><li>Palette naturelle et adaptation au thème sombre.</li><li>Présentation harmonisée du catalogue et des fiches espèces.</li></ul></article><article><h3>Version 2.7.3</h3><ul><li>Retour du carnet vers la fiche oiseau puis vers le lieu initial.</li><li>Préremplissage du lieu depuis la fiche oiseau.</li><li>Actions rapides et présentation des fiches espèces.</li></ul></article><article><h3>Version 2.7.2</h3><ul><li>Consultation et modification des observations.</li><li>Vérification des objectifs de sortie après modification ou suppression.</li><li>Retour contextuel depuis les fiches espèces ouvertes depuis un lieu ou le carnet.</li></ul></article><article><h3>Version 2.7.1</h3><ul><li>Fermeture des fiches accessible pendant le défilement.</li><li>Conservation de la carte générale lors de la fermeture.</li><li>Date du dernier export et rappel après sept jours.</li><li>Export des préférences de thème et de fond cartographique.</li><li>Version visible sur l’accueil et historique.</li></ul></article><article><h3>Version 2.7</h3><p>Application installable, interface revue, ajustement du lieu depuis la carte locale et navigation externe.</p></article>`}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2.7,appVersion:APP_VERSION,preferences:{theme:document.body.classList.contains('dark')?'dark':'light',base:baseChoice},siteDetails,fav,logs,trips,personalSites,sitePhotos})],{type:'application/json'}));a.download='roselieres-sauvegarde.json';a.click();try{localStorage.setItem('reedLastBackup',new Date().toISOString())}catch{}let status=document.getElementById('backupStatus');if(status)status.textContent=backupStatus();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}async function restore(el){try{let j=JSON.parse(await el.files[0].text());if(!Array.isArray(j.fav)||!Array.isArray(j.logs)||!j.fav.every(i=>Number.isInteger(i)&&birds[i])||!j.logs.every(validLog))throw Error();if(j.trips!==undefined&&(!Array.isArray(j.trips)||!j.trips.every(validTrip)))throw Error();if(confirm('Remplacer le carnet, les favoris et les sorties par cette sauvegarde ?')){fav=j.fav;logs=j.logs;trips=j.trips||[];personalSites=Array.isArray(j.personalSites)?j.personalSites.filter(validSite):[];sitePhotos=j.sitePhotos&&typeof j.sitePhotos==='object'?Object.fromEntries(Object.entries(j.sitePhotos).filter(([k,v])=>typeof v==='string'&&v.startsWith('data:image/jpeg;base64,'))):{};siteDetails=j.siteDetails&&typeof j.siteDetails==='object'?j.siteDetails:{};if(j.preferences){if(['dark','light'].includes(j.preferences.theme)){document.body.classList.toggle('dark',j.preferences.theme==='dark');try{localStorage.setItem('reedTheme',j.preferences.theme)}catch{}}if(['topo','osm'].includes(j.preferences.base)){baseChoice=j.preferences.base;try{localStorage.setItem('reedBase',JSON.stringify(baseChoice))}catch{}}}saveDetails();saveSitePhotos();saveSites();save();saveTrips();render()}}catch{alert('Sauvegarde invalide.')}}
 
 let trips=read('reedTrips',[]);let editing=null;
 function validTrip(t){return t&&['id','name','date','dept','site','start','end','notes','gear','status','actualStart','actualEnd','review'].every(k=>typeof t[k]==='string')&&Array.isArray(t.targets)&&t.targets.every(x=>x&&Number.isInteger(x.i)&&birds[x.i]&&typeof x.seen==='boolean'&&typeof x.photo==='boolean')}
@@ -1685,9 +1685,193 @@ function birdFieldIllustration(b,i){
       <li id="field-mark-${index}" tabindex="-1"><strong>${esc(label)}${description ? '.' : ''}</strong>${description ? ' ' + esc(description) : ''}</li>`).join('')}
     </ol>`;
 }
+// Identifiants du sélecteur d’espèces EuroBirdPortal (liste EU Bird List).
+const euroBirdPortalSpecies = new Map([
+  ["Accipiter nisus","22695624"],
+  ["Acrocephalus arundinaceus","104317670"],
+  ["Acrocephalus schoenobaenus","22714700"],
+  ["Acrocephalus scirpaceus","22714722"],
+  ["Aegithalos caudatus","103871923"],
+  ["Alauda arvensis","102998555"],
+  ["Alcedo atthis","22683027"],
+  ["Alectoris rufa","22678711"],
+  ["Anas crecca","22680321"],
+  ["Anas platyrhynchos","22680186"],
+  ["Anser anser","22679889"],
+  ["Apus apus","22686800"],
+  ["Aquila chrysaetos","22696060"],
+  ["Ardea alba","22697043"],
+  ["Ardea cinerea","22696993"],
+  ["Ardea purpurea","22697031"],
+  ["Asio otus","22689507"],
+  ["Athene noctua","22689328"],
+  ["Aythya ferina","22680358"],
+  ["Aythya fuligula","22680391"],
+  ["Botaurus stellaris","22697346"],
+  ["Branta bernicla","22679946"],
+  ["Branta canadensis","22679935"],
+  ["Bubo bubo","22688927"],
+  ["Bubulcus ibis","22697109"],
+  ["Buteo buteo","61695117"],
+  ["Calidris alba","22693369"],
+  ["Calidris alpina","22693427"],
+  ["Calidris pugnax","22693468"],
+  ["Caprimulgus europaeus","22689887"],
+  ["Carduelis carduelis","103764950"],
+  ["Certhia brachydactyla","22711249"],
+  ["Certhia familiaris","22735060"],
+  ["Cettia cetti","22714445"],
+  ["Charadrius hiaticula","22693759"],
+  ["Chloris chloris","22720330"],
+  ["Chroicocephalus ridibundus","22694420"],
+  ["Ciconia ciconia","22697691"],
+  ["Circus aeruginosus","22695344"],
+  ["Circus cyaneus","22727733"],
+  ["Clangula hyemalis","22680427"],
+  ["Coccothraustes coccothraustes","22720681"],
+  ["Coloeus monedula","22705929"],
+  ["Columba livia","22690066"],
+  ["Columba oenas","22690088"],
+  ["Columba palumbus","22690103"],
+  ["Corvus corone","22706016"],
+  ["Corvus frugilegus","22705983"],
+  ["Cuculus canorus","22683873"],
+  ["Curruca melanocephala","22716959"],
+  ["Cyanistes caeruleus","103761667"],
+  ["Cygnus cygnus","22679856"],
+  ["Cygnus olor","22679839"],
+  ["Delichon urbicum","103811886"],
+  ["Dendrocopos major","22681124"],
+  ["Egretta garzetta","62774969"],
+  ["Emberiza cirlus","22720888"],
+  ["Emberiza citrinella","22720878"],
+  ["Emberiza schoeniclus","22721012"],
+  ["Erithacus rubecula","22709675"],
+  ["Falco peregrinus","45354964"],
+  ["Falco tinnunculus","22696362"],
+  ["Fringilla coelebs","22720030"],
+  ["Fringilla montifringilla","22720041"],
+  ["Fulica atra","22692913"],
+  ["Galerida cristata","22717383"],
+  ["Gallinago gallinago","22693097"],
+  ["Gallinula chloropus","62120190"],
+  ["Garrulus glandarius","103723684"],
+  ["Gyps fulvus","22695219"],
+  ["Haliaeetus albicilla","22695137"],
+  ["Hirundo rustica","22712252"],
+  ["Ichthyaetus melanocephalus","22694443"],
+  ["Ixobrychus minutus","22735766"],
+  ["Lagopus muta","22679464"],
+  ["Larus argentatus","62030608"],
+  ["Larus fuscus","22694373"],
+  ["Larus marinus","22694324"],
+  ["Larus michahellis","62030970"],
+  ["Linaria cannabina","22720441"],
+  ["Locustella luscinioides","22714684"],
+  ["Lophophanes cristatus","22711810"],
+  ["Loxia curvirostra","22720646"],
+  ["Luscinia megarhynchos","22709696"],
+  ["Luscinia svecica","22709707"],
+  ["Mareca strepera","22680149"],
+  ["Mergus merganser","22680492"],
+  ["Milvus migrans","181568721"],
+  ["Monticola saxatilis","22708257"],
+  ["Morus bassanus","22696657"],
+  ["Motacilla alba","22718348"],
+  ["Motacilla flava","103822349"],
+  ["Muscicapa striata","22709192"],
+  ["Netta rufina","22680348"],
+  ["Numenius arquata","22693190"],
+  ["Nycticorax nycticorax","22697211"],
+  ["Oenanthe oenanthe","103773898"],
+  ["Pandion haliaetus","22694938"],
+  ["Panurus biarmicus","22716776"],
+  ["Parus major","22735990"],
+  ["Passer domesticus","103818789"],
+  ["Passer montanus","22718270"],
+  ["Perdix perdix","22678911"],
+  ["Periparus ater","22735965"],
+  ["Phalacrocorax carbo","22696792"],
+  ["Phasianus colchicus","45100023"],
+  ["Phoenicopterus roseus","22697360"],
+  ["Phoenicurus ochruros","22710051"],
+  ["Phylloscopus collybita","103843725"],
+  ["Phylloscopus trochilus","22715240"],
+  ["Pica pica","103727048"],
+  ["Picus viridis","22725022"],
+  ["Podiceps auritus","22696606"],
+  ["Podiceps cristatus","22696602"],
+  ["Poecile palustris","22735995"],
+  ["Porzana porzana","22692676"],
+  ["Prunella modularis","22718651"],
+  ["Psittacula krameri","22685441"],
+  ["Pyrrhocorax graculus","22705921"],
+  ["Pyrrhocorax pyrrhocorax","22705916"],
+  ["Pyrrhula pyrrhula","22720671"],
+  ["Rallus aquaticus","22725141"],
+  ["Regulus ignicapilla","22735002"],
+  ["Regulus regulus","22734997"],
+  ["Remiz pendulinus","155249960"],
+  ["Riparia riparia","103815961"],
+  ["Serinus serinus","22720049"],
+  ["Sitta europaea","103879804"],
+  ["Somateria mollissima","22680405"],
+  ["Spatula clypeata","22680247"],
+  ["Spinus spinus","22720354"],
+  ["Sterna hirundo","22694623"],
+  ["Streptopelia decaocto","22727811"],
+  ["Streptopelia turtur","22690419"],
+  ["Strix aluco","22725469"],
+  ["Sturnus unicolor","22710893"],
+  ["Sturnus vulgaris","22710886"],
+  ["Sylvia atricapilla","22716901"],
+  ["Sylvia borin","22716906"],
+  ["Tachybaptus ruficollis","22696545"],
+  ["Tachymarptis melba","22686774"],
+  ["Tadorna tadorna","22680024"],
+  ["Tichodroma muraria","22711234"],
+  ["Tringa glareola","22693247"],
+  ["Tringa nebularia","22693220"],
+  ["Tringa totanus","22693211"],
+  ["Troglodytes troglodytes","103883277"],
+  ["Turdus iliacus","22708819"],
+  ["Turdus merula","103888106"],
+  ["Turdus philomelos","22708822"],
+  ["Tyto alba","22688504"],
+  ["Upupa epops","22682655"],
+  ["Vanellus vanellus","22693949"]
+]);
+function loadEuropeanRange(section){
+  if(!section.open)return;
+  const frame=section.querySelector('iframe[data-src]');
+  if(!frame)return;
+  frame.src=frame.dataset.src;
+  delete frame.dataset.src;
+}
 function birdRange(b){
-  if(b.latin !== 'Mareca strepera')return '';
-  return `<details class="bird-range"><summary>Répartition en Europe occidentale</summary>
+  if(b.latin==='Corvus cornix'){
+    const file='Distribution_map_Corvus_corone_and_C._corvix_%28french_translation%29.png';
+    return `<details class="bird-range"><summary>Répartition en Europe</summary>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/${file}/960px-${file}" width="960" height="845" loading="lazy"
+          alt="Répartition européenne comparée de la Corneille mantelée et de la Corneille noire">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">Carte d’Abalg, d’après Nalagtus</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · Connexion nécessaire.</figcaption>
+      </figure>
+    </details>`;
+  }
+  const code=euroBirdPortalSpecies.get(b.latin);
+  if(!code)return '';
+  const url='https://eurobirdportal.org/embedded/ebp/fr/'+code+'/counts/52weeks';
+  return `<details class="bird-range" ontoggle="loadEuropeanRange(this)"><summary>Répartition en Europe</summary>
+    <p>Observations par semaine sur les 52 dernières semaines. Les zones sans signalement peuvent aussi correspondre à un manque de données.</p>
+    <iframe data-src="${url}" title="Carte européenne · ${esc(b.name)}" allowfullscreen></iframe>
+    <p><a href="${url}" target="_blank" rel="noopener">Ouvrir la carte EuroBirdPortal</a> · Connexion nécessaire.</p>
+    ${b.latin==='Mareca strepera'?gadwallRangeFigure():''}
+  </details>`;
+}
+function gadwallRangeFigure(){
+  return `<details><summary>Carte saisonnière statique · Europe occidentale</summary>
     <figure>
       <img src="./repartition/canard-chipeau.webp" width="360" height="374" loading="lazy"
         alt="Aires de nidification, d’hivernage et de présence à l’année du Canard chipeau en Europe occidentale">
