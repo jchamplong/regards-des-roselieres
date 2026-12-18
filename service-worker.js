@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.8.2-eurobird-commandes-lots-05-06';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.8.3-eurobird-lecteur-complet-lots-05-06';const FILES=[
   './epervier-deurope.webp',
   './etourneau-unicolore.webp',
   './faisan-de-colchide.webp',
