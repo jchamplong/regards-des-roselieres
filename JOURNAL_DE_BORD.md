@@ -185,3 +185,7 @@ Les 57 illustrations restantes ont reçu deux flèches d’identification chacun
 ### Deuxième lot de huit illustrations — 18 décembre 2026
 
 Les huit illustrations de la planche validée sont intégrées avec leurs repères cliquables et mises en cache pour la consultation hors connexion.
+
+### Lots 3 et 4 d’illustrations — 18 décembre 2026
+
+Seize WebP des planches validées sont intégrés aux fiches espèces avec leurs flèches d’identification et mis en cache pour la consultation hors connexion.
