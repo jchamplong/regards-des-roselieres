@@ -1,4 +1,12 @@
-const CACHE='roselieres-v2.8.0-alpha.6.8-fiches-guide-oiseaux-1-reperes-fleches';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.8-fiches-guide-oiseaux-1-reperes-fleches-lot-02';const FILES=[
+  './becasseau-sanderling.webp',
+  './becasseau-variable.webp',
+  './bergeronnette-grise.webp',
+  './bergeronnette-printaniere.webp',
+  './bernache-cravant.webp',
+  './bernache-du-canada.webp',
+  './bouvreuil-pivoine.webp',
+  './bruant-jaune.webp',
   './rougegorge-familier.webp',
   './mesange-bleue.webp',
   './mesange-charbonniere.webp',
