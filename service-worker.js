@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.5-stockholm';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.6-especes';const FILES=[
   './',
   './index.html',
   './cloud-config.js',
@@ -58,6 +58,7 @@ const CACHE='roselieres-v2.8.0-alpha.6.5-stockholm';const FILES=[
   './fuligule-milouin.webp',
   './cygne-tubercule.webp',
   './canard-chipeau.webp',
+  './repartition/canard-chipeau.webp',
   './mouette-rieuse.webp',
   './grebe-esclavon.webp',
   './pigeon-colombin.webp',
