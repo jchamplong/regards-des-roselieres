@@ -189,3 +189,7 @@ Les huit illustrations de la planche validée sont intégrées avec leurs repèr
 ### Lots 3 et 4 d’illustrations — 18 décembre 2026
 
 Seize WebP des planches validées sont intégrés aux fiches espèces avec leurs flèches d’identification et mis en cache pour la consultation hors connexion.
+
+### Lots 5 et 6 d’illustrations — 18 décembre 2026
+
+Seize WebP des planches corrigées et validées sont intégrés aux fiches espèces avec leurs flèches d’identification et mis en cache pour la consultation hors connexion.
