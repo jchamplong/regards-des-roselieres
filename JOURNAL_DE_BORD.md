@@ -201,3 +201,7 @@ Seize WebP des planches validées sont intégrés aux fiches espèces avec leurs
 ### Lots 9 et 10 d’illustrations — 20 décembre 2026
 
 Seize illustrations individuelles WebP avec transparence, repères d’identification cliquables et mise en cache hors connexion. Planches validées, export individuel disponible dans les archives des lots.
+
+### Lots 11 et 12 d’illustrations — 20 décembre 2026
+
+Seize illustrations individuelles WebP avec transparence, repères d’identification cliquables et mise en cache hors connexion. Les fichiers individuels sont disponibles dans les archives des lots.
