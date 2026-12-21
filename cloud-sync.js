@@ -60,39 +60,93 @@
   function setAnchor(revision, hash) {
     localStorage.setItem(anchorKey, JSON.stringify({ owner: session.user.id, revision, hash }));
   }
-  async function upload(value, row, hash) {
+  function mergeNotebook(base, device, remote, decisions = []) {
+    const merged = {...remote};
+    const conflicts = [];
+    function mergeEntries(before, here, there, label) {
+      const result = [];
+      for (const key of new Set([...here.keys(), ...there.keys(), ...before.keys()])) {
+        const previous = before.get(key), localValue = here.get(key), remoteValue = there.get(key);
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        let value = localValue;
+        if (same(localValue, previous)) value = remoteValue;
+        else if (!same(localValue, remoteValue) && !same(remoteValue, previous)) {
+          const index = conflicts.length;
+          conflicts.push({label, localValue, remoteValue});
+          value = decisions[index] === 'remote' ? remoteValue : localValue;
+        }
+        if (value !== undefined) result.push([key, value]);
+      }
+      return result;
+    }
+    const collections = [
+      ['logs', item => item.id, 'Observation'],
+      ['trips', item => item.id, 'Sortie'],
+      ['sites', item => item[5] || JSON.stringify(item.slice(0, 2)), 'Lieu personnel']
+    ];
+    for (const [field, key, label] of collections) {
+      const maps = [base, device, remote].map(data => new Map(data[field].map(item => [key(item), item])));
+      if (maps.some((map, index) => map.has(undefined) || map.size !== [base, device, remote][index][field].length)) return null;
+      merged[field] = mergeEntries(...maps, label).map(([, value]) => value);
+    }
+    merged.details = Object.fromEntries(mergeEntries(...[base, device, remote].map(data => new Map(Object.entries(data.details))), 'Fiche de lieu'));
+    return {merged, conflicts};
+  }
+  function rememberNotebook(revision, hash, value) {
+    const previous = readStored(localStorage, anchorKey);
+    setAnchor(revision, hash);
+    try {
+      localStorage.setItem(anchorKey + 'Base', JSON.stringify({owner: session.user.id, revision, value,
+        at: previous?.revision === revision ? readStored(localStorage, anchorKey + 'Base')?.at || Date.now() : Date.now()}));
+    } catch { /* The existing revision check remains available if storage is full. */ }
+  }
+  function identifyLogs(value) {
+    const data = JSON.parse(value);
+    if (data.logs.every(log => log.id)) return value;
+    data.logs = data.logs.map(log => log.id ? log : {...log, id: crypto.randomUUID()});
+    return JSON.stringify(data);
+  }
+  async function upload(value, row) {
     const payload = { revision: (row?.revision ?? 0) + 1, snapshot: value };
     const saved = await api('private_notebooks' + (row ? '?revision=eq.' + row.revision : ''), {
       method: row ? 'PATCH' : 'POST', body: payload, prefer: 'return=representation'
     });
     if (saved.length !== 1) throw new Error('Le carnet distant vient de changer.');
-    setAnchor(saved[0].revision, hash);
+    return saved[0].revision;
+  }
+  async function saveNotebook(input, remote, original) {
+    const value = identifyLogs(input);
+    const hash = await digest(value);
+    if (snapshot() !== original || local().editing() || staleTab) return false;
+    const revision = remote?.snapshot === value ? remote.revision : await upload(value, remote);
+    if (snapshot() !== original || local().editing() || staleTab) return false;
+    if (value !== original) local().apply(JSON.parse(value));
+    rememberNotebook(revision, hash, value);
+    return true;
   }
   async function sync() {
-    if (staleTab || local().editing()) return;
-    if (conflict) return;
+    if (staleTab || local().editing() || conflict) return;
     const anchor = readStored(localStorage, anchorKey);
     if (anchor && anchor.owner !== session.user.id) throw new Error('Ce carnet est associé à un autre compte.');
     const value = snapshot();
     const [remote, hash] = await Promise.all([notebook(), digest(value)]);
     if (snapshot() !== value || local().editing() || staleTab) return;
     if (!remote && !anchor) {
-      conflict = { remote, value, first: true };
-    } else if (remote?.snapshot === value) {
-      setAnchor(remote.revision, hash);
-    } else if (remote && (!anchor && empty(JSON.parse(value)) || anchor?.hash === hash)) {
-      const remoteHash = await digest(remote.snapshot);
-      if (snapshot() !== value || local().editing() || staleTab) return;
-      local().apply(JSON.parse(remote.snapshot));
-      setAnchor(remote.revision, remoteHash);
+      conflict = {remote, value, first: true};
+    } else if (remote?.snapshot === value || remote && (!anchor && empty(JSON.parse(value)) || anchor?.hash === hash)) {
+      if (!await saveNotebook(remote.snapshot, remote, value)) return;
     } else if (anchor && remote?.revision === anchor.revision) {
-      await upload(value, remote, hash);
+      if (!await saveNotebook(value, remote, value)) return;
     } else {
-      conflict = { remote, value, first: false };
+      const base = readStored(localStorage, anchorKey + 'Base');
+      const result = remote && base?.owner === session.user.id && base.revision === anchor?.revision
+        ? mergeNotebook(JSON.parse(base.value), JSON.parse(value), JSON.parse(remote.snapshot)) : null;
+      if (!result || result.conflicts.length) conflict = {remote, value, base:result?base.value:null, items:result?.conflicts};
+      else if (!await saveNotebook(JSON.stringify(result.merged), remote, value)) return;
     }
     notice = conflict ? '' : 'Carnet synchronisé.';
   }
-  async function resolve(useDevice) {
+  async function resolve(useDevice, decisions) {
     const pending = conflict;
     if (!pending || staleTab || local().editing()) return;
     const remote = await notebook();
@@ -101,14 +155,10 @@
       await sync();
       return;
     }
-    const value = useDevice ? pending.value : remote.snapshot;
-    const hash = await digest(value);
-    if (snapshot() !== pending.value || local().editing() || staleTab) return;
-    if (useDevice) await upload(value, remote, hash);
-    else {
-      local().apply(JSON.parse(value));
-      setAnchor(remote.revision, hash);
-    }
+    const value = decisions
+      ? JSON.stringify(mergeNotebook(JSON.parse(pending.base), JSON.parse(pending.value), JSON.parse(remote.snapshot), decisions).merged)
+      : useDevice ? pending.value : remote.snapshot;
+    if (!await saveNotebook(value, remote, pending.value)) return;
     conflict = null;
     notice = 'Carnet synchronisé.';
   }
@@ -202,7 +252,9 @@
   let recoveryToken;
   const redirect = new URL('./', location.href).href;
   const fragment = new URLSearchParams(location.hash.slice(1));
-  if (fragment.get('type') === 'recovery' && fragment.has('access_token')) {
+  let acceptingInvite = false;
+  if (['recovery','invite'].includes(fragment.get('type')) && fragment.has('access_token')) {
+    acceptingInvite = fragment.get('type') === 'invite';
     recoveryToken = fragment.get('access_token');
     authMode = 'newPassword';
     history.replaceState(null, '', location.pathname + location.search);
@@ -215,7 +267,7 @@
     const hasEmail = mode !== 'newPassword';
     const hasPassword = mode !== 'recover';
     const labels = {login:'Se connecter', signup:'Créer mon compte', recover:'Envoyer le lien', newPassword:'Enregistrer le mot de passe'};
-    view.innerHTML = status + '<form>' +
+    view.innerHTML = status + (acceptingInvite && mode === 'newPassword' ? '<h3>Finaliser mon invitation</h3><p>Choisis un mot de passe pour accéder à ton compte.</p>' : '') + '<form>' +
       (hasEmail ? '<label>Adresse e-mail<input name="email" required type="email" autocomplete="username"></label>' : '') +
       (hasPassword ? '<label>Mot de passe<input name="password" required type="password" '+
         (mode === 'login' ? 'autocomplete="current-password"' : 'minlength="8" autocomplete="new-password"') + '></label>' : '') +
@@ -248,6 +300,7 @@
         } else if (mode === 'newPassword') {
           await request('/auth/v1/user', {method:'PUT', token:recoveryToken, body:{password}});
           recoveryToken = null;
+          acceptingInvite = false;
           sessionStorage.removeItem(sessionKey);
           session = null;
           authMode = 'login';
@@ -281,10 +334,24 @@
     }
     if (!session || authMode === 'newPassword') { drawAuth(view, status); return; }
     const localNotes = local().shares();
-    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' + status +
+    const synced = readStored(localStorage, anchorKey + 'Base');
+    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' + status + (synced?.owner === session.user.id ? '<p>Dernière synchronisation du carnet le ' + esc(new Date(synced.at).toLocaleString('fr-FR')) + ' · Révision ' + esc(synced.revision) + '</p>' : '') +
       (staleTab ? '<p>Un autre onglet a modifié le carnet. Recharge cette page pour reprendre la synchronisation.</p>' : '') +
       '<button type="button" id="cloudSync">Synchroniser</button> <button type="button" id="cloudLogout">Se déconnecter</button>' +
-      (conflict ? '<article><p>' + (conflict.first
+      (conflict?.items ? '<form id="cloudResolveItems"><h3>Modifications à départager</h3><p>Choisis une version pour chaque élément ci-dessous. Les autres modifications seront conservées.</p>' +
+        conflict.items.map(({label, localValue, remoteValue}, i) => {
+          const describe = value => {
+            if (value === undefined) return 'Supprimé';
+            if (Array.isArray(value)) return [value[0],value[1],value[4],value[2] === null ? '' : value.slice(2,4).join(', ')].filter(Boolean).join(' · ');
+            if (label === 'Observation') return [value.date,value.place,value.dept,local().observationTitle(value),value.notes].filter(Boolean).join('\n');
+            if (label === 'Sortie') return [value.name,value.date,value.site,value.status,value.notes,value.review].filter(Boolean).join('\n');
+            return Object.entries(value).map(([field, content]) => field + ' : ' + (typeof content === 'string' ? content : JSON.stringify(content))).join('\n');
+          };
+          return '<fieldset><legend>' + esc(label) + '</legend>' +
+            [['device','Cet appareil',localValue],['remote','Le compte',remoteValue]].map(([key,title,value]) =>
+              '<label><input type="radio" style="width:auto" name="choice'+i+'" value="'+key+'" required> '+title+'</label><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(describe(value))+'</pre>').join('') + '</fieldset>';
+        }).join('') + '<button>Appliquer mes choix</button></form>' :
+      conflict ? '<article><p>' + (conflict.first
         ? 'Premier envoi. Souhaites-tu copier le carnet de cet appareil vers ton compte ?'
         : 'Les carnets de cet appareil et du compte diffèrent. Sauvegarde le carnet local avant de choisir la copie à conserver.') +
         '</p><button id="cloudKeepDevice">Utiliser le carnet de cet appareil</button>' +
@@ -320,6 +387,12 @@
       session = null; conflict = null; member = false; membersFeed = []; notice = ''; photoConflict = null; photoNotice = '';
       draw();
     });
+    const resolution = view.querySelector('#cloudResolveItems');
+    if (resolution) resolution.onsubmit = event => {
+      event.preventDefault();
+      const fields = new FormData(resolution);
+      run(() => resolve(false, conflict.items.map((_, i) => fields.get('choice'+i))), 'Impossible d’appliquer les choix. Réessaie la synchronisation.');
+    };
     click('cloudKeepDevice', () => {
       if (conflict.remote && !confirm('Remplacer le carnet du compte par celui de cet appareil ?')) return;
       run(() => resolve(true), 'Le carnet de cet appareil est toujours disponible. Réessaie la synchronisation.');
@@ -347,10 +420,11 @@
   }
   const syncOnline = () => {
     const previousNotice = notice;
+    const previousBase = localStorage.getItem(anchorKey + 'Base');
     const previousConflict = conflict;
     const previousPhotoNotice = photoNotice;
     if (session && authMode !== 'newPassword' && navigator.onLine && document.visibilityState === 'visible')
-      run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.', ()=>notice!==previousNotice||conflict!==previousConflict||photoNotice!==previousPhotoNotice);
+      run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.', ()=>localStorage.getItem(anchorKey + 'Base')!==previousBase||notice!==previousNotice||conflict!==previousConflict||photoNotice!==previousPhotoNotice);
   };
   window.addEventListener('storage', event => {
     if (['reedLogs', 'reedTrips', 'reedSites', 'reedSiteDetails', 'reedSitePhotos', anchorKey, photoKey].includes(event.key)) staleTab = true;
