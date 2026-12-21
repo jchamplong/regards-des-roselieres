@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "CH-VD",
   "department": "Vaud (Suisse)",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "site": [
@@ -164,6 +164,64 @@
           "latin": "Alcedo atthis",
           "note": "Le canton de Vaud cite le Martin-pêcheur parmi les oiseaux observables dans la réserve.",
           "source": "https://www.vaud.ch/tourisme/activites/reserve-naturelle-des-grangettes/"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Baie d’Yvonand — depuis la gare",
+        "Vaud (Suisse)",
+        46.80082,
+        6.7467,
+        "Lac"
+      ],
+      "info": {
+        "description": "Réserve d’importance internationale sur la rive sud du lac de Neuchâtel, entre Yvonand et Cheyres. Hauts-fonds et roselières favorables aux oiseaux d’eau hivernants.",
+        "access": "Le repère indique la gare d’Yvonand. Rejoindre à pied les accès publics vers l’embouchure de la Menthue. Parking P+Rail payant à la gare.",
+        "rules": "Rester sur les chemins et zones autorisés, respecter le balisage et ne pas accéder aux bancs de sable réservés aux oiseaux. Chiens en laisse.",
+        "notes": "Privilégier décembre à février pour les rassemblements d’oiseaux d’eau. Prévoir une longue-vue ou un téléobjectif et observer à distance.",
+        "sources": [
+          [
+            "https://api3.geo.admin.ch/featureattachments/ch.bafu.bundesinventare-vogelreservate/objectsheets/2023revision/nr6.pdf",
+            "OFEV — réserve internationale Yvonand–Cheyres"
+          ],
+          [
+            "https://grande-caricaie.ch/fr/fiche/balade-n1-a-decouverte-grands-rassemblements-hivernaux-doiseaux-deau/",
+            "Grande Cariçaie — observation hivernale"
+          ],
+          [
+            "https://grande-caricaie.ch/fr/yvonand-un-banc-de-sable-pour-les-oiseaux-et-les-humains/",
+            "Grande Cariçaie — restrictions d’accès"
+          ],
+          [
+            "https://www.sbb.ch/fr/informations-voyages/gares/trouver-gare/gare.4130.yvonand.html",
+            "CFF — gare et parking"
+          ],
+          [
+            "https://mapcarta.com/fr/36271194",
+            "Coordonnées de la gare"
+          ],
+          [
+            "https://www.laregion.ch/environ-10-000-oiseaux-deau-dans-la-baie-dyvonand/",
+            "La Région, 18 novembre 2013 — comptage du 17 novembre 2013"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Aythya ferina",
+          "note": "Espèce dominante lors du comptage du 17/11/2013 entre la Menthue et le port de Cheyres, selon le biologiste Michel Antoniazza cité par La Région.",
+          "source": "https://www.laregion.ch/environ-10-000-oiseaux-deau-dans-la-baie-dyvonand/"
+        },
+        {
+          "latin": "Aythya fuligula",
+          "note": "Environ 1 700 individus recensés le 17/11/2013 dans le secteur Menthue–port de Cheyres (La Région, 18/11/2013).",
+          "source": "https://www.laregion.ch/environ-10-000-oiseaux-deau-dans-la-baie-dyvonand/"
+        },
+        {
+          "latin": "Netta rufina",
+          "note": "Environ 1 000 individus recensés le 17/11/2013 dans le secteur Menthue–port de Cheyres (La Région, 18/11/2013).",
+          "source": "https://www.laregion.ch/environ-10-000-oiseaux-deau-dans-la-baie-dyvonand/"
         }
       ]
     }
