@@ -338,6 +338,36 @@
         'Action indisponible. Vérifie le réseau et tes identifiants.');
     };
   }
+  const installHiddenKey = 'reedInstallPromptDismissed';
+  let installPrompt;
+  let installHidden = readStored(localStorage, installHiddenKey) === true;
+  let installRequested = false;
+  function isStandalone() {
+    return navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  }
+  function hideInstallOffer() {
+    installHidden = true;
+    try { localStorage.setItem(installHiddenKey, 'true'); } catch {}
+    updateInstallOffer();
+  }
+  function updateInstallOffer() {
+    const offer = document.getElementById('cloudInstallOffer');
+    if (!offer) return;
+    offer.hidden = installHidden || isStandalone();
+    if (offer.hidden) return;
+    const action = offer.querySelector('[data-install-app]');
+    action.hidden = !installPrompt;
+    offer.querySelector('[data-install-help]').hidden = Boolean(installPrompt);
+  }
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    updateInstallOffer();
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    hideInstallOffer();
+  });
   function draw() {
     const view = document.getElementById('cloudPanel');
     if (!view) return;
@@ -349,11 +379,19 @@
     }
     if (!session || authMode === 'newPassword') { drawAuth(view, status); return; }
     const localNotes = local().shares();
+    const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    const installOffer = '<article id="cloudInstallOffer" hidden><h3>Installer l’application</h3>' +
+      '<p>Ouvre Regards des roselières depuis son icône sur cet appareil.</p>' +
+      '<p data-install-help>' + (appleMobile
+        ? 'Dans Safari, touche Partager, puis Sur l’écran d’accueil.'
+        : 'Dans le menu du navigateur, cherche Installer l’application ou Ajouter à l’écran d’accueil.') + '</p>' +
+      '<button type="button" id="cloudInstallApp" data-install-app hidden>Installer</button> ' +
+      '<button type="button" id="cloudInstallLater">Plus tard</button></article>';
     const canInvite = session.user.app_metadata?.roselieres_inviter === true
       && location.origin === 'https://jchamplong.github.io'
       && location.pathname.startsWith('/regards-des-roselieres/');
     const synced = readStored(localStorage, anchorKey + 'Base');
-    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' +
+    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' + installOffer +
       '<p id="cloudSyncWork" role="status" hidden><progress aria-label="Synchronisation en cours"></progress> <span></span></p>' + status + (synced?.owner === session.user.id ? '<p>Dernière synchronisation du carnet le ' + esc(new Date(synced.at).toLocaleString('fr-FR')) + ' · Révision ' + esc(synced.revision) + '</p>' : '') +
       (staleTab ? '<p>Un autre onglet a modifié le carnet. Recharge cette page pour reprendre la synchronisation.</p>' : '') +
       '<button type="button" id="cloudSync">Synchroniser</button> <button type="button" id="cloudLogout">Se déconnecter</button>' +
@@ -392,6 +430,23 @@
       '<ul>' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
         (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul>';
     const click = (id, action) => { const el = view.querySelector('#' + id); if (el) el.onclick = action; };
+    updateInstallOffer();
+    click('cloudInstallLater', hideInstallOffer);
+    click('cloudInstallApp', async () => {
+      if (!installPrompt || installRequested) return;
+      installRequested = true;
+      const prompt = installPrompt;
+      try {
+        const {outcome} = await prompt.prompt();
+        if (outcome === 'accepted') hideInstallOffer();
+      } catch {
+        // Keep the browser menu instructions available if the native prompt fails.
+      } finally {
+        if (installPrompt === prompt) installPrompt = null;
+        installRequested = false;
+        updateInstallOffer();
+      }
+    });
     updateSyncIndicator();
     click('cloudPhotos', () => {
       if (!photoState() && !confirm('Synchroniser les photos de lieux avec ton compte privé ?')) return;
