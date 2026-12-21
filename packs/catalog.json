@@ -317,9 +317,9 @@
     {
       "id": "CH-VD",
       "department": "Vaud (Suisse)",
-      "version": 1,
-      "count": 4,
-      "bytes": 7556,
+      "version": 2,
+      "count": 5,
+      "bytes": 10482,
       "offlineMap": {
         "version": 1,
         "format": "swisstopo-wmts",
@@ -345,6 +345,10 @@
           [
             46.39838,
             6.92691
+          ],
+          [
+            46.80082,
+            6.7467
           ]
         ]
       },
