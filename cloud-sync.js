@@ -5,6 +5,7 @@
   const anchorKey = 'reedCloudAnchor';
   let session;
   let busy = false;
+  let syncWork = '';
   let conflict;
   let notice = '';
   let membersFeed = [];
@@ -162,14 +163,27 @@
     conflict = null;
     notice = 'Carnet synchronisé.';
   }
-  async function run(action, failure, refresh = true) {
+  function updateSyncIndicator() {
+    const indicator = document.getElementById('cloudSyncWork');
+    if (!indicator) return;
+    indicator.hidden = !syncWork;
+    indicator.querySelector('span').textContent = syncWork;
+  }
+  async function run(action, failure, refresh = true, work = '') {
     if (busy) return;
     busy = true;
+    syncWork = work;
+    updateSyncIndicator();
     try { await action(); }
     catch (error) {
       notice = failure;
       if (error.status === 409) notice = 'Une autre machine vient de modifier le carnet. Relance la synchronisation.';
-    } finally { busy = false; if (refresh === true || typeof refresh === 'function' && refresh()) draw(); }
+    } finally {
+      busy = false;
+      syncWork = '';
+      updateSyncIndicator();
+      if (refresh === true || typeof refresh === 'function' && refresh()) draw();
+    }
   }
   async function loadFeed() {
     const membership = await api('pilot_members?select=member');
@@ -335,7 +349,8 @@
     if (!session || authMode === 'newPassword') { drawAuth(view, status); return; }
     const localNotes = local().shares();
     const synced = readStored(localStorage, anchorKey + 'Base');
-    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' + status + (synced?.owner === session.user.id ? '<p>Dernière synchronisation du carnet le ' + esc(new Date(synced.at).toLocaleString('fr-FR')) + ' · Révision ' + esc(synced.revision) + '</p>' : '') +
+    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' +
+      '<p id="cloudSyncWork" role="status" hidden><progress aria-label="Synchronisation en cours"></progress> <span></span></p>' + status + (synced?.owner === session.user.id ? '<p>Dernière synchronisation du carnet le ' + esc(new Date(synced.at).toLocaleString('fr-FR')) + ' · Révision ' + esc(synced.revision) + '</p>' : '') +
       (staleTab ? '<p>Un autre onglet a modifié le carnet. Recharge cette page pour reprendre la synchronisation.</p>' : '') +
       '<button type="button" id="cloudSync">Synchroniser</button> <button type="button" id="cloudLogout">Se déconnecter</button>' +
       (conflict?.items ? '<form id="cloudResolveItems"><h3>Modifications à départager</h3><p>Choisis une version pour chaque élément ci-dessous. Les autres modifications seront conservées.</p>' +
@@ -368,19 +383,20 @@
       '<ul>' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
         (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul>';
     const click = (id, action) => { const el = view.querySelector('#' + id); if (el) el.onclick = action; };
+    updateSyncIndicator();
     click('cloudPhotos', () => {
       if (!photoState() && !confirm('Synchroniser les photos de lieux avec ton compte privé ?')) return;
-      run(() => syncPhotos(true), 'La synchronisation des photos est indisponible.');
+      run(() => syncPhotos(true), 'La synchronisation des photos est indisponible.', true, 'Synchronisation des photos en cours…');
     });
     click('cloudKeepPhotoDevice', () => {
       if (!confirm('Utiliser les photos de cet appareil pour ce compte ?')) return;
-      run(() => resolvePhotos(true), 'Impossible de synchroniser les photos.');
+      run(() => resolvePhotos(true), 'Impossible de synchroniser les photos.', true, 'Synchronisation des photos en cours…');
     });
     click('cloudKeepPhotoRemote', () => {
       if (!confirm('Remplacer les photos de cet appareil par celles du compte ?')) return;
-      run(() => resolvePhotos(false), 'Impossible de récupérer les photos.');
+      run(() => resolvePhotos(false), 'Impossible de récupérer les photos.', true, 'Synchronisation des photos en cours…');
     });
-    click('cloudSync', () => run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.'));
+    click('cloudSync', () => run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.', true, 'Synchronisation en cours…'));
     click('cloudLogout', () => {
       if (busy) return;
       sessionStorage.removeItem(sessionKey);
@@ -391,15 +407,15 @@
     if (resolution) resolution.onsubmit = event => {
       event.preventDefault();
       const fields = new FormData(resolution);
-      run(() => resolve(false, conflict.items.map((_, i) => fields.get('choice'+i))), 'Impossible d’appliquer les choix. Réessaie la synchronisation.');
+      run(() => resolve(false, conflict.items.map((_, i) => fields.get('choice'+i))), 'Impossible d’appliquer les choix. Réessaie la synchronisation.', true, 'Synchronisation du carnet en cours…');
     };
     click('cloudKeepDevice', () => {
       if (conflict.remote && !confirm('Remplacer le carnet du compte par celui de cet appareil ?')) return;
-      run(() => resolve(true), 'Le carnet de cet appareil est toujours disponible. Réessaie la synchronisation.');
+      run(() => resolve(true), 'Le carnet de cet appareil est toujours disponible. Réessaie la synchronisation.', true, 'Synchronisation du carnet en cours…');
     });
     click('cloudKeepRemote', () => {
       if (!confirm('Remplacer le carnet de cet appareil par celui du compte ?')) return;
-      run(() => resolve(false), 'Le carnet du compte n’a pas pu être chargé.');
+      run(() => resolve(false), 'Le carnet du compte n’a pas pu être chargé.', true, 'Synchronisation du carnet en cours…');
     });
     click('cloudFeed', () => run(loadFeed, 'Le groupe est inaccessible pour le moment.'));
     click('cloudShare', () => {
@@ -423,8 +439,8 @@
     const previousBase = localStorage.getItem(anchorKey + 'Base');
     const previousConflict = conflict;
     const previousPhotoNotice = photoNotice;
-    if (session && authMode !== 'newPassword' && navigator.onLine && document.visibilityState === 'visible')
-      run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.', ()=>localStorage.getItem(anchorKey + 'Base')!==previousBase||notice!==previousNotice||conflict!==previousConflict||photoNotice!==previousPhotoNotice);
+    if (session && authMode !== 'newPassword' && navigator.onLine && document.visibilityState === 'visible' && !staleTab && !local().editing())
+      run(syncPrivate, 'Synchronisation indisponible. Le carnet reste sur cet appareil.', ()=>localStorage.getItem(anchorKey + 'Base')!==previousBase||notice!==previousNotice||conflict!==previousConflict||photoNotice!==previousPhotoNotice, 'Synchronisation en cours…');
   };
   window.addEventListener('storage', event => {
     if (['reedLogs', 'reedTrips', 'reedSites', 'reedSiteDetails', 'reedSitePhotos', anchorKey, photoKey].includes(event.key)) staleTab = true;
