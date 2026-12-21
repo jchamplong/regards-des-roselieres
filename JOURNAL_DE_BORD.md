@@ -205,3 +205,7 @@ Seize illustrations individuelles WebP avec transparence, repères d’identific
 ### Lots 11 et 12 d’illustrations — 20 décembre 2026
 
 Seize illustrations individuelles WebP avec transparence, repères d’identification cliquables et mise en cache hors connexion. Les fichiers individuels sont disponibles dans les archives des lots.
+
+### Lots 13 et 14 — Oiseaux des littoraux français — 21 décembre 2026
+
+Douze WebP individuels détourés à partir des planches corrigées. Les fiches disposent de repères d’identification cliquables et les images sont incluses dans le cache hors connexion. Fichiers individuels disponibles dans les archives des lots.

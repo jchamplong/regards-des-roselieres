@@ -1,4 +1,16 @@
-const CACHE='roselieres-v2.8.0-alpha.6.13-littoral';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.14-lots-13-14';const FILES=[
+  './huitrier-pie.webp',
+  './avocette-elegante.webp',
+  './gravelot-a-collier-interrompu.webp',
+  './tournepierre-a-collier.webp',
+  './barge-rousse.webp',
+  './pluvier-argente.webp',
+  './sterne-caugek.webp',
+  './sterne-naine.webp',
+  './cormoran-huppe.webp',
+  './guillemot-de-troil.webp',
+  './pingouin-torda.webp',
+  './goeland-daudouin.webp',
   './pinson-du-nord.webp',
   './pouillot-veloce.webp',
   './roitelet-huppe.webp',
