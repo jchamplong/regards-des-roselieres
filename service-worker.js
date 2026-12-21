@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.11-lots-11-12';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.12-accueil';const FILES=[
   './pinson-du-nord.webp',
   './pouillot-veloce.webp',
   './roitelet-huppe.webp',
