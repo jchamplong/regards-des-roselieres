@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.15-classement-especes';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.16-filtres-lieux';const FILES=[
   './huitrier-pie.webp',
   './avocette-elegante.webp',
   './gravelot-a-collier-interrompu.webp',
