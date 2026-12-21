@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.19-invitations';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.21-observations-partagees';const FILES=[
   './huitrier-pie.webp',
   './avocette-elegante.webp',
   './gravelot-a-collier-interrompu.webp',

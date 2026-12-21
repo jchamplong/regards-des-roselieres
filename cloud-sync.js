@@ -9,6 +9,11 @@
   let conflict;
   let notice = '';
   let membersFeed = [];
+  let authorProfiles = [];
+  let sharedFeed = [];
+  let sharedNotice = '';
+  let sharedLoaded = false;
+  const expandedAuthors = new Set();
   let member = false;
   let generatedInvite = '';
   let staleTab = false;
@@ -338,7 +343,39 @@
         'Action indisponible. Vérifie le réseau et tes identifiants.');
     };
   }
+  const installHiddenKey = 'reedInstallPromptDismissed';
+  let installPrompt;
+  let installHidden = readStored(localStorage, installHiddenKey) === true;
+  let installRequested = false;
+  function isStandalone() {
+    return navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  }
+  function hideInstallOffer() {
+    installHidden = true;
+    try { localStorage.setItem(installHiddenKey, 'true'); } catch {}
+    updateInstallOffer();
+  }
+  function updateInstallOffer() {
+    const offer = document.getElementById('cloudInstallOffer');
+    if (!offer) return;
+    offer.hidden = installHidden || isStandalone();
+    if (offer.hidden) return;
+    const action = offer.querySelector('[data-install-app]');
+    action.hidden = !installPrompt;
+    offer.querySelector('[data-install-help]').hidden = Boolean(installPrompt);
+  }
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    updateInstallOffer();
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    hideInstallOffer();
+  });
   function draw() {
+    const shared = document.getElementById('sharedObservationsPanel');
+    if (shared) { drawShared(shared); return; }
     const view = document.getElementById('cloudPanel');
     if (!view) return;
     const esc = local().escape;
@@ -349,11 +386,19 @@
     }
     if (!session || authMode === 'newPassword') { drawAuth(view, status); return; }
     const localNotes = local().shares();
+    const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    const installOffer = '<article id="cloudInstallOffer" hidden><h3>Installer l’application</h3>' +
+      '<p>Ouvre Regards des roselières depuis son icône sur cet appareil.</p>' +
+      '<p data-install-help>' + (appleMobile
+        ? 'Dans Safari, touche Partager, puis Sur l’écran d’accueil.'
+        : 'Dans le menu du navigateur, cherche Installer l’application ou Ajouter à l’écran d’accueil.') + '</p>' +
+      '<button type="button" id="cloudInstallApp" data-install-app hidden>Installer</button> ' +
+      '<button type="button" id="cloudInstallLater">Plus tard</button></article>';
     const canInvite = session.user.app_metadata?.roselieres_inviter === true
       && location.origin === 'https://jchamplong.github.io'
       && location.pathname.startsWith('/regards-des-roselieres/');
     const synced = readStored(localStorage, anchorKey + 'Base');
-    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' +
+    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' + installOffer +
       '<p id="cloudSyncWork" role="status" hidden><progress aria-label="Synchronisation en cours"></progress> <span></span></p>' + status + (synced?.owner === session.user.id ? '<p>Dernière synchronisation du carnet le ' + esc(new Date(synced.at).toLocaleString('fr-FR')) + ' · Révision ' + esc(synced.revision) + '</p>' : '') +
       (staleTab ? '<p>Un autre onglet a modifié le carnet. Recharge cette page pour reprendre la synchronisation.</p>' : '') +
       '<button type="button" id="cloudSync">Synchroniser</button> <button type="button" id="cloudLogout">Se déconnecter</button>' +
@@ -380,7 +425,7 @@
       (photoConflict ? '<p>Exporte une sauvegarde JSON si tu souhaites conserver une copie avant de choisir.</p>'+
         '<button id="cloudKeepPhotoDevice">Garder les photos de cet appareil</button>'+
         (photoConflict.remote?' <button id="cloudKeepPhotoRemote">Garder les photos du compte</button>':'') : '')+
-      '<h3>Groupe privé</h3><button id="cloudFeed">Actualiser le groupe</button>' +
+      '<h3>Groupe privé</h3><button id="cloudFeed">Actualiser le groupe</button> <button type="button" onclick="go(\'Observations partagées\')">Voir les observations partagées</button>' +
       (canInvite ? '<section><h4>Inviter un membre</h4><form id="cloudInviteForm">' +
         '<label>Adresse e-mail de la personne<input name="email" type="email" required maxlength="254"></label>' +
         '<button type="submit">Générer une invitation</button></form>' +
@@ -392,6 +437,23 @@
       '<ul>' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
         (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul>';
     const click = (id, action) => { const el = view.querySelector('#' + id); if (el) el.onclick = action; };
+    updateInstallOffer();
+    click('cloudInstallLater', hideInstallOffer);
+    click('cloudInstallApp', async () => {
+      if (!installPrompt || installRequested) return;
+      installRequested = true;
+      const prompt = installPrompt;
+      try {
+        const {outcome} = await prompt.prompt();
+        if (outcome === 'accepted') hideInstallOffer();
+      } catch {
+        // Keep the browser menu instructions available if the native prompt fails.
+      } finally {
+        if (installPrompt === prompt) installPrompt = null;
+        installRequested = false;
+        updateInstallOffer();
+      }
+    });
     updateSyncIndicator();
     click('cloudPhotos', () => {
       if (!photoState() && !confirm('Synchroniser les photos de lieux avec ton compte privé ?')) return;
@@ -409,7 +471,7 @@
     click('cloudLogout', () => {
       if (busy) return;
       sessionStorage.removeItem(sessionKey);
-      session = null; conflict = null; generatedInvite = ''; member = false; membersFeed = []; notice = ''; photoConflict = null; photoNotice = '';
+      session = null; conflict = null; generatedInvite = ''; member = false; membersFeed = []; authorProfiles = []; sharedFeed = []; sharedLoaded = false; sharedNotice = ''; expandedAuthors.clear(); notice = ''; photoConflict = null; photoNotice = '';
       draw();
     });
     const resolution = view.querySelector('#cloudResolveItems');
@@ -467,6 +529,101 @@
       await loadFeed();
     }, 'Le retrait n’a pas pu être confirmé. Actualise le groupe avant de réessayer.'));
   }
+  async function loadShared() {
+    member = (await api('pilot_members?select=member')).length > 0;
+    const entries = [];
+    if (member) {
+      authorProfiles = await api('pilot_author_profiles?select=owner,display_name');
+      for (let offset = 0;; offset += 100) {
+        const batch = await api('pilot_observations?select=id,owner,species,observed_on,sector&order=observed_on.desc,created_at.desc,id.desc&limit=100&offset=' + offset);
+        entries.push(...batch);
+        if (batch.length < 100) break;
+      }
+    } else authorProfiles = [];
+    sharedFeed = entries;
+    sharedLoaded = true;
+  }
+  function groupedAuthors(feed, profiles, ownId) {
+    const names = new Map(profiles.map(profile => [profile.owner, profile.display_name]));
+    const groups = new Map();
+    for (const entry of feed) {
+      if (!groups.has(entry.owner)) groups.set(entry.owner, []);
+      groups.get(entry.owner).push(entry);
+    }
+    let unnamed = 0;
+    return [...groups].map(([owner, entries]) => ({
+      owner, entries,
+      label: names.get(owner) || (owner === ownId ? 'Moi' : 'Membre ' + ++unnamed)
+    }));
+  }
+  function drawShared(view) {
+    const esc = local().escape;
+    if (!session) {
+      view.innerHTML = '<p>Connecte-toi pour consulter les observations de ton groupe privé.</p><button onclick="go(\'Compte\')">Compte et synchronisation</button>';
+      return;
+    }
+    const displayName = authorProfiles.find(profile => profile.owner === session.user.id)?.display_name || '';
+    const status = '<p role="status">' + esc(sharedNotice) + '</p>';
+    const groups = member && sharedLoaded ? groupedAuthors(sharedFeed, authorProfiles, session.user.id) : [];
+    view.innerHTML = '<button type="button" id="sharedRefresh">Actualiser</button> ' +
+      '<button type="button" onclick="go(\'Compte\')">Partager une observation</button>' + status +
+      (member && sharedLoaded ? '<form id="sharedAuthorForm"><label>Mon nom dans le groupe<input name="displayName" required maxlength="60" value="' +
+        esc(displayName) + '" placeholder="Prénom ou pseudonyme"></label><button>Enregistrer mon nom</button></form>' +
+        (groups.length ? '<h3>Publications par auteur</h3>' + groups.map(({owner,entries,label}) =>
+          '<details class="carnet-group"' + (expandedAuthors.has(owner) ? ' open' : '') + '><summary>' +
+          esc(label) + (owner === session.user.id && label !== 'Moi' ? ' (moi)' : '') +
+          ' <small>(' + entries.length + (entries.length === 1 ? ' publication' : ' publications') + ')</small></summary><ul>' +
+          entries.map(entry => '<li>' + esc([entry.species,entry.observed_on,entry.sector].filter(Boolean).join(' · ')) +
+            (entry.owner === session.user.id ? ' <button type="button" data-shared-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') +
+            '</li>').join('') + '</ul></details>').join('') : '<p>Aucune observation partagée dans le groupe.</p>') :
+        sharedLoaded ? '<p>Cette page est réservée aux membres du groupe privé.</p>' : '');
+    view.querySelector('#sharedRefresh').onclick = refreshShared;
+    const profileForm = view.querySelector('#sharedAuthorForm');
+    if (profileForm) profileForm.onsubmit = event => {
+      event.preventDefault();
+      const displayName = new FormData(profileForm).get('displayName').trim();
+      if (!displayName) { sharedNotice = 'Indique un prénom ou un pseudonyme.'; draw(); return; }
+      runShared(async () => {
+        await api('pilot_author_profiles?on_conflict=owner', {method:'POST',
+          body:{owner:session.user.id,display_name:displayName},prefer:'resolution=merge-duplicates,return=minimal'});
+        await loadShared();
+        sharedNotice = 'Nom d’affichage enregistré.';
+      });
+    };
+    view.querySelectorAll('details').forEach((section, index) => section.ontoggle = () => {
+      const owner = groups[index].owner;
+      if (section.open) expandedAuthors.add(owner);
+      else expandedAuthors.delete(owner);
+    });
+    view.querySelectorAll('[data-shared-withdraw]').forEach(button => button.onclick = () => {
+      if (!confirm('Retirer cette observation du groupe ? Elle reste dans ton carnet.')) return;
+      runShared(async () => {
+        await api('pilot_observations?id=eq.' + encodeURIComponent(button.dataset.sharedWithdraw), {method:'DELETE'});
+        await loadShared();
+        sharedNotice = 'Publication retirée du groupe.';
+      });
+    });
+  }
+  function runShared(action) {
+    if (busy) {
+      sharedNotice = 'Une opération est en cours. Tu peux actualiser dans un instant.';
+      draw();
+      return;
+    }
+    sharedNotice = 'Chargement du groupe…';
+    draw();
+    run(async () => {
+      try { await action(); }
+      catch { sharedNotice = 'Impossible de terminer l’opération. Réessaie dans un instant.'; }
+    }, '');
+  }
+  function refreshShared() {
+    runShared(async () => { await loadShared(); sharedNotice = ''; });
+  }
+  window.openRoselieresShared = () => {
+    draw();
+    if (session) refreshShared();
+  };
   const syncOnline = () => {
     const previousNotice = notice;
     const previousBase = localStorage.getItem(anchorKey + 'Base');
