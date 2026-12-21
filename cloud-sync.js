@@ -433,7 +433,9 @@
           esc(generatedInvite) + '"></label><button id="cloudCopyInvite" type="button">Copier le lien</button>' : '') + '</section>' : '') +
       (member && localNotes.length ? '<label>Observation à partager<select id="cloudShareChoice">' +
         localNotes.map((note, i) => '<option value="' + i + '">' + esc(note.species + ' · ' + note.date + (note.sector ? ' · ' + note.sector : '')) + '</option>').join('') +
-        '</select></label><button id="cloudShare">Partager avec le groupe</button>' : '') +
+        '</select></label><label><input id="cloudShareComment" type="checkbox" style="width:auto"> Inclure le commentaire du carnet</label>' +
+        '<label><input id="cloudSharePlace" type="checkbox" style="width:auto"> Inclure le nom du lieu</label>' +
+        '<button id="cloudShare">Partager avec le groupe</button>' : '') +
       '<ul>' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
         (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul>';
     const click = (id, action) => { const el = view.querySelector('#' + id); if (el) el.onclick = action; };
@@ -515,10 +517,19 @@
     click('cloudFeed', () => run(loadFeed, 'Le groupe est inaccessible pour le moment.'));
     click('cloudShare', () => {
       const note = localNotes[Number(view.querySelector('#cloudShareChoice').value)];
-      if (!note || !confirm('Partager avec le groupe : ' + [note.species, note.date, note.sector].filter(Boolean).join(' · ') + ' ?')) return;
+      if (!note) return;
+      const comment = view.querySelector('#cloudShareComment').checked ? note.comment : '';
+      const place = view.querySelector('#cloudSharePlace').checked ? note.place : '';
+      if (comment.length > 10000 || place.length > 300) {
+        alert('Le commentaire ou le nom du lieu est trop long pour être partagé.');
+        return;
+      }
+      const preview = [note.species, note.date, note.sector, place, comment].filter(Boolean).join('\n');
+      if (!confirm('Publier dans le groupe privé ?\n\n' + preview)) return;
       run(async () => {
         await api('pilot_observations', { method: 'POST', body: {
-          id: crypto.randomUUID(), species: note.species, observed_on: note.date, sector: note.sector
+          id: crypto.randomUUID(), species: note.species, observed_on: note.date, sector: note.sector,
+          observed_species:note.observed, photographed_species:note.photographed, shared_comment:comment, shared_place:place
         }, prefer: 'return=minimal' });
         notice = 'Observation partagée.';
         try { await loadFeed(); } catch { notice = 'Observation partagée. Actualise le groupe pour la voir.'; }
@@ -535,7 +546,7 @@
     if (member) {
       authorProfiles = await api('pilot_author_profiles?select=owner,display_name');
       for (let offset = 0;; offset += 100) {
-        const batch = await api('pilot_observations?select=id,owner,species,observed_on,sector&order=observed_on.desc,created_at.desc,id.desc&limit=100&offset=' + offset);
+        const batch = await api('pilot_observations?select=id,owner,species,observed_on,sector,observed_species,photographed_species,shared_comment,shared_place&order=observed_on.desc,created_at.desc,id.desc&limit=100&offset=' + offset);
         entries.push(...batch);
         if (batch.length < 100) break;
       }
@@ -573,7 +584,8 @@
           '<details class="carnet-group"' + (expandedAuthors.has(owner) ? ' open' : '') + '><summary>' +
           esc(label) + (owner === session.user.id && label !== 'Moi' ? ' (moi)' : '') +
           ' <small>(' + entries.length + (entries.length === 1 ? ' publication' : ' publications') + ')</small></summary><ul>' +
-          entries.map(entry => '<li>' + esc([entry.species,entry.observed_on,entry.sector].filter(Boolean).join(' · ')) +
+          entries.map(entry => '<li><button type="button" class="result" data-shared-entry="' + esc(entry.id) + '">' +
+            esc([entry.species,entry.observed_on,entry.sector].filter(Boolean).join(' · ')) + '</button>' +
             (entry.owner === session.user.id ? ' <button type="button" data-shared-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') +
             '</li>').join('') + '</ul></details>').join('') : '<p>Aucune observation partagée dans le groupe.</p>') :
         sharedLoaded ? '<p>Cette page est réservée aux membres du groupe privé.</p>' : '');
@@ -595,6 +607,11 @@
       if (section.open) expandedAuthors.add(owner);
       else expandedAuthors.delete(owner);
     });
+    view.querySelectorAll('[data-shared-entry]').forEach(button => button.onclick = () => {
+      const group = groups.find(({entries}) => entries.some(entry => entry.id === button.dataset.sharedEntry));
+      const entry = group?.entries.find(entry => entry.id === button.dataset.sharedEntry);
+      if (entry) openSharedEntry(entry, group.label);
+    });
     view.querySelectorAll('[data-shared-withdraw]').forEach(button => button.onclick = () => {
       if (!confirm('Retirer cette observation du groupe ? Elle reste dans ton carnet.')) return;
       runShared(async () => {
@@ -604,6 +621,32 @@
       });
     });
   }
+  function openSharedEntry(entry, author) {
+    const esc = local().escape;
+    const observed = entry.observed_species ?? [];
+    const photographed = entry.photographed_species ?? [];
+    const legacy = !observed.length && !photographed.length;
+    const tiles = (title, names) => names.length
+      ? '<h3>' + title + '</h3><div class="species-grid">' + names.map(local().sharedSpeciesTile).join('') + '</div>' : '';
+    const dialog = local().openSharedCard('<h2 id="sharedEntryTitle">Observation partagée</h2><p>' + esc(author) +
+      ' · <time datetime="' + esc(entry.observed_on) + '">' + esc(entry.observed_on.split('-').reverse().join('/')) + '</time></p>' +
+      (entry.sector ? '<p>Territoire · ' + esc(entry.sector) + '</p>' : '') +
+      (entry.shared_place ? '<p>Lieu · ' + esc(entry.shared_place) + '</p>' : '') +
+      tiles('Espèces observées', legacy ? entry.species.split(/,\s*/).filter(Boolean) : observed) +
+      tiles('Espèces photographiées', photographed) +
+      (entry.shared_comment ? '<h3>Commentaire</h3><p class="shared-comment">' + esc(entry.shared_comment) + '</p>' : ''));
+    dialog.setAttribute('aria-labelledby', 'sharedEntryTitle');
+  }
+  window.refreshRoselieresSharedCount = async () => {
+    const tile = document.getElementById('homeSharedCount');
+    const owner = session?.user.id;
+    if (!tile || !owner || busy || !navigator.onLine) return;
+    try {
+      const count = await api('rpc/pilot_shared_observation_count');
+      if (!tile.isConnected || session?.user.id !== owner || !Number.isSafeInteger(count)) return;
+      tile.textContent = count + (count === 1 ? ' observation partagée' : ' observations partagées');
+    } catch { /* Leave the tile usable when the count is temporarily unavailable. */ }
+  };
   function runShared(action) {
     if (busy) {
       sharedNotice = 'Une opération est en cours. Tu peux actualiser dans un instant.';
@@ -640,4 +683,5 @@
   setInterval(syncOnline, 20000);
   window.openRoselieresCloud = () => { draw(); syncOnline(); };
   if (recoveryToken || notice) local().openAccount();
+  else window.refreshRoselieresSharedCount();
 })();
