@@ -10,6 +10,7 @@
   let notice = '';
   let membersFeed = [];
   let member = false;
+  let generatedInvite = '';
   let staleTab = false;
   const readStored = (storage, key) => {
     try { return JSON.parse(storage.getItem(key)); } catch { return null; }
@@ -348,6 +349,9 @@
     }
     if (!session || authMode === 'newPassword') { drawAuth(view, status); return; }
     const localNotes = local().shares();
+    const canInvite = session.user.app_metadata?.roselieres_inviter === true
+      && location.origin === 'https://jchamplong.github.io'
+      && location.pathname.startsWith('/regards-des-roselieres/');
     const synced = readStored(localStorage, anchorKey + 'Base');
     view.innerHTML = '<p>' + esc(session.user.email) + '</p>' +
       '<p id="cloudSyncWork" role="status" hidden><progress aria-label="Synchronisation en cours"></progress> <span></span></p>' + status + (synced?.owner === session.user.id ? '<p>Dernière synchronisation du carnet le ' + esc(new Date(synced.at).toLocaleString('fr-FR')) + ' · Révision ' + esc(synced.revision) + '</p>' : '') +
@@ -377,6 +381,11 @@
         '<button id="cloudKeepPhotoDevice">Garder les photos de cet appareil</button>'+
         (photoConflict.remote?' <button id="cloudKeepPhotoRemote">Garder les photos du compte</button>':'') : '')+
       '<h3>Groupe privé</h3><button id="cloudFeed">Actualiser le groupe</button>' +
+      (canInvite ? '<section><h4>Inviter un membre</h4><form id="cloudInviteForm">' +
+        '<label>Adresse e-mail de la personne<input name="email" type="email" required maxlength="254"></label>' +
+        '<button type="submit">Générer une invitation</button></form>' +
+        (generatedInvite ? '<label>Lien à transmettre à la personne invitée<input id="cloudInviteUrl" type="url" readonly value="' +
+          esc(generatedInvite) + '"></label><button id="cloudCopyInvite" type="button">Copier le lien</button>' : '') + '</section>' : '') +
       (member && localNotes.length ? '<label>Observation à partager<select id="cloudShareChoice">' +
         localNotes.map((note, i) => '<option value="' + i + '">' + esc(note.species + ' · ' + note.date + (note.sector ? ' · ' + note.sector : '')) + '</option>').join('') +
         '</select></label><button id="cloudShare">Partager avec le groupe</button>' : '') +
@@ -400,7 +409,7 @@
     click('cloudLogout', () => {
       if (busy) return;
       sessionStorage.removeItem(sessionKey);
-      session = null; conflict = null; member = false; membersFeed = []; notice = ''; photoConflict = null; photoNotice = '';
+      session = null; conflict = null; generatedInvite = ''; member = false; membersFeed = []; notice = ''; photoConflict = null; photoNotice = '';
       draw();
     });
     const resolution = view.querySelector('#cloudResolveItems');
@@ -416,6 +425,30 @@
     click('cloudKeepRemote', () => {
       if (!confirm('Remplacer le carnet de cet appareil par celui du compte ?')) return;
       run(() => resolve(false), 'Le carnet du compte n’a pas pu être chargé.', true, 'Synchronisation du carnet en cours…');
+    });
+    const inviteForm = view.querySelector('#cloudInviteForm');
+    if (inviteForm) inviteForm.onsubmit = event => {
+      event.preventDefault();
+      if (busy) return;
+      const email = new FormData(inviteForm).get('email').trim();
+      generatedInvite = '';
+      run(async () => {
+        const result = await request('/functions/v1/roselieres-invite', {method:'POST',token:await token(),body:{email}});
+        const link = new URL(result.link);
+        if (link.protocol !== 'https:' || link.origin !== new URL(config.url).origin) throw Error('Lien inattendu');
+        generatedInvite = link.href;
+        notice = 'Invitation prête. Transmets le lien en privé à la personne invitée.';
+      }, 'Invitation indisponible. Vérifie l’adresse. Pour un compte existant, utilise son compte actuel.');
+    };
+    click('cloudCopyInvite', async () => {
+      const field = view.querySelector('#cloudInviteUrl');
+      try {
+        await navigator.clipboard.writeText(field.value);
+        view.querySelector('#cloudCopyInvite').textContent = 'Lien copié';
+      } catch {
+        field.focus();
+        field.select();
+      }
     });
     click('cloudFeed', () => run(loadFeed, 'Le groupe est inaccessible pour le moment.'));
     click('cloudShare', () => {
