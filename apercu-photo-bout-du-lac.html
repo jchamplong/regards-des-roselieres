@@ -10,8 +10,8 @@
 <header><div><p>Regards des roselières · Fiche pilote photo</p><h1 id="siteName">Bout du Lac</h1><p id="siteSubtitle">Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
 <main>
 <section>
-<label for="site">Lieu à explorer</label>
-<select id="site"><option value="bout-du-lac">Bout du Lac</option><option value="leche">Étang de la Lèche</option></select>
+<div id="sitePicker"><label for="site">Lieu à explorer</label>
+<select id="site"><option value="bout-du-lac">Bout du Lac</option><option value="leche">Étang de la Lèche</option></select></div>
 <h2>Choisir sa lumière</h2>
 <label for="date">Date de la sortie</label><input id="date" type="date" min="1900-01-01" max="2100-12-31">
 <div class="grid times" id="times"></div>
@@ -50,6 +50,10 @@
 <script>
 const rad = Math.PI / 180;
 const siteId = new URLSearchParams(location.search).get('lieu') === 'leche' ? 'leche' : 'bout-du-lac';
+if (new URLSearchParams(location.search).get('integre') === '1') {
+  document.getElementById('sitePicker').hidden = true;
+  document.querySelector('header').style.paddingBlock = '.9rem';
+}
 const isLeche = siteId === 'leche';
 const latitude = (isLeche ? 45.9726 : 45.7956) * rad;
 const longitude = isLeche ? 6.14346 : 6.2252;

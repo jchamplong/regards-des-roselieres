@@ -1,6 +1,10 @@
 # Regards des roselières — Journal de bord
 Dernière mise à jour : 4 décembre 2026. Version de référence : 2.8.0 alpha 2.2, validée sur Android (63/63).
-## Version de référence · 22 décembre 2026
+## V2.8.0-alpha.6.27 · Pilote photo
+
+Accès depuis les fiches du Bout du Lac d’Annecy et de l’étang de la Lèche. Le module affiche les heures bleues et dorées, la direction du soleil, les cadrages conseillés et les notes locales. Les emplacements et axes du pilote restent à confirmer sur le terrain. Les points secondaires des fiches de lieux pourront être reliés au module après ces essais.
+
+## Versions précédentes · 22 décembre 2026
 
 **V2.8.0-alpha.6.26**, fusionnée et publiée. [Application](https://jchamplong.github.io/regards-des-roselieres/) · [PR 63](https://github.com/jchamplong/regards-des-roselieres/pull/63) · [Déploiement](https://github.com/jchamplong/regards-des-roselieres/actions/runs/51073859424)
 
