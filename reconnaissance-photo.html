@@ -10,6 +10,8 @@ article,section{padding:1rem;background:#fffdf6;border:1px solid #d5dacd;border-
 button,input{font:inherit}button,.action{min-height:44px;display:inline-flex;align-items:center;padding:.5rem .85rem;border-radius:9px;border:1px solid #395c49;color:#fff;background:#285640;font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:default}
 label{display:block;margin:.6rem 0}input[type=range]{width:100%;accent-color:#285640}canvas{display:block;width:min(100%,224px);height:auto;margin:1rem auto;border-radius:10px}
 li{margin:1rem 0}a{color:#245640}.status{min-height:1.5rem}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.4rem}small{color:#4d6255}progress{width:100%;accent-color:#285640}
+.match-indicator{display:inline-block;margin:.15rem 0 .45rem;padding:.25rem .65rem;border-radius:20px;font-size:.92rem;font-weight:650;background:#e4ecdf;color:#244333}
+.match-indicator[data-level="close"],.match-indicator[data-level="outside"]{background:#f3e7c9;color:#513c14}
 </style></head>
 <body><header><a href="./index.html">← Regards des roselières</a><h1>Identifier un oiseau sur photo</h1></header>
 <main>
@@ -21,7 +23,7 @@ li{margin:1rem 0}a{color:#245640}.status{min-height:1.5rem}.actions{display:flex
 <label>Position horizontale <input id="horizontal" type="range" min="0" max="100" value="50"></label>
 <label>Position verticale <input id="vertical" type="range" min="0" max="100" value="50"></label>
 <button id="analyse">Analyser la photo</button></div></section>
-<section id="results" aria-labelledby="resultsTitle" hidden><h2 id="resultsTitle"></h2><p id="resultNote"></p><ol id="candidates"></ol></section>
+<section id="results" aria-labelledby="resultsTitle" hidden><h2 id="resultsTitle"></h2><div id="matchIndicator" class="match-indicator"></div><p id="resultNote"></p><ol id="candidates"></ol></section>
 <details><summary>Espèces couvertes et crédits</summary><ul id="coverage"></ul><p>BioCLIP, Imageomics Institute, CVPR 2024. <a href="https://huggingface.co/Virien/naturdex-bioclip-onnx" rel="noopener noreferrer">Export ONNX MIT et crédits</a>. <a href="https://github.com/Virien84/naturdex" rel="noopener noreferrer">Références d’espèces NaturDex</a>.</p></details>
 </main>
 <script type="module">
@@ -130,14 +132,25 @@ function rank(vector, catalog, vectors) {
     return {scientific,score};
   }).sort((a,b)=>b.score-a.score);
 }
+function compareSuggestions(ranked) {
+  const [first, second] = ranked;
+  if (!first || !Object.hasOwn(labels,first.scientific)) return 'outside';
+  return !second || first.score - second.score < .025 ? 'close' : 'clear';
+}
 function showResults(ranked) {
   controls.candidates.replaceChildren();
   const candidates = ranked.slice(0,8).filter(({scientific})=>Object.hasOwn(labels,scientific)).slice(0,3);
-  const top = ranked[0];
-  const uncertain = !Object.hasOwn(labels,top.scientific) || top.score - ranked[1].score < .025;
-  controls.resultsTitle.textContent = uncertain ? 'Identification incertaine' : 'Espèces à comparer';
+  const level = compareSuggestions(ranked);
+  const indicator = {
+    outside:'Meilleure correspondance hors des espèces testées',
+    close:'Suggestions proches',
+    clear:'Une suggestion se démarque'
+  };
+  controls.resultsTitle.textContent = level === 'clear' ? 'Espèces à comparer' : 'Identification incertaine';
+  controls.matchIndicator.dataset.level = level;
+  controls.matchIndicator.textContent = indicator[level];
   controls.resultNote.textContent = candidates.length
-    ? 'Vérifie les critères dans les fiches avant de noter une observation.'
+    ? 'L’indicateur décrit l’écart entre les résultats du modèle. Vérifie les critères dans les fiches avant de noter une observation.'
     : 'Aucune des espèces du prototype ne ressort. Essaie une photo plus rapprochée.';
   for (const {scientific} of candidates) {
     const item = document.createElement('li');
