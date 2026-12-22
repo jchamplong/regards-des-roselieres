@@ -399,10 +399,14 @@
       && location.origin === 'https://jchamplong.github.io'
       && location.pathname.startsWith('/regards-des-roselieres/');
     const synced = readStored(localStorage, anchorKey + 'Base');
-    view.innerHTML = '<p>' + esc(session.user.email) + '</p>' + installOffer +
+    view.innerHTML = '<div class="cloud-layout"><article class="cloud-section cloud-identity" aria-labelledby="cloudIdentityTitle">' +
+      '<div><h3 id="cloudIdentityTitle">Mon compte</h3><p>' + esc(session.user.email) + '</p></div>' +
+      '<button type="button" id="cloudLogout">Se déconnecter</button></article>' + installOffer +
+      '<article class="cloud-section" aria-labelledby="cloudNotebookTitle"><h3 id="cloudNotebookTitle">Carnet et lieux personnels</h3>' +
+      '<p class="muted">Retrouve tes observations, tes sorties et tes lieux personnels sur tes appareils.</p>' +
       '<p id="cloudSyncWork" role="status" hidden><progress aria-label="Synchronisation en cours"></progress> <span></span></p>' + status + (synced?.owner === session.user.id ? '<p>Dernière synchronisation du carnet le ' + esc(new Date(synced.at).toLocaleString('fr-FR')) + ' · Révision ' + esc(synced.revision) + '</p>' : '') +
       (staleTab ? '<p>Un autre onglet a modifié le carnet. Recharge cette page pour reprendre la synchronisation.</p>' : '') +
-      '<button type="button" id="cloudSync">Synchroniser</button> <button type="button" id="cloudLogout">Se déconnecter</button>' +
+      '<button type="button" class="primary" id="cloudSync">Synchroniser mes données</button>' +
       (conflict?.items ? '<form id="cloudResolveItems"><h3>Modifications à départager</h3><p>Choisis une version pour chaque élément ci-dessous. Les autres modifications seront conservées.</p>' +
         conflict.items.map(({label, localValue, remoteValue}, i) => {
           const describe = value => {
@@ -421,24 +425,29 @@
         : 'Les carnets de cet appareil et du compte diffèrent. Sauvegarde le carnet local avant de choisir la copie à conserver.') +
         '</p><button id="cloudKeepDevice">Utiliser le carnet de cet appareil</button>' +
         (conflict.remote ? ' <button id="cloudKeepRemote">Utiliser le carnet du compte</button>' : '') + '</article>' : '') +
-      '<h3>Photos de lieux</h3><p role="status">'+esc(photoNotice)+'</p>'+
+      '</article><article class="cloud-section" aria-labelledby="cloudPhotosTitle"><h3 id="cloudPhotosTitle">Photos de lieux</h3>' +
+      '<p class="muted">' + (photoState() ? 'La synchronisation des photos est activée sur cet appareil.' : 'Active la synchronisation pour retrouver tes photos de lieux sur tes autres appareils.') + '</p>' +
+      (photoNotice ? '<p role="status">'+esc(photoNotice)+'</p>' : '') +
       '<button id="cloudPhotos">'+(photoState()?'Synchroniser les photos':'Activer la synchronisation des photos')+'</button>'+
       (photoConflict ? '<p>Exporte une sauvegarde JSON si tu souhaites conserver une copie avant de choisir.</p>'+
         '<button id="cloudKeepPhotoDevice">Garder les photos de cet appareil</button>'+
         (photoConflict.remote?' <button id="cloudKeepPhotoRemote">Garder les photos du compte</button>':'') : '')+
-      '<h3>Groupe privé</h3><button id="cloudFeed">Actualiser le groupe</button> <button type="button" onclick="go(\'Observations partagées\')">Voir les observations partagées</button>' +
-      (canInvite ? '<section><h4>Inviter un membre</h4><form id="cloudInviteForm">' +
-        '<label>Adresse e-mail de la personne<input name="email" type="email" required maxlength="254"></label>' +
-        '<button type="submit">Générer une invitation</button></form>' +
-        (generatedInvite ? '<label>Lien à transmettre à la personne invitée<input id="cloudInviteUrl" type="url" readonly value="' +
-          esc(generatedInvite) + '"></label><button id="cloudCopyInvite" type="button">Copier le lien</button>' : '') + '</section>' : '') +
-      (member && localNotes.length ? '<label>Observation à partager<select id="cloudShareChoice">' +
+      '</article><article class="cloud-section" aria-labelledby="cloudGroupTitle"><h3 id="cloudGroupTitle">Groupe privé</h3>' +
+      '<p class="muted">Tu choisis les observations que tu publies dans le groupe.</p>' +
+      '<div class="cloud-actions"><button type="button" onclick="go(\'Observations partagées\')">Voir les observations partagées</button> <button type="button" id="cloudFeed">Actualiser le groupe</button></div>' +
+      (member && localNotes.length ? '<section class="cloud-subsection"><h4>Publier depuis mon carnet</h4><label>Observation à partager<select id="cloudShareChoice">' +
         localNotes.map((note, i) => '<option value="' + i + '">' + esc(note.species + ' · ' + note.date + (note.sector ? ' · ' + note.sector : '')) + '</option>').join('') +
         '</select></label><label><input id="cloudShareComment" type="checkbox" style="width:auto"> Inclure le commentaire du carnet</label>' +
         '<label><input id="cloudSharePlace" type="checkbox" style="width:auto"> Inclure le nom du lieu</label>' +
-        '<button id="cloudShare">Partager avec le groupe</button>' : '') +
-      '<ul>' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
-        (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul>';
+        '<button id="cloudShare">Partager avec le groupe</button></section>' : member ? '<p>Enregistre une observation avec une espèce et une date pour la partager.</p>' : '') +
+      (membersFeed.length ? '<div class="cloud-subsection"><h4>Publications récentes</h4><ul class="cloud-feed">' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
+        (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul></div>' : '') + '</article>' +
+      (canInvite ? '<article class="cloud-section" aria-labelledby="cloudInviteTitle"><h3 id="cloudInviteTitle">Inviter un membre</h3><form id="cloudInviteForm">' +
+        '<label>Adresse e-mail de la personne<input name="email" type="email" required maxlength="254"></label>' +
+        '<button type="submit">Générer une invitation</button></form>' +
+        (generatedInvite ? '<label>Lien à transmettre à la personne invitée<input id="cloudInviteUrl" type="url" readonly value="' +
+          esc(generatedInvite) + '"></label><button id="cloudCopyInvite" type="button">Copier le lien</button>' : '') + '</article>' : '')
+ + '</div>';
     const click = (id, action) => { const el = view.querySelector('#' + id); if (el) el.onclick = action; };
     updateInstallOffer();
     click('cloudInstallLater', hideInstallOffer);
