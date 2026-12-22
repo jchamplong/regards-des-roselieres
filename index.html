@@ -2623,7 +2623,6 @@ function showPlace(i){
     <p>${esc(detail.description||info?.description||'Présentation à documenter')}</p>
     <div class="place-sheet-actions">
       <button type="button" class="primary" onclick="closePlace();pickSite(${i})">Préparer une sortie</button>
-      ${photoPilot?`<button id="openPhotoPilot" type="button" onclick="openPhotoPilot(${i})">Lumière et cadrages photo · pilote</button>`:''}
       <button type="button" onclick="closePlace();editPlace(${i})">Modifier la fiche</button>
     </div>
     ${section('access','Accès, parking et restrictions',
@@ -2640,7 +2639,9 @@ function showPlace(i){
       ${personalSpecies.length?speciesGrid(personalSpecies,value=>typeof value==='number'?`birdFromPlace(${i},${value})`:''):'<p>Aucune espèce notée dans ton carnet pour ce lieu.</p>'}
       <h3>Espèces à rechercher</h3><p class="muted">Suggestions liées à l’habitat.</p>
       ${possibleSpecies.length?speciesGrid(possibleSpecies,index=>`birdFromPlace(${i},${index})`):'<p>Aucune suggestion pour cet habitat.</p>'}`)}
-    ${section('photos','Conseils et photo du lieu',field('notes','Conseils photo')+sitePhotoControls(site,i))}
+    ${section('photos','Photos, conseils et outils de préparation',
+      `${photoPilot?`<button id="openPhotoPilot" type="button" class="primary" onclick="openPhotoPilot(${i})">Lumière et cadrages photo · pilote</button>`:''}`+
+      field('notes','Conseils photo')+sitePhotoControls(site,i))}
     ${info?section('sources','Sources et vérification',documentary(info).replace('<h3>Sources et vérification</h3>','')):''}
   </div>`);
   dialog.dataset.photoSite=String(i);
