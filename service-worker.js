@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.23-reconnaissance-photo';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.24-tuiles-accueil';const FILES=[
   './reconnaissance-photo.html',
   './huitrier-pie.webp',
   './avocette-elegante.webp',
