@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bout du Lac · Préparer une sortie photo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#17342d;font:16px/1.5 system-ui,sans-serif}header{background:#173c34;color:#fff;padding:2.5rem 1rem}header div,main{max-width:54rem;margin:auto}h1,h2,h3,p{margin:0 0 .6rem}h1{font:clamp(2.5rem,7vw,4.2rem)/1 Georgia,serif}header p{color:#d5e8dc}main{padding:1rem}section{background:white;border:1px solid #d5dfd6;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin-bottom:1rem}label{display:block;font-weight:650}input,select,button,textarea{font:inherit;color:inherit}input[type=date],select,button,textarea{border:1px solid #aebfb4;background:white;border-radius:.6rem;padding:.55rem .65rem}button{cursor:pointer;text-align:left}button[aria-pressed=true]{outline:2px solid #173c34;outline-offset:2px}small{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}.times div{padding:.5rem;background:#edf3ee;border-radius:.5rem}.blue{background:#e2ecff}.gold{background:#fce7b6}output{font-weight:bold;font-variant-numeric:tabular-nums}.track{height:1.35rem;display:flex;position:relative;border-radius:.25rem;overflow:hidden;background:#dce9de}.track i{height:100%;flex:1}.track span{position:absolute;height:100%;width:3px;background:#102e27}.ticks{display:flex;justify-content:space-between;font-size:.8rem}input[type=range]{width:100%;accent-color:#205b49;margin:.6rem 0}.layout{display:grid;grid-template-columns:1fr 10rem;gap:1rem;align-items:start}.cards{list-style:none;padding:0;margin:0}.cards li{padding:.65rem 0;border-top:1px solid #d5dfd6}.compass{position:relative;width:9rem;height:9rem;border:1px solid #8da99e;border-radius:50%;background:#edf3ee;text-align:center}.compass b{position:absolute}.n{top:0;left:45%}.s{bottom:0;left:46%}.e{right:.3rem;top:41%}.w{left:.3rem;top:41%}#needle{position:absolute;inset:1.5rem;display:grid;place-items:start center;color:#8a5100;font-size:1.35rem}textarea{width:100%;min-height:5rem}a{color:#205b49}summary{cursor:pointer;font-weight:650}@media(max-width:520px){.layout{grid-template-columns:1fr}.compass{margin:auto}}
+</style>
+<header><div><p>Regards des roselières · Fiche pilote photo</p><h1>Bout du Lac</h1><p>Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
+<main>
+<section>
+<h2>Choisir sa lumière</h2>
+<label for="date">Date de la sortie</label><input id="date" type="date" min="1900-01-01" max="2100-12-31">
+<div class="grid times" id="times"></div>
+<div class="grid" id="windows"></div>
+<label for="minute">Heure à examiner · <output id="clock" for="minute"></output></label>
+<input id="minute" type="range" min="0" max="1439" step="1" value="540">
+<div id="track" class="track" aria-hidden="true"></div><div class="ticks" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
+<p id="status"></p><small>Zones grisées hors accès. Horaires de la réserve de 7 h à 21 h, sous réserve de l’état du sentier.</small>
+</section>
+<section>
+<h2>Où cadrer à cette heure ?</h2>
+<label for="intent">Lumière recherchée</label>
+<select id="intent"><option value="0">Soleil derrière moi</option><option value="90">Lumière de côté</option><option value="180">Contre-jour</option></select>
+<p id="sun" aria-live="polite"></p>
+<div class="layout"><ol class="cards" id="cards"></ol><div class="compass" aria-hidden="true"><b class="n">N</b><b class="e">E</b><b class="s">S</b><b class="w">O</b><div id="needle">☀</div></div></div>
+<small>Les axes de cadrage sont indicatifs et modifiables. Les montagnes, les roseaux et les nuages peuvent masquer le soleil.</small>
+</section>
+<section>
+<h2>Mes repères de terrain</h2>
+<label for="spot">Point de vue</label><select id="spot"></select>
+<label for="bearing">Direction du cadrage en degrés · 0° nord, 90° est</label><input id="bearing" type="number" min="0" max="359" step="1">
+<label for="notes">Notes photo pour ce point de vue</label><textarea id="notes" placeholder="En hiver, quand le soleil atteint-il cette ouverture ?"></textarea><small id="saved">Enregistré sur cet appareil.</small>
+</section>
+<section><details><summary>Accès et méthode de calcul</summary>
+<p>Rester sur les aménagements ouverts et photographier à distance. La fiche du pack invite à vérifier l’état du sentier après la crue.</p>
+<p>Les calculs sont donnés en heure locale (Europe/Paris), à la minute près, pour un horizon dégagé. L’aube et le crépuscule sont civils (−6°). Le lever et le coucher utilisent −0,833°. Pour ce pilote, l’heure bleue correspond à −6° à −4°, et l’heure dorée à −4° à +6°.</p>
+<p><a href="https://www.cen-haute-savoie.org/reserves-naturelles/bout-du-lac-annecy/">Réserve et réglementation</a> · <a href="https://geotrek.parcdesbauges.com/api/fr/treks/10730/reserve-du-bout-du-lac-dannecy.pdf">Parcours aménagé</a></p>
+</details></section>
+</main>
+<script>
+const rad = Math.PI / 180;
+const latitude = 45.7956 * rad;
+const longitude = 6.2252;
+const localClock = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+const parts = ms => Object.fromEntries(localClock.formatToParts(ms).map(part => [part.type, part.value]));
+const wrap = angle => (angle % 360 + 360) % 360;
+const direction = angle => ['N','NE','E','SE','S','SO','O','NO'][Math.round(angle / 45) % 8];
+const time = value => String(Math.floor(value / 60)).padStart(2,'0') + ':' + String(value % 60).padStart(2,'0');
+function solar(ms) {
+  const jd = ms / 86400000 + 2440587.5;
+  const days = jd - 2451545;
+  const anomaly = wrap(357.529 + .98560028 * days) * rad;
+  const ecliptic = wrap(280.459 + .98564736 * days + 1.915 * Math.sin(anomaly) + .020 * Math.sin(2 * anomaly)) * rad;
+  const tilt = (23.439 - .00000036 * days) * rad;
+  const ascension = Math.atan2(Math.cos(tilt) * Math.sin(ecliptic), Math.cos(ecliptic));
+  const declination = Math.asin(Math.sin(tilt) * Math.sin(ecliptic));
+  const hourAngle = wrap(280.46061837 + 360.98564736629 * days + longitude - ascension / rad) * rad;
+  const altitude = Math.asin(Math.sin(latitude) * Math.sin(declination) + Math.cos(latitude) * Math.cos(declination) * Math.cos(hourAngle)) / rad;
+  const azimuth = wrap(180 + Math.atan2(Math.sin(hourAngle), Math.cos(hourAngle) * Math.sin(latitude) - Math.tan(declination) * Math.cos(latitude)) / rad);
+  return { altitude, azimuth };
+}
+function daylight(date) {
+  const midnight = Date.parse(date + 'T00:00:00Z');
+  const start = midnight - 3 * 3600000;
+  const altitudes = Array(1440);
+  for (let ms = start; ms < start + 28 * 3600000; ms += 60000) {
+    const local = parts(ms);
+    if ([local.year, local.month, local.day].join('-') === date) {
+      altitudes[Number(local.hour) * 60 + Number(local.minute)] ??= solar(ms);
+    }
+  }
+  return altitudes;
+}
+const points = [
+  {name:'Point de vue sur le lac', bearing:325, subject:'Oiseaux sur l’eau et reflets'},
+  {name:'Tour de Beauvivier', bearing:285, subject:'Plans larges sur l’eau et les roseaux'},
+  {name:'Platelage de la roselière', bearing:55, subject:'Oiseaux dans les ouvertures de la roselière'}
+];
+const byId = id => document.getElementById(id);
+const date = byId('date');
+const minute = byId('minute');
+const intent = byId('intent');
+const spot = byId('spot');
+const notes = byId('notes');
+const bearing = byId('bearing');
+const storageKey = 'rdr-photo-bout-du-lac';
+let personal = {};
+try { personal = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+const current = parts(Date.now());
+date.value = [current.year,current.month,current.day].join('-');
+spot.replaceChildren(...points.map((point,index) => new Option(point.name,index)));
+let samples = [];
+let buttons = [];
+const actualBearing = index => personal[index]?.bearing ?? points[index].bearing;
+const band = altitude => altitude < -6 || altitude > 6 ? '' : altitude < -4 ? 'blue' : 'gold';
+const open = value => value >= 420 && value < 1260;
+function refresh() {
+  const selected = Number(minute.value);
+  const position = samples[selected];
+  byId('clock').value = time(selected);
+  buttons.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.start) <= selected && selected <= Number(button.dataset.end)));
+  if (!position) {
+    byId('status').textContent = 'Cette heure locale est sautée lors du passage à l’heure d’été.';
+    byId('sun').textContent = '';
+    byId('needle').hidden = true;
+    byId('cards').replaceChildren();
+    byId('marker').style.left = selected / 14.4 + '%';
+    return;
+  }
+  const {altitude, azimuth} = position;
+  const light = {blue:'Heure bleue', gold:'Heure dorée'}[band(altitude)] || (altitude > 6 ? 'Plein jour' : 'Nuit');
+  byId('status').textContent = light + (open(selected) ? '' : ' · Réserve fermée à cette heure');
+  byId('marker').style.left = selected / 14.4 + '%';
+  byId('sun').textContent = 'Soleil ' + direction(azimuth) + ' · azimut ' + (Math.round(azimuth) % 360) + '° · hauteur ' + Math.round(altitude) + '°';
+  byId('needle').hidden = false;
+  byId('needle').style.transform = 'rotate(' + azimuth + 'deg)';
+  const canRank = open(selected) && altitude >= 0;
+  const ranked = points.map((point,index) => {
+    const axis = actualBearing(index);
+    const angle = Math.abs(wrap(azimuth - axis + 180) - 180);
+    return { ...point, axis, angle, score:Math.abs(angle - Number(intent.value)) };
+  });
+  if (canRank) ranked.sort((a,b) => a.score - b.score);
+  byId('cards').innerHTML = ranked.map((point,index) => {
+    const relation = point.angle < 45 ? 'Contre-jour' : point.angle > 135 ? 'Soleil dans le dos' : 'Lumière latérale';
+    const label = canRank && index === 0 && point.score <= 45 ? ' · Suggestion' : '';
+    return '<li><strong>' + point.name + label + '</strong><br>' + point.subject + '<small>Axe ' + direction(point.axis) + ' ' + point.axis + '° · ' + (altitude >= 0 ? relation : 'Soleil sous l’horizon') + '</small></li>';
+  }).join('');
+}
+function drawDay() {
+  if (!date.value || !date.validity.valid) return;
+  samples = daylight(date.value);
+  const threshold = level => {
+    const morning = samples.findIndex(value => value && value.altitude >= level);
+    const evening = samples.findLastIndex(value => value && value.altitude >= level);
+    return [time(morning),time(evening + 1)];
+  };
+  const [dawn,dusk] = threshold(-6);
+  const [rise,set] = threshold(-.833);
+  byId('times').innerHTML = [['Début de l’aube',dawn],['Lever du soleil',rise],['Coucher du soleil',set],['Fin du crépuscule',dusk]].map(([label,value]) => '<div><small>' + label + '</small><strong>' + value + '</strong></div>').join('');
+  const windows = byId('windows');
+  windows.replaceChildren();
+  buttons = [];
+  for (let start = 0; start < samples.length; start++) {
+    const kind = band(samples[start]?.altitude ?? -90);
+    if (!kind) continue;
+    let end = start;
+    while (band(samples[end + 1]?.altitude ?? -90) === kind) end++;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = kind;
+    button.dataset.start = start;
+    button.dataset.end = end;
+    const label = (kind === 'blue' ? 'Heure bleue' : 'Heure dorée') + (start < 720 ? ' du matin' : ' du soir');
+    button.append(label);
+    const detail = document.createElement('small');
+    detail.textContent = time(start) + ' – ' + time(end + 1);
+    button.append(detail);
+    button.onclick = () => { minute.value = start; refresh(); };
+    windows.append(button);
+    buttons.push(button);
+    start = end;
+  }
+  const slices = samples.map((value,index) => !open(index) || !value ? '#adb8b2' : { blue:'#7e9fd5', gold:'#edb951' }[band(value.altitude)] || '#dce9de');
+  const track = byId('track');
+  track.style.background = 'linear-gradient(to right,' + slices.reduce((runs,color,index) => {
+    if (index && color === slices[index-1]) return runs;
+    if (runs.length) runs[runs.length-1] += ' ' + index / 14.4 + '%';
+    runs.push(color + ' ' + index / 14.4 + '%');
+    return runs;
+  },[]).join(',') + ' 100%)';
+  track.innerHTML = '<span id="marker"></span>';
+  refresh();
+}
+function loadNote() {
+  notes.value = personal[spot.value]?.note ?? '';
+  bearing.value = actualBearing(Number(spot.value));
+}
+function saveNote() {
+  const axis = bearing.value === '' ? points[spot.value].bearing : Number(bearing.value);
+  if (!Number.isInteger(axis) || axis < 0 || axis > 359) return;
+  personal[spot.value] = { note:notes.value, bearing:axis };
+  try { localStorage.setItem(storageKey,JSON.stringify(personal)); }
+  catch { byId('saved').textContent = 'Stockage indisponible sur cet appareil.'; }
+  refresh();
+}
+date.addEventListener('change',drawDay);
+minute.addEventListener('input',refresh);
+intent.addEventListener('change',refresh);
+spot.addEventListener('change',loadNote);
+notes.addEventListener('input',saveNote);
+bearing.addEventListener('change',saveNote);
+loadNote();
+drawDay();
+</script>
+</html>
