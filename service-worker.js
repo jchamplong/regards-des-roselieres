@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.25-partages';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.26-page-compte';const FILES=[
   './reconnaissance-photo.html',
   './huitrier-pie.webp',
   './avocette-elegante.webp',
