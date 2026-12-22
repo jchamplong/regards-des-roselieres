@@ -1,4 +1,5 @@
-const CACHE='roselieres-v2.8.0-alpha.6.22-fiches-partagees';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.23-reconnaissance-photo';const FILES=[
+  './reconnaissance-photo.html',
   './huitrier-pie.webp',
   './avocette-elegante.webp',
   './gravelot-a-collier-interrompu.webp',
