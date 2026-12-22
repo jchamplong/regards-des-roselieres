@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.29-pilote-photo-plein-ecran';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.30-actions-sortie';const FILES=[
   './apercu-photo-bout-du-lac.html?lieu=bas-lac&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=bout-du-lac&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=leche&integre=1',
