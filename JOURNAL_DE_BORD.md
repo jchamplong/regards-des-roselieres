@@ -1,5 +1,21 @@
 # Regards des roselières — Journal de bord
 Dernière mise à jour : 4 décembre 2026. Version de référence : 2.8.0 alpha 2.2, validée sur Android (63/63).
+## Version de référence · 22 décembre 2026
+
+**V2.8.0-alpha.6.26**, fusionnée et publiée. [Application](https://jchamplong.github.io/regards-des-roselieres/) · [PR 63](https://github.com/jchamplong/regards-des-roselieres/pull/63) · [Déploiement](https://github.com/jchamplong/regards-des-roselieres/actions/runs/51073859424)
+
+| Version ou série | Évolution publiée | Vérification ou suite |
+| --- | --- | --- |
+| 6.1 à 6.4 | Récupération du mot de passe, synchronisation des photos de lieux sur activation, filtre des lieux personnels, rattachement à un territoire et renommage. | Redirection Supabase corrigée. Reclassement et renommage vérifiés sur des données de test. |
+| 6.2 à 6.14 | Extension du catalogue et des illustrations, pack Stockholm, rapprochement des lieux personnels et carte de répartition européenne. Accueil réorganisé en 6.12. | Consulter les sections historiques pour les lots et le détail des packs. |
+| 6.15 à 6.16 | Classement des espèces par milieu ou par nom, filtres Favoris et Carnet. Recherche de lieux visible avec panneau de filtres repliable. | Parcours validé avant fusion. |
+| 6.17 à 6.19 | Fusion des modifications indépendantes du carnet, résolution par fiche pour les conflits identifiables, date et révision de synchronisation, indicateur d’activité et invitations depuis le groupe privé. | Synchronisation par fiche vérifiée en simulation. Fabienne a pu créer son mot de passe après correction des droits serveur. |
+| 6.20 à 6.22 | Proposition d’installation après connexion, observations partagées par auteur, nom d’affichage, fiches avec miniatures, commentaire et lieu sur choix explicite, compteur sur l’accueil. | Droits d’accès vérifiés. Parcours complet à revalider avec deux comptes. |
+| 6.23 à 6.24 | Reconnaissance locale sur photo de 149 espèces du catalogue, recadrage, suggestions et ouverture d’une fiche ou du carnet. Tuiles de l’accueil réorganisées. | Essais sur photos difficiles validés par Jean-Marc avant intégration. Hors connexion et performances sur plusieurs appareils à vérifier. |
+| 6.25 | Réponse vide de Supabase traitée correctement après enregistrement du nom et prévention des nouveaux doubles partages. | Déduplication vérifiée en base. Les doublons historiques peuvent être retirés manuellement du groupe. |
+| 6.26 | Regroupement de la page Compte et synchronisation par usage. | Rendu connecté vérifié en simulation, avec et sans droit d’inviter. Contrôle sur téléphone à faire. |
+
+
 ## Méthode
 U = proposition utilisateur ; A = proposition assistant ; C = décision commune ou origine historique incertaine. Statuts : proposée, planifiée, en cours, fusionnée, validée, reportée. Une fusion ne vaut pas validation. Les éléments antérieurs à alpha 2.1 sont reconstitués à partir des échanges disponibles ; attribution et dates anciennes à confirmer. Ce registre ne prétend pas être exhaustif des échanges anciens.
 ## Historique
@@ -71,22 +87,21 @@ Lot 5 : planche validée par Jean-Marc. Six WebP individuels détourés et véri
 
 ## Feuille de route
 
-| Étape | État | Périmètre et jalon |
-|---|---|---|
-| V2.8 alpha 2.2 · Carnet | Validée | 63 tests Android sur 63 réussis. Base de référence pour les tests de non-régression. |
-| V2.8 alpha 3 · Illustrations | Publiée, travail graphique en cours | 30 espèces sur 42 illustrées. Consigner le contrôle Android du lot 4 et du cadrage harmonisé, puis produire et intégrer les deux derniers lots. Ce travail peut avancer en parallèle de l’alpha 4. |
-| V2.8 alpha 4.1 · Lieux et packs département | Publiée, validation Android en attente | 25 fiches de lieux enrichies, six packs disponibles, dont le Cher et la Nièvre. Vérifier les fiches, la gestion des packs, le hors connexion et la conservation des données personnelles. |
-| V2.8 alpha 5 · Cartes | Planifiée | Évaluer les sources cartographiques autorisées et tester le téléchargement puis la consultation hors connexion par département. |
-| V2.8 bêta · Préparation des sorties | Planifiée | Intégrer la saisonnalité, la météo et les observations récentes dans le parcours de préparation. |
-| V2.8 finale · Stabilisation | Planifiée | Vérifier les parcours sur Android, la saisie hors connexion et la sauvegarde/restauration avant de stabiliser la version. |
-| Après la V2.8 · Distribution, comptes et partage | À cadrer | Valider l’installation via HTTPS puis la synchronisation privée d’un même compte sur plusieurs appareils. Tester ensuite le partage sur invitation et son retrait. |
+| Priorité | Chantier | État et jalon |
+| --- | --- | --- |
+| 1 | Comptes et partage | Bêta privée accessible. Tester sur deux comptes l’affichage du nom, le partage répété, les options commentaire et lieu, la fiche partagée et le retrait. Vérifier le nouvel écran Compte sur téléphone. |
+| 2 | Synchronisation et sauvegardes | Tester téléphone et PC avec saisie en mode avion, ajouts indépendants, conflit sur une même fiche, puis transfert et restauration des photos de lieux. Documenter les résultats sur Android, PC et iPad. |
+| 3 | Reconnaissance sur photo | 149 espèces en ligne. Vérifier le chargement du modèle, la réutilisation hors connexion, les cas en dehors du catalogue et la qualité sur un jeu de photos de terrain. Examiner les synonymes pour les espèces encore non couvertes. |
+| 4 | Packs et contenu ornithologique | Neuf packs listés dans le catalogue. Poursuivre la veille, les enrichissements documentés par site et les essais de cartographie hors connexion. |
+| 5 | Préparation des sorties et stabilisation | Préparation, suivi et bilan déjà disponibles. Étudier l’ajout de météo et de saisonnalité au parcours, puis élargir le pilote après validation des points précédents. |
 
-Pour les prochaines versions candidates, mettre en service la prévisualisation HTTPS sur une adresse distincte de l’application publique. Elle servira aux tests Android avant fusion.
+Pour chaque version candidate, proposer un aperçu HTTPS avant fusion et consigner les vérifications faites sur l’adresse officielle après publication.
+
 ## Publication de l’alpha 4.1
 
 Le 5 décembre 2026, à la demande de Jean-Marc, la [PR nº 13](https://github.com/jchamplong/regards-des-roselieres/pull/13) a été fusionnée (`7114821`) pour permettre les essais sur le site public. [Déploiement GitHub Pages réussi](https://github.com/jchamplong/regards-des-roselieres/actions/runs/47526809676). Validation Android en attente.
 
-## Après la V2.8 — synchronisation personnelle et partage des observations
+## Cadrage historique — synchronisation personnelle et partage des observations
 
 Chantier de cadrage proposé par Jean-Marc. Objectif : distribuer l’application à d’autres observateurs, leur permettre de créer un compte et de choisir les données qu’ils partagent.
 
@@ -107,7 +122,7 @@ Second jalon : ajouter un autre compte invité et vérifier que seules les obser
 
 Premier essai : ajouter une photo à un lieu sur le téléphone hors connexion, la retrouver sur le PC après reconnexion, puis vérifier le remplacement et la suppression sur les deux appareils.
 
-## Création d’un compte depuis l’application
+## Cadrage historique — création d’un compte depuis l’application
 
 À prévoir dans la prochaine évolution avec les photos des lieux. Ajouter « Créer un compte » dans « Compte et synchronisation » pour que l’utilisateur puisse saisir son adresse et choisir son mot de passe dans l’application. Utiliser Supabase Auth et confirmer l’adresse avant la première connexion.
 
