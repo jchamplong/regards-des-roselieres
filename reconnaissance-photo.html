@@ -13,7 +13,7 @@ li{margin:1rem 0}a{color:#245640}.status{min-height:1.5rem}.actions{display:flex
 </style></head>
 <body><header><a href="./index.html">← Regards des roselières</a><h1>Identifier un oiseau sur photo</h1></header>
 <main>
-<p>Prototype pour vingt espèces courantes autour d’Annecy. La photo est analysée sur cet appareil.</p>
+<p>Prototype pour 21 espèces courantes autour d’Annecy. La photo est analysée sur cet appareil.</p>
 <article><h2>Préparer le modèle</h2><p>Le premier chargement nécessite une connexion et environ 105 Mo. Privilégie le Wi-Fi.</p><button id="prepare">Charger le modèle</button><progress id="activity" aria-label="Traitement en cours" hidden></progress><p id="status" role="status" class="status"></p></article>
 <section id="photoSection" hidden><h2>Choisir une photo</h2><label>Photo de l’oiseau <input id="photo" type="file" accept="image/*"></label>
 <div id="crop" hidden><canvas id="preview" width="224" height="224" aria-label="Aperçu du recadrage"></canvas>
@@ -34,6 +34,7 @@ const labels = {
   "Tachybaptus ruficollis": "Grèbe castagneux",
   "Ardea cinerea": "Héron cendré",
   "Egretta garzetta": "Aigrette garzette",
+  "Ardea alba": "Grande Aigrette",
   "Phalacrocorax carbo": "Grand Cormoran",
   "Chroicocephalus ridibundus": "Mouette rieuse",
   "Alcedo atthis": "Martin-pêcheur d’Europe",
@@ -137,7 +138,7 @@ function showResults(ranked) {
   controls.resultsTitle.textContent = uncertain ? 'Identification incertaine' : 'Espèces à comparer';
   controls.resultNote.textContent = candidates.length
     ? 'Vérifie les critères dans les fiches avant de noter une observation.'
-    : 'Aucune des vingt espèces du prototype ne ressort. Essaie une photo plus rapprochée.';
+    : 'Aucune des espèces du prototype ne ressort. Essaie une photo plus rapprochée.';
   for (const {scientific} of candidates) {
     const item = document.createElement('li');
     const title = document.createElement('strong');
