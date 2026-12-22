@@ -11,7 +11,7 @@
 <main>
 <section>
 <div id="sitePicker"><label for="site">Lieu à explorer</label>
-<select id="site"><option value="bout-du-lac">Bout du Lac</option><option value="leche">Étang de la Lèche</option></select></div>
+<select id="site"><option value="bout-du-lac">Bout du Lac</option><option value="leche">Étang de la Lèche</option><option value="bas-lac">Réserve du Bas-Lac — La Tène</option></select></div>
 <h2>Choisir sa lumière</h2>
 <label for="date">Date de la sortie</label><input id="date" type="date" min="1900-01-01" max="2100-12-31">
 <div class="grid times" id="times"></div>
@@ -42,22 +42,25 @@
 </section>
 <section><details><summary>Accès et méthode de calcul</summary>
 <p id="accessAdvice">Rester sur les aménagements ouverts et photographier à distance. La fiche du pack invite à vérifier l’état du sentier après la crue.</p>
-<p>Le rayon du soleil apparaît en pointillés sous l’horizon. Les calculs sont donnés en heure locale (Europe/Paris), à la minute près, pour un horizon dégagé. L’aube et le crépuscule sont civils (−6°). Le lever et le coucher utilisent −0,833°. Pour ce pilote, l’heure bleue correspond à −6° à −4°, et l’heure dorée à −4° à +6°.</p>
+<p>Le rayon du soleil apparaît en pointillés sous l’horizon. Les calculs sont donnés en heure locale du lieu, à la minute près, pour un horizon dégagé. L’aube et le crépuscule sont civils (−6°). Le lever et le coucher utilisent −0,833°. Pour ce pilote, l’heure bleue correspond à −6° à −4°, et l’heure dorée à −4° à +6°.</p>
 <p id="accessSources"><a href="https://www.cen-haute-savoie.org/reserves-naturelles/bout-du-lac-annecy/">Réserve et réglementation</a> · <a href="https://geotrek.parcdesbauges.com/api/fr/treks/10730/reserve-du-bout-du-lac-dannecy.pdf">Parcours aménagé</a></p>
 </details></section>
 </main>
 <script src="./vendor/leaflet.js"></script>
 <script>
 const rad = Math.PI / 180;
-const siteId = new URLSearchParams(location.search).get('lieu') === 'leche' ? 'leche' : 'bout-du-lac';
+const requestedSite = new URLSearchParams(location.search).get('lieu');
+const siteId = ['leche','bas-lac'].includes(requestedSite) ? requestedSite : 'bout-du-lac';
 if (new URLSearchParams(location.search).get('integre') === '1') {
   document.getElementById('sitePicker').hidden = true;
   document.querySelector('header').style.paddingBlock = '.9rem';
 }
 const isLeche = siteId === 'leche';
-const latitude = (isLeche ? 45.9726 : 45.7956) * rad;
-const longitude = isLeche ? 6.14346 : 6.2252;
-const localClock = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+const isBasLac = siteId === 'bas-lac';
+const siteCoordinates = {'bout-du-lac':[45.7956,6.2252],leche:[45.9726,6.14346],'bas-lac':[46.99884,7.01728]};
+const [latitudeDeg, longitude] = siteCoordinates[siteId];
+const latitude = latitudeDeg * rad;
+const localClock = new Intl.DateTimeFormat('fr-FR', { timeZone:isBasLac ? 'Europe/Zurich' : 'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
 const parts = ms => Object.fromEntries(localClock.formatToParts(ms).map(part => [part.type, part.value]));
 const wrap = angle => (angle % 360 + 360) % 360;
 const direction = angle => ['N','NE','E','SE','S','SO','O','NO'][Math.round(angle / 45) % 8];
@@ -87,7 +90,10 @@ function daylight(date) {
   }
   return altitudes;
 }
-const points = isLeche ? [
+const points = isBasLac ? [
+  {name:'Môle côté lac', bearing:222, coordinates:[46.9988376,7.0172762], subject:'Cadrer vers l’eau libre dans l’axe du môle'},
+  {name:'Chemin du môle · vue latérale', bearing:135, coordinates:[47.0000246,7.0186835], subject:'Cadrer vers l’eau et les bordures depuis le chemin'}
+] : isLeche ? [
   {name:'Ponton cartographié', bearing:220, coordinates:[45.9730096,6.1431578], subject:'Cadrer dans la longueur de l’étang'},
   {name:'Sentier côté ouest', bearing:100, coordinates:[45.9726584,6.1424339], subject:'Vues vers l’eau et la berge opposée'},
   {name:'Sentier côté sud', bearing:20, coordinates:[45.9719812,6.1427482], subject:'Reflets et plans larges dans l’axe de l’eau'}
@@ -104,7 +110,14 @@ sitePicker.addEventListener('change', () => {
   url.searchParams.set('lieu',sitePicker.value);
   location.href = url.href;
 });
-if (isLeche) {
+if (isBasLac) {
+  document.title = 'Réserve du Bas-Lac · Préparer une sortie photo';
+  byId('siteName').textContent = 'Réserve du Bas-Lac';
+  byId('siteSubtitle').textContent = 'La Tène · lac de Neuchâtel';
+  byId('accessHours').textContent = 'Dans la réserve, rester sur le chemin du môle de la Thielle. Vérifier la signalisation sur place.';
+  byId('accessAdvice').textContent = 'Les deux repères sont proposés sur le chemin public du môle. Les axes et la visibilité sur l’eau restent à vérifier sur place.';
+  byId('accessSources').innerHTML = '<a href="https://grande-caricaie.ch/fr/adaptation-du-balisage-dans-deux-reserves-naturelles/">Grande Cariçaie · accès et balisage</a> · <a href="https://www.openstreetmap.org/way/40706783">Chemin cartographié</a>';
+} else if (isLeche) {
   document.title = 'Étang de la Lèche · Préparer une sortie photo';
   byId('siteName').textContent = 'Étang de la Lèche';
   byId('siteSubtitle').textContent = 'Saint-Martin-Bellevue · Fillière';
@@ -128,7 +141,7 @@ let samples = [];
 let buttons = [];
 const actualBearing = index => personal[index]?.bearing ?? points[index].bearing;
 const band = altitude => altitude < -6 || altitude > 6 ? '' : altitude < -4 ? 'blue' : 'gold';
-const open = value => isLeche || (value >= 420 && value < 1260);
+const open = value => siteId !== 'bout-du-lac' || (value >= 420 && value < 1260);
 let selectedPoint = 0;
 const mapContainer = byId('map');
 const map = window.L ? L.map(mapContainer,{scrollWheelZoom:false}) : null;

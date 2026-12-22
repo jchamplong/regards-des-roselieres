@@ -1,4 +1,5 @@
-const CACHE='roselieres-v2.8.0-alpha.6.27-pilote-photo';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.28-pilote-photo-bas-lac';const FILES=[
+  './apercu-photo-bout-du-lac.html?lieu=bas-lac&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=bout-du-lac&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=leche&integre=1',
   './reconnaissance-photo.html',
