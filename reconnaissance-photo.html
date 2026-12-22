@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identifier un oiseau sur photo · Regards des roselières</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f0e5;color:#223a31;font:16px/1.5 system-ui,sans-serif}
+header{background:#203f35;color:#fff;padding:1.2rem max(1rem,calc((100vw - 42rem)/2))}
+header a{color:inherit}main{max-width:44rem;margin:auto;padding:1rem}
+h1{font:700 clamp(1.7rem,5vw,2.4rem)/1.14 Georgia,serif;margin:.45rem 0}h2{font:700 1.4rem Georgia,serif;margin:.3rem 0}
+article,section{padding:1rem;background:#fffdf6;border:1px solid #d5dacd;border-radius:16px;margin:0 0 1rem}
+button,input{font:inherit}button,.action{min-height:44px;display:inline-flex;align-items:center;padding:.5rem .85rem;border-radius:9px;border:1px solid #395c49;color:#fff;background:#285640;font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:default}
+label{display:block;margin:.6rem 0}input[type=range]{width:100%;accent-color:#285640}canvas{display:block;width:min(100%,224px);height:auto;margin:1rem auto;border-radius:10px}
+li{margin:1rem 0}a{color:#245640}.status{min-height:1.5rem}.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.4rem}small{color:#4d6255}progress{width:100%;accent-color:#285640}
+</style></head>
+<body><header><a href="./index.html">← Regards des roselières</a><h1>Identifier un oiseau sur photo</h1></header>
+<main>
+<p>Prototype pour vingt espèces courantes autour d’Annecy. La photo est analysée sur cet appareil.</p>
+<article><h2>Préparer le modèle</h2><p>Le premier chargement nécessite une connexion et environ 105 Mo. Privilégie le Wi-Fi.</p><button id="prepare">Charger le modèle</button><progress id="activity" aria-label="Traitement en cours" hidden></progress><p id="status" role="status" class="status"></p></article>
+<section id="photoSection" hidden><h2>Choisir une photo</h2><label>Photo de l’oiseau <input id="photo" type="file" accept="image/*"></label>
+<div id="crop" hidden><canvas id="preview" width="224" height="224" aria-label="Aperçu du recadrage"></canvas>
+<label>Zoom <input id="zoom" type="range" min="1" max="4" step="0.05" value="1"></label>
+<label>Position horizontale <input id="horizontal" type="range" min="0" max="100" value="50"></label>
+<label>Position verticale <input id="vertical" type="range" min="0" max="100" value="50"></label>
+<button id="analyse">Analyser la photo</button></div></section>
+<section id="results" aria-labelledby="resultsTitle" hidden><h2 id="resultsTitle"></h2><p id="resultNote"></p><ol id="candidates"></ol></section>
+<details><summary>Espèces couvertes et crédits</summary><ul id="coverage"></ul><p>BioCLIP, Imageomics Institute, CVPR 2024. <a href="https://huggingface.co/Virien/naturdex-bioclip-onnx" rel="noopener noreferrer">Export ONNX MIT et crédits</a>. <a href="https://github.com/Virien84/naturdex" rel="noopener noreferrer">Références d’espèces NaturDex</a>.</p></details>
+</main>
+<script type="module">
+const labels = {
+  "Anas platyrhynchos": "Canard colvert",
+  "Cygnus olor": "Cygne tuberculé",
+  "Fulica atra": "Foulque macroule",
+  "Gallinula chloropus": "Gallinule poule-d’eau",
+  "Podiceps cristatus": "Grèbe huppé",
+  "Tachybaptus ruficollis": "Grèbe castagneux",
+  "Ardea cinerea": "Héron cendré",
+  "Egretta garzetta": "Aigrette garzette",
+  "Phalacrocorax carbo": "Grand Cormoran",
+  "Chroicocephalus ridibundus": "Mouette rieuse",
+  "Alcedo atthis": "Martin-pêcheur d’Europe",
+  "Motacilla alba": "Bergeronnette grise",
+  "Erithacus rubecula": "Rougegorge familier",
+  "Turdus merula": "Merle noir",
+  "Parus major": "Mésange charbonnière",
+  "Cyanistes caeruleus": "Mésange bleue",
+  "Passer domesticus": "Moineau domestique",
+  "Pica pica": "Pie bavarde",
+  "Buteo buteo": "Buse variable",
+  "Falco tinnunculus": "Faucon crécerelle"
+};
+const sources = {
+  model:'https://huggingface.co/Virien/naturdex-bioclip-onnx/resolve/fa3c062/bioclip-image-int8.onnx',
+  catalog:'https://raw.githubusercontent.com/Virien84/naturdex/6a534370697b914b8e3bd47f281ff64bb26d95cf/app/public/species/species.json',
+  vectors:'https://raw.githubusercontent.com/Virien84/naturdex/6a534370697b914b8e3bd47f281ff64bb26d95cf/app/public/species/species-embeddings.bin'
+};
+const runtime = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+const cacheName = 'rdroiseaux-bioclip-v1';
+const controls = Object.fromEntries([...document.querySelectorAll('[id]')].map(element => [element.id,element]));
+let classifier, image, objectUrl, photoRequest = 0;
+const canvas = controls.preview;
+const context = canvas.getContext('2d',{willReadFrequently:true});
+
+async function asset(url) {
+  const cache = await globalThis.caches?.open(cacheName).catch(() => null);
+  const local = await cache?.match(url);
+  if (local) return local;
+  const response = await fetch(url);
+  if (!response.ok) throw Error('Ressource indisponible');
+  if (cache) await cache.put(url,response.clone()).catch(() => {});
+  return response;
+}
+async function loadRuntime() {
+  if (globalThis.ort) return;
+  const response = await asset(runtime+'ort.wasm.min.js');
+  const url = URL.createObjectURL(await response.blob());
+  try {
+    await new Promise((resolve,reject) => {
+      const script = document.createElement('script');
+      script.src = url;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.head.append(script);
+    });
+  } finally { URL.revokeObjectURL(url); }
+}
+async function prepare() {
+  await loadRuntime();
+  ort.env.wasm.numThreads = 1;
+  const [catalog, vectors, model, wasmModule, wasmBinary] = await Promise.all([
+    asset(sources.catalog).then(r=>r.json()),
+    asset(sources.vectors).then(r=>r.arrayBuffer()).then(b=>new Float32Array(b)),
+    asset(sources.model).then(r=>r.arrayBuffer()),
+    asset(runtime+'ort-wasm-simd-threaded.mjs').then(r=>r.text()),
+    asset(runtime+'ort-wasm-simd-threaded.wasm').then(r=>r.arrayBuffer())
+  ]);
+  if (catalog.model.image_size !== 224 || catalog.model.embedding_size !== 512 ||
+    vectors.length !== catalog.species.length * 512 ||
+    Object.keys(labels).some(name=>!catalog.species.some(entry=>entry.scientific===name))) throw Error('Catalogue incompatible');
+  const moduleUrl = URL.createObjectURL(new Blob([wasmModule],{type:'text/javascript'}));
+  ort.env.wasm.wasmPaths = {mjs:moduleUrl};
+  ort.env.wasm.wasmBinary = wasmBinary;
+  try {
+    const session = await ort.InferenceSession.create(model,{executionProviders:['wasm']});
+    return {session,catalog,vectors};
+  } finally { URL.revokeObjectURL(moduleUrl); }
+}
+function drawCrop() {
+  if (!image) return;
+  const {naturalWidth:width,naturalHeight:height} = image;
+  const side = Math.min(width,height) / Number(controls.zoom.value);
+  const x = (width-side) * Number(controls.horizontal.value)/100;
+  const y = (height-side) * Number(controls.vertical.value)/100;
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(image,x,y,side,side,0,0,224,224);
+}
+function pixels(info) {
+  const rgba = context.getImageData(0,0,224,224).data;
+  const plane = 224*224;
+  const values = new Float32Array(plane*3);
+  for (let channel=0;channel<3;channel++) {
+    for (let i=0;i<plane;i++) values[channel*plane+i]=(rgba[4*i+channel]/255-info.mean[channel])/info.std[channel];
+  }
+  return new ort.Tensor('float32',values,[1,3,224,224]);
+}
+function rank(vector, catalog, vectors) {
+  if (vector.length !== 512 || !vector.every(Number.isFinite)) throw Error('Résultat du modèle invalide');
+  return catalog.species.map(({scientific}, index) => {
+    let score = 0;
+    for (let j=0;j<vector.length;j++) score += vector[j]*vectors[index*vector.length+j];
+    return {scientific,score};
+  }).sort((a,b)=>b.score-a.score);
+}
+function showResults(ranked) {
+  controls.candidates.replaceChildren();
+  const candidates = ranked.slice(0,8).filter(({scientific})=>Object.hasOwn(labels,scientific)).slice(0,3);
+  const top = ranked[0];
+  const uncertain = !Object.hasOwn(labels,top.scientific) || top.score - ranked[1].score < .025;
+  controls.resultsTitle.textContent = uncertain ? 'Identification incertaine' : 'Espèces à comparer';
+  controls.resultNote.textContent = candidates.length
+    ? 'Vérifie les critères dans les fiches avant de noter une observation.'
+    : 'Aucune des vingt espèces du prototype ne ressort. Essaie une photo plus rapprochée.';
+  for (const {scientific} of candidates) {
+    const item = document.createElement('li');
+    const title = document.createElement('strong');
+    title.textContent = labels[scientific];
+    const links = document.createElement('div');
+    links.className = 'actions';
+    for (const [mode,text] of [['fiche','Comparer la fiche'],['observation','Noter cette espèce']]) {
+      const link = document.createElement('a');
+      link.textContent = text;
+      link.href = './index.html?' + new URLSearchParams({photoSpecies:scientific,photoAction:mode});
+      links.append(link);
+    }
+    item.append(title,links);
+    controls.candidates.append(item);
+  }
+  controls.results.hidden = false;
+}
+function busy(active) {
+  controls.activity.hidden = !active;
+  controls.prepare.disabled = active || Boolean(classifier);
+  controls.photo.disabled = active;
+  controls.analyse.disabled = active;
+  for (const input of [controls.zoom,controls.horizontal,controls.vertical]) input.disabled = active;
+}
+controls.prepare.onclick = async () => {
+  busy(true);
+  controls.status.textContent = 'Chargement du modèle…';
+  try {
+    classifier = await prepare();
+    controls.photoSection.hidden = false;
+    controls.status.textContent = 'Modèle prêt à analyser une photo.';
+  } catch (error) {
+    console.error(error);
+    controls.status.textContent = 'Chargement impossible. Vérifie la connexion et réessaie.';
+  } finally { busy(false); }
+};
+controls.photo.onchange = async () => {
+  const request = ++photoRequest;
+  controls.crop.hidden = controls.results.hidden = true;
+  if (objectUrl) URL.revokeObjectURL(objectUrl);
+  image = null;
+  const file = controls.photo.files[0];
+  if (!file) return;
+  objectUrl = URL.createObjectURL(file);
+  const next = new Image();
+  next.src = objectUrl;
+  try {
+    await next.decode();
+    if (request !== photoRequest) return;
+    image = next;
+    controls.zoom.value = 1;
+    controls.horizontal.value = controls.vertical.value = 50;
+    drawCrop();
+    controls.crop.hidden = false;
+    controls.status.textContent = 'Recadre l’oiseau avant de lancer l’analyse.';
+  } catch {
+    if (request === photoRequest) controls.status.textContent = 'Cette image ne peut pas être ouverte. Essaie un fichier JPEG ou PNG.';
+  }
+};
+for (const input of [controls.zoom,controls.horizontal,controls.vertical]) input.oninput = () => {
+  drawCrop();
+  controls.results.hidden = true;
+};
+controls.analyse.onclick = async () => {
+  if (!classifier || !image) return;
+  busy(true);
+  controls.results.hidden = true;
+  controls.status.textContent = 'Analyse de la photo…';
+  try {
+    await new Promise(requestAnimationFrame);
+    const {session,catalog,vectors} = classifier;
+    const input = pixels(catalog.model);
+    let output;
+    try {
+      output = await session.run({pixels:input});
+      showResults(rank(output.embedding.data,catalog,vectors));
+    } finally {
+      input.dispose();
+      output?.embedding?.dispose();
+    }
+    controls.status.textContent = 'Analyse terminée.';
+  } catch (error) {
+    console.error(error);
+    controls.status.textContent = 'Analyse impossible sur cet appareil.';
+  } finally { busy(false); }
+};
+for (const name of Object.values(labels).sort((a,b)=>a.localeCompare(b,'fr'))) {
+  const item = document.createElement('li');
+  item.textContent = name;
+  controls.coverage.append(item);
+}
+</script></body></html>
