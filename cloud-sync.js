@@ -40,7 +40,8 @@
       error.status = response.status;
       throw error;
     }
-    return response.status === 204 ? null : response.json();
+    const payload = await response.text();
+    return payload ? JSON.parse(payload) : null;
   }
   function keepSession(value) {
     sessionStorage.setItem(sessionKey, JSON.stringify(value));
@@ -516,6 +517,7 @@
     });
     click('cloudFeed', () => run(loadFeed, 'Le groupe est inaccessible pour le moment.'));
     click('cloudShare', () => {
+      if (busy) return;
       const note = localNotes[Number(view.querySelector('#cloudShareChoice').value)];
       if (!note) return;
       const comment = view.querySelector('#cloudShareComment').checked ? note.comment : '';
@@ -527,12 +529,12 @@
       const preview = [note.species, note.date, note.sector, place, comment].filter(Boolean).join('\n');
       if (!confirm('Publier dans le groupe privé ?\n\n' + preview)) return;
       run(async () => {
-        await api('pilot_observations', { method: 'POST', body: {
-          id: crypto.randomUUID(), species: note.species, observed_on: note.date, sector: note.sector,
+        const result = await api('pilot_observations?on_conflict=owner,source_log_id&select=id', { method: 'POST', body: {
+          id: crypto.randomUUID(), source_log_id: note.sourceId(), species: note.species, observed_on: note.date, sector: note.sector,
           observed_species:note.observed, photographed_species:note.photographed, shared_comment:comment, shared_place:place
-        }, prefer: 'return=minimal' });
-        notice = 'Observation partagée.';
-        try { await loadFeed(); } catch { notice = 'Observation partagée. Actualise le groupe pour la voir.'; }
+        }, prefer: 'resolution=ignore-duplicates,return=representation' });
+        notice = result.length ? 'Observation partagée.' : 'Cette observation est déjà partagée.';
+        try { await loadFeed(); } catch { /* The publication result is already known. */ }
       }, 'Le partage n’a pas pu être confirmé. Actualise le groupe avant de réessayer.');
     });
     view.querySelectorAll('[data-withdraw]').forEach(button => button.onclick = () => run(async () => {
