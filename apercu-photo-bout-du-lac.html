@@ -5,7 +5,7 @@
 <title>Bout du Lac · Préparer une sortie photo</title>
 <link rel="stylesheet" href="./vendor/leaflet.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#17342d;font:16px/1.5 system-ui,sans-serif}header{background:#173c34;color:#fff;padding:2.5rem 1rem}header div,main{max-width:54rem;margin:auto}h1,h2,h3,p{margin:0 0 .6rem}h1{font:clamp(2.5rem,7vw,4.2rem)/1 Georgia,serif}header p{color:#d5e8dc}main{padding:1rem}section{background:white;border:1px solid #d5dfd6;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin-bottom:1rem}label{display:block;font-weight:650}input,select,button,textarea{font:inherit;color:inherit}input[type=date],select,button,textarea{border:1px solid #aebfb4;background:white;border-radius:.6rem;padding:.55rem .65rem}button{cursor:pointer;text-align:left}button[aria-pressed=true]{outline:2px solid #173c34;outline-offset:2px}small{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}.times div{padding:.5rem;background:#edf3ee;border-radius:.5rem}.blue{background:#e2ecff}.gold{background:#fce7b6}output{font-weight:bold;font-variant-numeric:tabular-nums}.track{height:1.35rem;display:flex;position:relative;border-radius:.25rem;overflow:hidden;background:#dce9de}.track i{height:100%;flex:1}.track span{position:absolute;height:100%;width:3px;background:#102e27}.ticks{display:flex;justify-content:space-between;font-size:.8rem}input[type=range]{width:100%;accent-color:#205b49;margin:.6rem 0}.cards{list-style:none;padding:0;margin:0}.cards li{padding:.35rem 0}.cards button{width:100%}.cards button[aria-pressed=true]{background:#e5f1e8}#map{height:clamp(20rem,56vw,29rem);background:#dce7dc;border-radius:.7rem;margin:.75rem 0}.legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.5rem 0}.legend span::before{content:'';display:inline-block;width:1em;height:.6em;margin-right:.4em;border-radius:.2em;background:var(--swatch)}.map-pin{display:grid;place-items:center;background:#fff;color:#123e34;font-weight:bold;border:2px solid #185143;border-radius:50%;box-shadow:0 1px 5px #0005}.map-pin.selected{background:#185143;color:white;border-color:white}.map-pin.suggested{box-shadow:0 0 0 3px #ffd064,0 1px 5px #0005}.map-sun{font-size:22px;color:#693f00;text-shadow:0 0 3px white;text-align:center;line-height:24px}textarea{width:100%;min-height:5rem}a{color:#205b49}summary{cursor:pointer;font-weight:650}
+*{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#17342d;font:16px/1.5 system-ui,sans-serif}header{background:#173c34;color:#fff;padding:2.5rem 1rem}header div,main{max-width:54rem;margin:auto}h1,h2,h3,p{margin:0 0 .6rem}h1{font:clamp(2.5rem,7vw,4.2rem)/1 Georgia,serif}header p{color:#d5e8dc}main{padding:1rem}section{background:white;border:1px solid #d5dfd6;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin-bottom:1rem}label{display:block;font-weight:650}input,select,button,textarea{font:inherit;color:inherit}input[type=date],select,button,textarea{border:1px solid #aebfb4;background:white;border-radius:.6rem;padding:.55rem .65rem}button{cursor:pointer;text-align:left}button[aria-pressed=true]{outline:2px solid #173c34;outline-offset:2px}small{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}.times div{padding:.5rem;background:#edf3ee;border-radius:.5rem}.blue{background:#e2ecff}.gold{background:#fce7b6}output{font-weight:bold;font-variant-numeric:tabular-nums}.track{height:1.35rem;display:flex;position:relative;border-radius:.25rem;overflow:hidden;background:#dce9de}.track i{height:100%;flex:1}.track span{position:absolute;height:100%;width:3px;background:#102e27}.ticks{display:flex;justify-content:space-between;font-size:.8rem}input[type=range]{width:100%;accent-color:#205b49;margin:.6rem 0}.cards{list-style:none;padding:0;margin:0}.cards li{padding:.35rem 0}.cards button{width:100%}.cards button[aria-pressed=true]{background:#e5f1e8}#map{height:clamp(20rem,56vw,29rem);background:#dce7dc;border-radius:.7rem;margin:.75rem 0}.legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.5rem 0}.legend span::before{content:'';display:inline-block;width:1em;height:.6em;margin-right:.4em;border-radius:.2em;background:var(--swatch)}.map-pin{display:grid;place-items:center;background:#fff;color:#123e34;font-weight:bold;border:2px solid #185143;border-radius:50%;box-shadow:0 1px 5px #0005}.map-pin.selected{background:#185143;color:white;border-color:white}.map-pin.suggested{background:#ffcf56;color:#3b2504;border:2px solid #553600;box-shadow:0 0 0 3px white,0 0 0 6px #a66500;z-index:1000!important}.map-pin.suggested.selected{border-style:double;border-width:4px}#recommendation{margin:.65rem 0 0}#showSuggestion{margin-top:.35rem;background:#fff0c5;border-color:#946317;font-weight:650}.map-sun{font-size:22px;color:#693f00;text-shadow:0 0 3px white;text-align:center;line-height:24px}textarea{width:100%;min-height:5rem}a{color:#205b49}summary{cursor:pointer;font-weight:650}
 </style>
 <header><div><p>Regards des roselières · Fiche pilote photo</p><h1>Bout du Lac</h1><p>Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
 <main>
@@ -24,8 +24,10 @@
 <label for="intent">Lumière recherchée</label>
 <select id="intent"><option value="180">Soleil derrière moi</option><option value="90">Lumière de côté</option><option value="0">Contre-jour</option></select>
 <p id="sun" aria-live="polite"></p>
+<p id="recommendation" aria-live="polite"></p>
+<button id="showSuggestion" type="button" hidden>Afficher le point conseillé</button>
 <div id="map" aria-label="Carte interactive des points de prise de vue"></div>
-<div class="legend"><span style="--swatch:#1b6658">Cadrage indicatif</span><span style="--swatch:#edb951">Direction du soleil</span></div>
+<div class="legend"><span style="--swatch:#a66500">Repère cerclé d’or · point conseillé</span><span style="--swatch:#1b6658">Cadrage indicatif</span><span style="--swatch:#edb951">Direction du soleil</span></div>
 <p id="selection" aria-live="polite"></p>
 <ol class="cards" id="cards"></ol>
 <small>Les repères et les axes sont à confirmer sur le terrain. Le relief et les nuages peuvent masquer le soleil.</small>
@@ -107,7 +109,7 @@ let pins = [];
 let overlays;
 const markerIcon = (index, suggested) => L.divIcon({
   className: 'map-pin' + (index === selectedPoint ? ' selected' : '') + (index === suggested ? ' suggested' : ''),
-  html: String(index + 1), iconSize:[29,29], iconAnchor:[14,14]
+  html: String(index + 1), iconSize:index === suggested ? [36,36] : [29,29], iconAnchor:index === suggested ? [18,18] : [14,14]
 });
 function selectPoint(index) {
   selectedPoint = index;
@@ -135,6 +137,19 @@ function offset(origin, azimuth, metres) {
 function drawMap(position, suggested = -1) {
   const point = points[selectedPoint];
   byId('selection').textContent = 'Point affiché · ' + point.name;
+  const recommendation = byId('recommendation');
+  const showSuggestion = byId('showSuggestion');
+  const access = open(Number(minute.value));
+  recommendation.textContent = suggested >= 0
+    ? 'Point conseillé · ' + (suggested + 1) + '. ' + points[suggested].name
+    : !access ? 'Réserve fermée à cette heure.'
+    : !position || position.altitude < 0 ? 'Soleil sous l’horizon à cette heure.'
+    : 'Aucun cadrage proche de la lumière choisie à cette heure.';
+  showSuggestion.hidden = suggested < 0 || suggested === selectedPoint;
+  showSuggestion.onclick = suggested < 0 ? null : () => {
+    selectPoint(suggested);
+    if (map) map.panTo(points[suggested].coordinates);
+  };
   if (!map) return;
   overlays.clearLayers();
   pins.forEach((pin,index) => pin.setIcon(markerIcon(index,suggested)));
