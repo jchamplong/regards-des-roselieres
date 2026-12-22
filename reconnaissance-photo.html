@@ -23,7 +23,7 @@ li{margin:1rem 0}a{color:#245640}.status{min-height:1.5rem}.actions{display:flex
 <label>Position horizontale <input id="horizontal" type="range" min="0" max="100" value="50"></label>
 <label>Position verticale <input id="vertical" type="range" min="0" max="100" value="50"></label>
 <button id="analyse">Analyser la photo</button></div></section>
-<section id="results" aria-labelledby="resultsTitle" hidden><h2 id="resultsTitle"></h2><div id="matchIndicator" class="match-indicator"></div><p id="resultNote"></p><ol id="candidates"></ol></section>
+<section id="results" aria-labelledby="resultsTitle" hidden><h2 id="resultsTitle"></h2><div id="matchIndicator" class="match-indicator"></div><p id="matchGap"></p><p id="resultNote"></p><ol id="candidates"></ol></section>
 <details><summary>Espèces couvertes et crédits</summary><ul id="coverage"></ul><p>BioCLIP, Imageomics Institute, CVPR 2024. <a href="https://huggingface.co/Virien/naturdex-bioclip-onnx" rel="noopener noreferrer">Export ONNX MIT et crédits</a>. <a href="https://github.com/Virien84/naturdex" rel="noopener noreferrer">Références d’espèces NaturDex</a>.</p></details>
 </main>
 <script type="module">
@@ -137,19 +137,32 @@ function compareSuggestions(ranked) {
   if (!first || !Object.hasOwn(labels,first.scientific)) return 'outside';
   return !second || first.score - second.score < .025 ? 'close' : 'clear';
 }
+function formatMatchGap(ranked) {
+  const [first, second] = ranked;
+  if (!first || !second) return '';
+  const gap = Math.round((first.score - second.score) * 1000) / 10;
+  const text = gap.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  return 'Écart entre les deux meilleurs scores de similarité : ' + text +
+    (gap < 2 ? ' point. ' : ' points. ') + 'Plus l’écart est faible, plus le modèle hésite.';
+}
 function showResults(ranked) {
   controls.candidates.replaceChildren();
   const candidates = ranked.slice(0,8).filter(({scientific})=>Object.hasOwn(labels,scientific)).slice(0,3);
   const level = compareSuggestions(ranked);
   const indicator = {
-    outside:'Meilleure correspondance hors des espèces testées',
+    outside:'Le meilleur résultat est hors de la liste du prototype',
     close:'Suggestions proches',
     clear:'Une suggestion se démarque'
   };
   controls.resultsTitle.textContent = level === 'clear' ? 'Espèces à comparer' : 'Identification incertaine';
   controls.matchIndicator.dataset.level = level;
   controls.matchIndicator.textContent = indicator[level];
-  controls.resultNote.textContent = candidates.length
+  controls.matchGap.textContent = formatMatchGap(ranked);
+  controls.resultNote.textContent = level === 'outside'
+    ? (candidates.length
+      ? 'Le modèle classe en premier un résultat qui ne fait pas partie des 21 oiseaux proposés. Les fiches ci-dessous sont des pistes à vérifier.'
+      : 'Le premier résultat du modèle est hors de la liste des 21 oiseaux et aucune espèce du prototype ne ressort. Essaie une photo plus rapprochée.')
+    : candidates.length
     ? 'L’indicateur décrit l’écart entre les résultats du modèle. Vérifie les critères dans les fiches avant de noter une observation.'
     : 'Aucune des espèces du prototype ne ressort. Essaie une photo plus rapprochée.';
   for (const {scientific} of candidates) {
