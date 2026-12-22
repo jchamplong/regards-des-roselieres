@@ -7,9 +7,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#17342d;font:16px/1.5 system-ui,sans-serif}header{background:#173c34;color:#fff;padding:2.5rem 1rem}header div,main{max-width:54rem;margin:auto}h1,h2,h3,p{margin:0 0 .6rem}h1{font:clamp(2.5rem,7vw,4.2rem)/1 Georgia,serif}header p{color:#d5e8dc}main{padding:1rem}section{background:white;border:1px solid #d5dfd6;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin-bottom:1rem}label{display:block;font-weight:650}input,select,button,textarea{font:inherit;color:inherit}input[type=date],select,button,textarea{border:1px solid #aebfb4;background:white;border-radius:.6rem;padding:.55rem .65rem}button{cursor:pointer;text-align:left}button[aria-pressed=true]{outline:2px solid #173c34;outline-offset:2px}small{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}.times div{padding:.5rem;background:#edf3ee;border-radius:.5rem}.blue{background:#e2ecff}.gold{background:#fce7b6}output{font-weight:bold;font-variant-numeric:tabular-nums}.track{height:1.35rem;display:flex;position:relative;border-radius:.25rem;overflow:hidden;background:#dce9de}.track i{height:100%;flex:1}.track span{position:absolute;height:100%;width:3px;background:#102e27}.ticks{display:flex;justify-content:space-between;font-size:.8rem}input[type=range]{width:100%;accent-color:#205b49;margin:.6rem 0}.cards{list-style:none;padding:0;margin:0}.cards li{padding:.35rem 0}.cards button{width:100%}.cards button[aria-pressed=true]{background:#e5f1e8}#map{height:clamp(20rem,56vw,29rem);background:#dce7dc;border-radius:.7rem;margin:.75rem 0}.legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.5rem 0}.legend span::before{content:'';display:inline-block;width:1em;height:.6em;margin-right:.4em;border-radius:.2em;background:var(--swatch)}.map-pin{display:grid;place-items:center;background:#fff;color:#123e34;font-weight:bold;border:2px solid #185143;border-radius:50%;box-shadow:0 1px 5px #0005}.map-pin.selected{background:#185143;color:white;border-color:white}.map-pin.suggested{background:#ffcf56;color:#3b2504;border:2px solid #553600;box-shadow:0 0 0 3px white,0 0 0 6px #a66500;z-index:1000!important}.map-pin.suggested.selected{border-style:double;border-width:4px}#recommendation{margin:.65rem 0 0}#showSuggestion{margin-top:.35rem;background:#fff0c5;border-color:#946317;font-weight:650}.map-sun{font-size:22px;color:#693f00;text-shadow:0 0 3px white;text-align:center;line-height:24px}textarea{width:100%;min-height:5rem}a{color:#205b49}summary{cursor:pointer;font-weight:650}
 </style>
-<header><div><p>Regards des roselières · Fiche pilote photo</p><h1>Bout du Lac</h1><p>Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
+<header><div><p>Regards des roselières · Fiche pilote photo</p><h1 id="siteName">Bout du Lac</h1><p id="siteSubtitle">Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
 <main>
 <section>
+<label for="site">Lieu à explorer</label>
+<select id="site"><option value="bout-du-lac">Bout du Lac</option><option value="leche">Étang de la Lèche</option></select>
 <h2>Choisir sa lumière</h2>
 <label for="date">Date de la sortie</label><input id="date" type="date" min="1900-01-01" max="2100-12-31">
 <div class="grid times" id="times"></div>
@@ -17,7 +19,7 @@
 <label for="minute">Heure à examiner · <output id="clock" for="minute"></output></label>
 <input id="minute" type="range" min="0" max="1439" step="1" value="540">
 <div id="track" class="track" aria-hidden="true"></div><div class="ticks" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></div>
-<p id="status"></p><small>Zones grisées hors accès. Horaires de la réserve de 7 h à 21 h, sous réserve de l’état du sentier.</small>
+<p id="status"></p><small id="accessHours">Zones grisées hors accès. Horaires de la réserve de 7 h à 21 h, sous réserve de l’état du sentier.</small>
 </section>
 <section>
 <h2>Où cadrer à cette heure ?</h2>
@@ -39,16 +41,18 @@
 <label for="notes">Notes photo pour ce point de vue</label><textarea id="notes" placeholder="En hiver, quand le soleil atteint-il cette ouverture ?"></textarea><small id="saved">Enregistré sur cet appareil.</small>
 </section>
 <section><details><summary>Accès et méthode de calcul</summary>
-<p>Rester sur les aménagements ouverts et photographier à distance. La fiche du pack invite à vérifier l’état du sentier après la crue.</p>
+<p id="accessAdvice">Rester sur les aménagements ouverts et photographier à distance. La fiche du pack invite à vérifier l’état du sentier après la crue.</p>
 <p>Le rayon du soleil apparaît en pointillés sous l’horizon. Les calculs sont donnés en heure locale (Europe/Paris), à la minute près, pour un horizon dégagé. L’aube et le crépuscule sont civils (−6°). Le lever et le coucher utilisent −0,833°. Pour ce pilote, l’heure bleue correspond à −6° à −4°, et l’heure dorée à −4° à +6°.</p>
-<p><a href="https://www.cen-haute-savoie.org/reserves-naturelles/bout-du-lac-annecy/">Réserve et réglementation</a> · <a href="https://geotrek.parcdesbauges.com/api/fr/treks/10730/reserve-du-bout-du-lac-dannecy.pdf">Parcours aménagé</a></p>
+<p id="accessSources"><a href="https://www.cen-haute-savoie.org/reserves-naturelles/bout-du-lac-annecy/">Réserve et réglementation</a> · <a href="https://geotrek.parcdesbauges.com/api/fr/treks/10730/reserve-du-bout-du-lac-dannecy.pdf">Parcours aménagé</a></p>
 </details></section>
 </main>
 <script src="./vendor/leaflet.js"></script>
 <script>
 const rad = Math.PI / 180;
-const latitude = 45.7956 * rad;
-const longitude = 6.2252;
+const siteId = new URLSearchParams(location.search).get('lieu') === 'leche' ? 'leche' : 'bout-du-lac';
+const isLeche = siteId === 'leche';
+const latitude = (isLeche ? 45.9726 : 45.7956) * rad;
+const longitude = isLeche ? 6.14346 : 6.2252;
 const localClock = new Intl.DateTimeFormat('fr-FR', { timeZone:'Europe/Paris', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
 const parts = ms => Object.fromEntries(localClock.formatToParts(ms).map(part => [part.type, part.value]));
 const wrap = angle => (angle % 360 + 360) % 360;
@@ -79,19 +83,38 @@ function daylight(date) {
   }
   return altitudes;
 }
-const points = [
+const points = isLeche ? [
+  {name:'Ponton cartographié', bearing:220, coordinates:[45.9730096,6.1431578], subject:'Cadrer dans la longueur de l’étang'},
+  {name:'Sentier côté ouest', bearing:100, coordinates:[45.9726584,6.1424339], subject:'Vues vers l’eau et la berge opposée'},
+  {name:'Sentier côté sud', bearing:20, coordinates:[45.9719812,6.1427482], subject:'Reflets et plans larges dans l’axe de l’eau'}
+] : [
   {name:'Point de vue sur le lac', bearing:325, coordinates:[45.7942499,6.2225876], subject:'Oiseaux sur l’eau et reflets'},
   {name:'Tour de Beauvivier', bearing:285, coordinates:[45.7954916,6.2250981], subject:'Plans larges sur l’eau et les roseaux'},
   {name:'Platelage de la roselière', bearing:55, coordinates:[45.7946622,6.2239714], subject:'Oiseaux dans les ouvertures de la roselière'}
 ];
 const byId = id => document.getElementById(id);
+const sitePicker = byId('site');
+sitePicker.value = siteId;
+sitePicker.addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('lieu',sitePicker.value);
+  location.href = url.href;
+});
+if (isLeche) {
+  document.title = 'Étang de la Lèche · Préparer une sortie photo';
+  byId('siteName').textContent = 'Étang de la Lèche';
+  byId('siteSubtitle').textContent = 'Saint-Martin-Bellevue · Fillière';
+  byId('accessHours').textContent = 'Accès libre toute l’année selon l’office de tourisme.';
+  byId('accessAdvice').textContent = 'Rester sur le sentier et les pontons. Les repères et les axes sont proposés d’après la carte, à confirmer sur le terrain.';
+  byId('accessSources').innerHTML = '<a href="https://www.lac-annecy.com/parcours-sentier-thematique/etang-de-la-leche-filliere/">Office de tourisme</a> · <a href="https://www.openstreetmap.org/way/159616581">Étang sur OpenStreetMap</a>';
+}
 const date = byId('date');
 const minute = byId('minute');
 const intent = byId('intent');
 const spot = byId('spot');
 const notes = byId('notes');
 const bearing = byId('bearing');
-const storageKey = 'rdr-photo-bout-du-lac';
+const storageKey = 'rdr-photo-' + siteId;
 let personal = {};
 try { personal = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 const current = parts(Date.now());
@@ -101,7 +124,7 @@ let samples = [];
 let buttons = [];
 const actualBearing = index => personal[index]?.bearing ?? points[index].bearing;
 const band = altitude => altitude < -6 || altitude > 6 ? '' : altitude < -4 ? 'blue' : 'gold';
-const open = value => value >= 420 && value < 1260;
+const open = value => isLeche || (value >= 420 && value < 1260);
 let selectedPoint = 0;
 const mapContainer = byId('map');
 const map = window.L ? L.map(mapContainer,{scrollWheelZoom:false}) : null;
@@ -121,7 +144,7 @@ if (map) {
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
-  map.fitBounds(points.map(point => point.coordinates),{padding:[65,65],maxZoom:17});
+  map.fitBounds(points.map(point => point.coordinates),{padding:[65,65],maxZoom:isLeche ? 18 : 17});
   overlays = L.layerGroup().addTo(map);
   pins = points.map((point,index) => L.marker(point.coordinates,{
     icon:markerIcon(index,-1),title:point.name,alt:point.name
@@ -155,13 +178,13 @@ function drawMap(position, suggested = -1) {
   pins.forEach((pin,index) => pin.setIcon(markerIcon(index,suggested)));
   const axis = actualBearing(selectedPoint);
   const origin = point.coordinates;
-  const fan = Array.from({length:11}, (_,i) => offset(origin,axis-25+i*5,115));
+  const fan = Array.from({length:11}, (_,i) => offset(origin,axis-25+i*5,isLeche ? 62 : 115));
   L.polygon([origin,...fan],{
     color:'#1b6658',fillOpacity:.27,weight:2,interactive:false
   }).addTo(overlays);
-  L.polyline([origin,offset(origin,axis,115)],{color:'#1b6658',weight:2,interactive:false}).addTo(overlays);
+  L.polyline([origin,offset(origin,axis,isLeche ? 62 : 115)],{color:'#1b6658',weight:2,interactive:false}).addTo(overlays);
   if (!position) return;
-  const end = offset(origin,position.azimuth,165);
+  const end = offset(origin,position.azimuth,isLeche ? 90 : 165);
   const ray = [origin,end];
   L.polyline(ray,{color:'#644508',weight:6,interactive:false}).addTo(overlays);
   L.polyline(ray,{
