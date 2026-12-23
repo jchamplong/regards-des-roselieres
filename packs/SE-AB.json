@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "SE-AB",
   "department": "Stockholm (Suède)",
-  "version": 2,
+  "version": 3,
   "entries": [
     {
       "site": [
@@ -14,13 +14,21 @@
       ],
       "info": {
         "description": "Petit marais de Djurgården, avec roselières et héronnière. Parmi les espèces signalées figurent Héron cendré, Grèbe esclavon et Canard chipeau.",
-        "access": "Longer les côtés sud et ouest par Kärleksstigen. Le repère Naturkartan indique le secteur de promenade.",
+        "access": "Longer les côtés sud et ouest par Kärleksstigen. Le repère Naturkartan indique le secteur de promenade. Depuis Odenplan, bus 67 jusqu’à Thielska Galleriet (départ du circuit ornithologique de 3 km). Alternative : bateau SL 80 jusqu’à Blockhusudden, près de Stora Sjötullen ; vérifier que la course dessert cet arrêt.",
         "rules": "Observer depuis le sentier et le ponton.",
-        "notes": "Pour la photo, attendre les hérons en quête de nourriture depuis la berge publique.",
+        "notes": "Pour la photo, attendre les hérons en quête de nourriture depuis la berge publique. En hiver, si le marais est gelé, prolonger vers Blockhusudden et Stora Sjötullen, points de vue publics sur le littoral. Préférer les heures 10 h–13 h 30 en décembre, adapter l’orientation aux reflets et au vent.",
         "sources": [
           [
             "https://www.naturkartan.se/sv/stockholms-lan/gron-malpunkt-isbladskarret-karleksstigen",
             "Parc national urbain — accès et oiseaux"
+          ],
+          [
+            "https://www.royalpalaces.se/english/articles-movies-360/royal-parks/2025-09-26-bird-life-at-isbladskarret.html",
+            "Parcs royaux — circuit des oiseaux et accès"
+          ],
+          [
+            "https://www.thielskagalleriet.se/en/visit-us/getting-to-thiel-gallery/",
+            "Thiel Gallery — transports publics"
           ]
         ]
       },
@@ -52,9 +60,9 @@
       ],
       "info": {
         "description": "Lac urbain avec roselières, colonie de mouettes et halte migratoire. Parmi les espèces signalées figurent Mouette rieuse.",
-        "access": "À pied depuis Arenastaden ou depuis Lötsjön par les chemins publics. Le repère situe le lac, à observer depuis le chemin de rive.",
+        "access": "À pied depuis Arenastaden ou depuis Lötsjön par les chemins publics. Le repère situe le lac, à observer depuis le chemin de rive. Depuis Stockholm City, train de banlieue jusqu’à Solna station, puis environ 800 m (10–12 min) par Dalvägen vers la rive est. Tour du lac environ 2 km, avec prolongement vers Lötsjön (environ 5 km pour les deux lacs).",
         "rules": "Respecter la signalisation de la réserve et laisser les oiseaux tranquilles.",
-        "notes": "Chercher un fond dégagé et se placer à hauteur d’eau là où le chemin le permet.",
+        "notes": "Chercher un fond dégagé et se placer à hauteur d’eau là où le chemin le permet. En hiver, chercher les ouvertures dans la glace, notamment vers le sud-ouest (hérons) et l’est. La rive nord a accueilli le Râle d’eau historiquement ; ne pas pénétrer dans les roseaux. Choisir la rive sud pour un éclairage frontal si le soleil est visible. Photographier depuis les sentiers ; aucune présence actuelle garantie.",
         "sources": [
           [
             "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/rastasjon.html",
@@ -63,6 +71,18 @@
           [
             "https://www.rotter.se/premium/svenska-ortnamn?orderby=forsamling&ordering=ASC&start=265300",
             "Rötter — repère du lac"
+          ],
+          [
+            "https://jokhemsida.se/?page_id=10",
+            "Club ornithologique — accès à pied depuis Solna"
+          ],
+          [
+            "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20",
+            "BirdLife Västmanland, n° 1 (2017), p. 20–21 — sortie de janvier 2017"
+          ],
+          [
+            "https://www.utinaturen.nu/portfolio/rastasjon/",
+            "Guides naturalistes — oiseaux des deux lacs"
           ]
         ]
       },
@@ -71,6 +91,31 @@
           "latin": "Chroicocephalus ridibundus",
           "note": "Colonie nicheuse signalée par le gestionnaire.",
           "source": "https://www.lansstyrelsen.se/stockholm/besoksmal/naturreservat/rastasjon.html"
+        },
+        {
+          "latin": "Ardea cinerea",
+          "note": "Groupe hivernant historiquement au sud-ouest du lac ; sortie et témoignage de janvier 2017, p. 20.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Fulica atra",
+          "note": "Observée lors de la sortie de janvier 2017, rive est, p. 21.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Gallinula chloropus",
+          "note": "Deux individus observés rive est en janvier 2017, p. 21.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Aythya fuligula",
+          "note": "Un individu observé rive est en janvier 2017, p. 21.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Rallus aquaticus",
+          "note": "Un individu hivernant observé rive nord en janvier 2017, p. 21.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
         }
       ]
     },
@@ -548,6 +593,172 @@
           "latin": "Panurus biarmicus",
           "note": "Panure à moustaches citée parmi les visiteurs des roselières.",
           "source": "https://parker.stockholm/naturreservat/ragsved/"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Strömmen — Strömparterren et Skeppsholmen",
+        "Stockholm (Suède)",
+        59.32834,
+        18.07061,
+        "Littoral"
+      ],
+      "info": {
+        "description": "Eaux libres du centre de Stockholm, entre le palais royal et les quais de Skeppsholmen. Le courant et le nourrissage municipal hivernal attirent les oiseaux d’eau. Le repère indique Strömparterren, un accès public au bord de l’eau.",
+        "access": "Métro bleu jusqu’à Kungsträdgården, puis Karl XII:s torg et Norrbro ; accès à Strömparterren par les escaliers ou l’ascenseur. Continuer par Strömkajen, Skeppsholmen et Kastellholmen (environ 2 km depuis la statue de Karl XII).",
+        "rules": "Rester sur les quais et chemins publics ; garder ses distances, ne pas nourrir les oiseaux et rester prudent près des quais humides ou verglacés.",
+        "notes": "En décembre, privilégier 10 h–13 h 30. Chercher les contre-plongées depuis les marches accessibles de Strömparterren, les reflets des bâtiments et les envols vers Strömbron ; guetter les cormorans sur les perchoirs et le pygargue au-dessus du secteur. Utiliser une focale plus courte pour associer oiseaux et ville. Présences saisonnières documentées, pas de garantie de présence le jour même.",
+        "sources": [
+          [
+            "https://miljobarometern.stockholm.se/content/docs/tema/natur/Faglar/strommen_skylt.pdf",
+            "Ville de Stockholm — panneau des oiseaux présents à Strömmen"
+          ],
+          [
+            "https://parker.stockholm/siteassets/parker-och-natur/naturreservat/foldrar-och-filer/faglar_pa_stommen.pdf",
+            "Ville et association ornithologique — guide hivernal"
+          ],
+          [
+            "https://www.nationalstadsparken.se/om-parken/djur/faglar/",
+            "Parc national urbain — pygargue en hiver"
+          ],
+          [
+            "https://www.naturkartan.se/en/stockholms-lan/stromparterren-stockholms-strom",
+            "Naturkartan — accès public à Strömparterren"
+          ],
+          [
+            "https://www.naturskyddsforeningen.se/engagera-dig/kalender/stockholms-lan-vinterliv-vid-stockholms-vatten-2026-12-27-4050d/",
+            "Naturskyddsföreningen — itinéraire des quais, 2 km"
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/Category:Str%C3%B6mparterren",
+            "Repère géographique de Strömparterren"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Bucephala clangula",
+          "note": "Espèce signalée sur le panneau de Strömmen ; période hivernale favorable, pas de date d’observation individuelle.",
+          "source": "https://miljobarometern.stockholm.se/content/docs/tema/natur/Faglar/strommen_skylt.pdf"
+        },
+        {
+          "latin": "Aythya fuligula",
+          "note": "Espèce signalée par le panneau municipal de Strömmen ; période hivernale favorable.",
+          "source": "https://miljobarometern.stockholm.se/content/docs/tema/natur/Faglar/strommen_skylt.pdf"
+        },
+        {
+          "latin": "Mergus merganser",
+          "note": "Espèce signalée sur le panneau des oiseaux de Strömmen.",
+          "source": "https://miljobarometern.stockholm.se/content/docs/tema/natur/Faglar/strommen_skylt.pdf"
+        },
+        {
+          "latin": "Phalacrocorax carbo",
+          "note": "Présence en petits nombres toute l’année selon le guide municipal, p. 16.",
+          "source": "https://parker.stockholm/siteassets/parker-och-natur/naturreservat/foldrar-och-filer/faglar_pa_stommen.pdf#page=16"
+        },
+        {
+          "latin": "Cygnus cygnus",
+          "note": "Espèce signalée sur le panneau municipal du site.",
+          "source": "https://miljobarometern.stockholm.se/content/docs/tema/natur/Faglar/strommen_skylt.pdf"
+        },
+        {
+          "latin": "Fulica atra",
+          "note": "Espèce signalée sur le panneau municipal du site.",
+          "source": "https://miljobarometern.stockholm.se/content/docs/tema/natur/Faglar/strommen_skylt.pdf"
+        },
+        {
+          "latin": "Haliaeetus albicilla",
+          "note": "Survols du secteur du palais royal signalés en hiver par le parc national urbain ; observation opportuniste.",
+          "source": "https://www.nationalstadsparken.se/om-parken/djur/faglar/"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Lötsjön — Golfängarna",
+        "Stockholm (Suède)",
+        59.37167,
+        17.9675,
+        "Lac"
+      ],
+      "info": {
+        "description": "Lac peu profond de Sundbyberg dans la réserve Lötsjön-Golfängarna. Îlots, chemins de rive et boisements ; des perchoirs et supports destinés aux oiseaux ont été réaménagés au printemps 2026. Le repère situe le lac, à observer depuis la rive.",
+        "access": "Métro bleu jusqu’à Duvbo ou Hallonbergen, puis environ 5–7 min de marche vers Gröna Stugan et la rive (distance indicative 0,4–0,6 km). Bus 504/506 arrêt Lötsjön, à proximité de la rive ouest. On peut poursuivre vers Råstasjön par Golfängarna.",
+        "rules": "Rester sur les chemins publics, ne pas déranger les oiseaux sur les îlots et respecter le règlement de la réserve.",
+        "notes": "En hiver, cibler les zones d’eau libre, les oiseaux au repos sur les nouveaux perchoirs et les petits oiseaux de lisière. Favoriser le côté sud pour photographier vers le nord avec le soleil derrière soi, lorsque le ciel est dégagé. Les mentions d’hivernage historiques ne constituent pas une observation récente.",
+        "sources": [
+          [
+            "https://www.sundbyberg.se/uppleva-och-gora/idrott-motion-och-friluftsliv/friluftsliv-och-motion/parker-gronomraden-och-naturreservat/lotsjon-golfangarnas-naturreservat",
+            "Ville de Sundbyberg — réserve et accès"
+          ],
+          [
+            "https://www.sundbyberg.se/arkiv/nyheter/2026/2026-04-08-fran-stangsel-till-fagelplatser-i-lotsjon",
+            "Ville — aménagements pour oiseaux, 8 avril 2026"
+          ],
+          [
+            "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20",
+            "BirdLife Västmanland, n° 1 (2017), p. 20 — sortie de janvier 2017"
+          ],
+          [
+            "https://www.utinaturen.nu/portfolio/rastasjon/",
+            "Guides naturalistes — oiseaux des deux lacs"
+          ],
+          [
+            "https://www.gronastugan.se/kontakt",
+            "Gröna Stugan — accès en transports"
+          ],
+          [
+            "https://www.wikidata.org/wiki/Q6711368",
+            "Wikidata — repère du lac"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Gallinula chloropus",
+          "note": "Observée lors de la sortie de janvier 2017, p. 20.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Fulica atra",
+          "note": "Observée lors de la sortie de janvier 2017, p. 20.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Mergus merganser",
+          "note": "Observé lors de la sortie de janvier 2017, p. 20.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Anser anser",
+          "note": "Observée lors de la sortie de janvier 2017, p. 20.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Dendrocopos major",
+          "note": "Pic entendu le long de la rive lors de la sortie de janvier 2017, p. 20.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Picus viridis",
+          "note": "Pic entendu le long de la rive lors de la sortie de janvier 2017, p. 20.",
+          "source": "https://cdn.birdlife.se/wp-content/uploads/sites/22/2019/08/FIV-2017-1-LR.pdf#page=20"
+        },
+        {
+          "latin": "Tachybaptus ruficollis",
+          "note": "Nidification mentionnée par les guides naturalistes ; date non précisée.",
+          "source": "https://www.utinaturen.nu/portfolio/rastasjon/"
+        },
+        {
+          "latin": "Podiceps auritus",
+          "note": "Quelques couples nicheurs mentionnés par les guides naturalistes ; date non précisée.",
+          "source": "https://www.utinaturen.nu/portfolio/rastasjon/"
+        },
+        {
+          "latin": "Anas crecca",
+          "note": "Nidification mentionnée par les guides naturalistes ; date non précisée.",
+          "source": "https://www.utinaturen.nu/portfolio/rastasjon/"
         }
       ]
     }
