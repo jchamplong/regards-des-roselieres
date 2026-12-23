@@ -1,13 +1,15 @@
 # Regards des roselières
 Guide ornithologique et carnet de terrain naturaliste.
 
-## Version publiée · 2.8.0-alpha.6.26
+## Version publiée · 2.8.0-alpha.6.31 (branche principale ; déploiement public à confirmer)
 
-[Ouvrir l’application](https://jchamplong.github.io/regards-des-roselieres/) · [Journal des versions et feuille de route](JOURNAL_DE_BORD.md) · [Comptes et synchronisation](supabase/README.md)
+[Ouvrir l’application](https://jchamplong.github.io/regards-des-roselieres/) · [Journal](JOURNAL_DE_BORD.md) · [Versions](CHANGELOG.md) · [Feuille de route](FEUILLE_DE_ROUTE.md) · [Validations](SUIVI_VALIDATIONS.md) · [Comptes et synchronisation](supabase/README.md)
 
 - Catalogue et fiches illustrées, cartes et packs de territoires, sorties et carnet d’observation.
 - Reconnaissance sur photo de 149 espèces. Le modèle se charge à la demande et l’analyse se fait sur l’appareil.
 - Synchronisation privée sur le même compte, photos de lieux sur activation et observations partagées dans un groupe sur invitation.
+
+- Aide intégrée, pilote lumière et cadrage sur trois lieux, fiches lieux repliables et boutons de sortie réorganisés.
 
 ## Historique · 2.8.0-alpha.1 et validation du carnet
 
