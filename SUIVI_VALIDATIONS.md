@@ -1,5 +1,5 @@
 # Suivi des validations — 23 décembre 2026
-Référence technique : alpha 6.31 sur main. Déploiement public et tests physiques non vérifiés lors de cette mise à jour documentaire.
+Référence technique : alpha 6.32. Déploiement public et tests physiques non vérifiés lors de cette mise à jour documentaire.
 | Périmètre | Preuve disponible | Reste à vérifier |
 |---|---|---|
 | 2.7.5 | 19/19 utilisateur | Non-régression actuelle |
@@ -14,6 +14,7 @@ Référence technique : alpha 6.31 sur main. Déploiement public et tests physiq
 | 6.27–6.29 | Intégration pilote et ajustements confirmés par commits | Trois lieux, carte, heures, cadrages, écran mobile et terrain |
 | 6.30–6.31 | Retours ergonomiques favorables et accord de fusion dans échanges | Non-régression boutons, rubriques, accès pilote et navigation |
 | Aide intégrée | Retour favorable utilisateur et demande de fusion | Accès et contenu sur téléphone |
+| 6.32 Stockholm | Simulation des 18 lieux, hiver/été, raccourcis dans leur plage | Sur téléphone : ouvrir les 15 fiches, essai en mode avion (cartes distantes non garanties), placement local et retour à la fiche, repères/axes à valider sur le terrain |
 ## Grille prochaine campagne
 - [ ] Vérifier version affichée et publication officielle.
 - [ ] Ouvrir trois pilotes, changer date/lumière, vérifier point conseillé et axes sur carte ; confronter au terrain.
