@@ -289,9 +289,11 @@
     const mode = authMode;
     const hasEmail = mode !== 'newPassword';
     const hasPassword = mode !== 'recover';
+    const needsDisplayName = mode === 'signup' || (mode === 'newPassword' && acceptingInvite);
     const labels = {login:'Se connecter', signup:'Créer mon compte', recover:'Envoyer le lien', newPassword:'Enregistrer le mot de passe'};
-    view.innerHTML = status + (acceptingInvite && mode === 'newPassword' ? '<h3>Finaliser mon invitation</h3><p>Choisis un mot de passe pour accéder à ton compte.</p>' : '') + '<form>' +
+    view.innerHTML = status + (acceptingInvite && mode === 'newPassword' ? '<h3>Finaliser mon invitation</h3><p>Choisis le nom ou le pseudonyme visible dans le groupe, puis ton mot de passe.</p>' : '') + '<form>' +
       (hasEmail ? '<label>Adresse e-mail<input name="email" required type="email" autocomplete="username"></label>' : '') +
+      (needsDisplayName ? '<label>Nom ou pseudonyme<input name="displayName" required maxlength="60" autocomplete="nickname" pattern=".*\\S.*" title="Saisis un nom ou un pseudonyme" placeholder="Visible dans le groupe privé"></label>' : '') +
       (hasPassword ? '<label>Mot de passe<input name="password" required type="password" '+
         (mode === 'login' ? 'autocomplete="current-password"' : 'minlength="8" autocomplete="new-password"') + '></label>' : '') +
       '<button>' + labels[mode] + '</button></form><div class="settings-actions">' +
@@ -304,13 +306,19 @@
     view.querySelector('form').onsubmit = event => {
       event.preventDefault();
       const fields = new FormData(event.currentTarget);
+      const displayName = fields.get('displayName')?.trim();
+      if (needsDisplayName && !displayName) {
+        notice = 'Indique un nom ou un pseudonyme.';
+        draw();
+        return;
+      }
       event.currentTarget.reset();
       const email = fields.get('email')?.trim();
       const password = fields.get('password');
       run(async () => {
         if (mode === 'signup') {
           await request('/auth/v1/signup?redirect_to=' + encodeURIComponent(redirect), {
-            method:'POST', body:{email,password}
+            method:'POST', body:{email,password,data:{roselieres_display_name:displayName}}
           });
           authMode = 'login';
           notice = 'Consulte tes e-mails pour confirmer ton adresse si ton inscription a été autorisée.';
@@ -321,7 +329,8 @@
           authMode = 'login';
           notice = 'Si ce compte existe, un lien de récupération te sera envoyé.';
         } else if (mode === 'newPassword') {
-          await request('/auth/v1/user', {method:'PUT', token:recoveryToken, body:{password}});
+          const body = acceptingInvite ? {password, data:{roselieres_display_name:displayName}} : {password};
+          await request('/auth/v1/user', {method:'PUT', token:recoveryToken, body});
           recoveryToken = null;
           acceptingInvite = false;
           sessionStorage.removeItem(sessionKey);
