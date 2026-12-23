@@ -15,6 +15,8 @@
   let sharedLoaded = false;
   const expandedAuthors = new Set();
   let member = false;
+  let roster = null;
+  let rosterNotice = '';
   let generatedInvite = '';
   let staleTab = false;
   const readStored = (storage, key) => {
@@ -58,7 +60,7 @@
     } catch (error) {
       if ([400, 401, 403].includes(error.status)) {
         sessionStorage.removeItem(sessionKey);
-        session = null;
+        session = null; roster = null; rosterNotice = '';
       }
       throw error;
     }
@@ -287,9 +289,11 @@
     const mode = authMode;
     const hasEmail = mode !== 'newPassword';
     const hasPassword = mode !== 'recover';
+    const needsDisplayName = mode === 'signup' || (mode === 'newPassword' && acceptingInvite);
     const labels = {login:'Se connecter', signup:'Créer mon compte', recover:'Envoyer le lien', newPassword:'Enregistrer le mot de passe'};
-    view.innerHTML = status + (acceptingInvite && mode === 'newPassword' ? '<h3>Finaliser mon invitation</h3><p>Choisis un mot de passe pour accéder à ton compte.</p>' : '') + '<form>' +
+    view.innerHTML = status + (acceptingInvite && mode === 'newPassword' ? '<h3>Finaliser mon invitation</h3><p>Choisis le nom ou le pseudonyme visible dans le groupe, puis ton mot de passe.</p>' : '') + '<form>' +
       (hasEmail ? '<label>Adresse e-mail<input name="email" required type="email" autocomplete="username"></label>' : '') +
+      (needsDisplayName ? '<label>Nom ou pseudonyme<input name="displayName" required maxlength="60" autocomplete="nickname" pattern=".*\\S.*" title="Saisis un nom ou un pseudonyme" placeholder="Visible dans le groupe privé"></label>' : '') +
       (hasPassword ? '<label>Mot de passe<input name="password" required type="password" '+
         (mode === 'login' ? 'autocomplete="current-password"' : 'minlength="8" autocomplete="new-password"') + '></label>' : '') +
       '<button>' + labels[mode] + '</button></form><div class="settings-actions">' +
@@ -302,13 +306,19 @@
     view.querySelector('form').onsubmit = event => {
       event.preventDefault();
       const fields = new FormData(event.currentTarget);
+      const displayName = fields.get('displayName')?.trim();
+      if (needsDisplayName && !displayName) {
+        notice = 'Indique un nom ou un pseudonyme.';
+        draw();
+        return;
+      }
       event.currentTarget.reset();
       const email = fields.get('email')?.trim();
       const password = fields.get('password');
       run(async () => {
         if (mode === 'signup') {
           await request('/auth/v1/signup?redirect_to=' + encodeURIComponent(redirect), {
-            method:'POST', body:{email,password}
+            method:'POST', body:{email,password,data:{roselieres_display_name:displayName}}
           });
           authMode = 'login';
           notice = 'Consulte tes e-mails pour confirmer ton adresse si ton inscription a été autorisée.';
@@ -319,11 +329,12 @@
           authMode = 'login';
           notice = 'Si ce compte existe, un lien de récupération te sera envoyé.';
         } else if (mode === 'newPassword') {
-          await request('/auth/v1/user', {method:'PUT', token:recoveryToken, body:{password}});
+          const body = acceptingInvite ? {password, data:{roselieres_display_name:displayName}} : {password};
+          await request('/auth/v1/user', {method:'PUT', token:recoveryToken, body});
           recoveryToken = null;
           acceptingInvite = false;
           sessionStorage.removeItem(sessionKey);
-          session = null;
+          session = null; roster = null; rosterNotice = '';
           authMode = 'login';
           notice = 'Mot de passe mis à jour. Connecte-toi avec ton nouveau mot de passe.';
         } else {
@@ -374,6 +385,18 @@
     installPrompt = null;
     hideInstallOffer();
   });
+  function renderRoster(escape) {
+    if (!roster?.length) return '';
+    const formatDate = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'medium'});
+    const rows = roster.map(({display_name, joined_at, is_recent, is_me}) => {
+      const name = display_name || (is_me ? 'Moi' : 'Membre sans nom');
+      return '<li><strong>' + escape(name) + '</strong>' +
+        (is_me && display_name ? ' (moi)' : '') +
+        (joined_at ? ' · A rejoint le ' + escape(formatDate.format(new Date(joined_at))) : '') +
+        (is_recent ? ' · <strong>Nouveau</strong>' : '') + '</li>';
+    });
+    return '<ul class="cloud-feed">' + rows.join('') + '</ul>';
+  }
   function draw() {
     const shared = document.getElementById('sharedObservationsPanel');
     if (shared) { drawShared(shared); return; }
@@ -435,6 +458,10 @@
       '</article><article class="cloud-section" aria-labelledby="cloudGroupTitle"><h3 id="cloudGroupTitle">Groupe privé</h3>' +
       '<p class="muted">Tu choisis les observations que tu publies dans le groupe.</p>' +
       '<div class="cloud-actions"><button type="button" onclick="go(\'Observations partagées\')">Voir les observations partagées</button> <button type="button" id="cloudFeed">Actualiser le groupe</button></div>' +
+      '<section class="cloud-subsection" aria-labelledby="cloudRosterTitle"><h4 id="cloudRosterTitle">Membres du groupe</h4>' +
+      '<button type="button" id="cloudRoster">' + (roster?.length ? 'Actualiser la liste des membres' : 'Voir les membres') + '</button>' +
+      '<p id="cloudRosterStatus" role="status"' + (rosterNotice ? '' : ' hidden') + '>' + esc(rosterNotice) + '</p>' +
+      renderRoster(esc) + '</section>' +
       (member && localNotes.length ? '<section class="cloud-subsection"><h4>Publier depuis mon carnet</h4><label>Observation à partager<select id="cloudShareChoice">' +
         localNotes.map((note, i) => '<option value="' + i + '">' + esc(note.species + ' · ' + note.date + (note.sector ? ' · ' + note.sector : '')) + '</option>').join('') +
         '</select></label><label><input id="cloudShareComment" type="checkbox" style="width:auto"> Inclure le commentaire du carnet</label>' +
@@ -483,7 +510,7 @@
     click('cloudLogout', () => {
       if (busy) return;
       sessionStorage.removeItem(sessionKey);
-      session = null; conflict = null; generatedInvite = ''; member = false; membersFeed = []; authorProfiles = []; sharedFeed = []; sharedLoaded = false; sharedNotice = ''; expandedAuthors.clear(); notice = ''; photoConflict = null; photoNotice = '';
+      session = null; roster = null; rosterNotice = ''; conflict = null; generatedInvite = ''; member = false; membersFeed = []; authorProfiles = []; sharedFeed = []; sharedLoaded = false; sharedNotice = ''; expandedAuthors.clear(); notice = ''; photoConflict = null; photoNotice = '';
       draw();
     });
     const resolution = view.querySelector('#cloudResolveItems');
@@ -523,6 +550,25 @@
         field.focus();
         field.select();
       }
+    });
+    click('cloudRoster', () => {
+      if (busy) return;
+      const button = view.querySelector('#cloudRoster');
+      const status = view.querySelector('#cloudRosterStatus');
+      button.disabled = true;
+      status.hidden = false;
+      status.textContent = 'Chargement des membres…';
+      run(async () => {
+        roster = null;
+        try {
+          roster = await api('rpc/pilot_group_members');
+          rosterNotice = roster.length
+            ? roster.length + (roster.length === 1 ? ' membre' : ' membres') + ' · Nouveau : arrivée dans les 30 derniers jours.'
+            : 'Cette liste est réservée aux membres du groupe privé.';
+        } catch {
+          rosterNotice = 'Impossible de charger les membres. Réessaie dans un instant.';
+        }
+      }, 'Impossible de charger les membres.').then(() => document.getElementById('cloudRoster')?.focus());
     });
     click('cloudFeed', () => run(loadFeed, 'Le groupe est inaccessible pour le moment.'));
     click('cloudShare', () => {
