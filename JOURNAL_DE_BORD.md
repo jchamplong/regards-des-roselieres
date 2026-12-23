@@ -1,5 +1,8 @@
 # Regards des roselières — Journal de bord
 Dernière mise à jour : 23 décembre 2026. Référence technique : 2.8.0-alpha.6.31 sur main (PR #66, f8b9120f). Dernière campagne exhaustive chiffrée retrouvée : alpha 2.2, 63/63. Publication 6.31 à confirmer.
+## Pack Stockholm (SE-AB) — v3 (23 décembre 2026)
+- 15 lieux au lieu de 13 : Strömmen–Strömparterren/Skeppsholmen et Lötsjön–Golfängarna ajoutés ; Isbladskärret enrichi avec le secteur Blockhusudden et le bateau SL 80 ; accès et conseils d’hiver de Råstasjön précisés. Les mentions documentées distinguent les données historiques (BirdLife, janvier 2017) des informations saisonnières non datées. Les 13 noms, repères et données d’origine sont conservés ; aucun changement de code PWA ni de données personnelles. Validation du format du pack et de son catalogue ; essais terrain à faire.
+
 ## Actualisation du 23 décembre 2026
 | Version | Évolution | Référence |
 |---|---|---|
