@@ -1,5 +1,32 @@
 # Regards des roselières — Journal de bord
-Dernière mise à jour : 4 décembre 2026. Version de référence : 2.8.0 alpha 2.2, validée sur Android (63/63).
+Dernière mise à jour : 23 décembre 2026. Référence technique : 2.8.0-alpha.6.31 sur main (PR #66, f8b9120f). Dernière campagne exhaustive chiffrée retrouvée : alpha 2.2, 63/63. Publication 6.31 à confirmer.
+## Actualisation du 23 décembre 2026
+| Version | Évolution | Référence |
+|---|---|---|
+| 6.27 | Pilote lumière/cadrage : carte, soleil, heures bleues et dorées, Bout du Lac et Lèche | 8d2894b1 |
+| 6.28 | Ajout réserve du Bas-Lac de Neuchâtel | 08ab3e83 |
+| 6.29 | Agrandissement du pilote sur téléphone | 78e394c4 |
+| 6.30 | Regroupement et espacement des boutons de sortie (numéro déduit de la séquence) | 425f3f59 |
+| 6.31 | Fiches lieux par rubriques repliables ; pilote dans Photos, conseils et outils de préparation | PR #66, f8b9120f |
+| Série 6.26–6.27 | Aide intégrée par rubrique ; numéro exact non établi | PR #64, bf64073b |
+Documents complémentaires : [Changelog](CHANGELOG.md), [Feuille de route](FEUILLE_DE_ROUTE.md), [Validations](SUIVI_VALIDATIONS.md). Les sections anciennes sont conservées comme instantanés historiques ; leurs statuts ne prévalent pas sur la présente actualisation.
+### Propositions récentes (origine d'après échanges disponibles)
+| ID | Origine | Proposition | État |
+|---|---|---|---|
+| U-18 | Utilisateur | Comptes et partage choisi | Intégré en bêta privée ; essais réels à compléter |
+| U-19 | Utilisateur | Aide intégrée | Fusionnée, PR #64 |
+| U-20 | Utilisateur | Heures bleues, carte des orientations photo | Intégré, terrain à valider |
+| U-21 | Utilisateur | Étang de la Lèche et Bas-Lac dans pilote | Intégré |
+| U-22 | Utilisateur | Agrandir module photo mobile | Intégré |
+| U-23 | Utilisateur | Réorganiser boutons sortie | Intégré |
+| U-24 | Utilisateur | Clarifier fiches lieux et ranger outil photo dans rubrique préparation | Fusionné, PR #66 |
+| U-25 | Utilisateur | Repères identification décalés et cliquables ; répartition européenne identifiable | Intégré selon historique ; contrôle mobile |
+| U-26 | Utilisateur | Éviter doubles partages, enregistrer nom, clarifier compte et accueil | Intégré 6.24–6.26 |
+| U-27 | Utilisateur | Enrichir littoraux, packs et présences documentées | En cours, plusieurs lots intégrés |
+| A-13 | Assistant / commun | Pilote lumière et cadrage avant généralisation | Intégré sur trois lieux, essais terrain |
+| A-14 | Assistant / commun | Reconnaissance locale avec suggestions | Intégré, tests complémentaires |
+| A-15 | Assistant | Séparer changelog, feuille de route et validations | Réalisé par cette actualisation |
+Attributions communes conservées lorsque l'origine précise n'est pas établie. U-04 et A-10 : cartographie hors ligne désormais mise en œuvre pour des packs, couverture et tests à poursuivre. U-11, A-04 et A-09 : catalogue initial illustré, extension continue. A-12 : organisation en conversations spécialisées adoptée.
 ## V2.8.0-alpha.6.27 · Pilote photo
 
 Accès depuis les fiches du Bout du Lac d’Annecy et de l’étang de la Lèche. Le module affiche les heures bleues et dorées, la direction du soleil, les cadrages conseillés et les notes locales. Les emplacements et axes du pilote restent à confirmer sur le terrain. Les points secondaires des fiches de lieux pourront être reliés au module après ces essais.
@@ -89,7 +116,7 @@ Lot 4 : planche validée par Jean-Marc. Six WebP individuels détourés, vérifi
 
 Lot 5 : planche validée par Jean-Marc. Six WebP individuels détourés et vérifiés sur fond clair et sombre, intégrés au catalogue, aux fiches et au cache hors connexion : Grèbe castagneux, Bouscarle de Cetti, Gallinule poule-d’eau, Bihoreau gris, Marouette ponctuée et Aigrette garzette.
 
-## Feuille de route
+## Feuille de route historique (22 décembre ; voir FEUILLE_DE_ROUTE.md pour les priorités actuelles)
 
 | Priorité | Chantier | État et jalon |
 | --- | --- | --- |
