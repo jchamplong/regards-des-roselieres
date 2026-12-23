@@ -1,5 +1,5 @@
 # Historique des versions — 23 décembre 2026
-Version de référence main : 2.8.0-alpha.6.31. Historique synthétique ; versions anciennes et preuves détaillées dans JOURNAL_DE_BORD.md.
+Version de référence : 2.8.0-alpha.6.32. Historique synthétique ; versions anciennes et preuves détaillées dans JOURNAL_DE_BORD.md.
 | Version | Évolution | Référence |
 |---|---|---|
 | 6.27 | Pilote lumière/cadrage : carte, soleil, heures bleues et dorées, Bout du Lac et Lèche | 8d2894b1 |
@@ -7,6 +7,7 @@ Version de référence main : 2.8.0-alpha.6.31. Historique synthétique ; versio
 | 6.29 | Agrandissement du pilote sur téléphone | 78e394c4 |
 | 6.30 | Regroupement et espacement des boutons de sortie (numéro déduit de la séquence) | 425f3f59 |
 | 6.31 | Fiches lieux par rubriques repliables ; pilote dans Photos, conseils et outils de préparation | PR #66, f8b9120f |
+| 6.32 | Préparation photo sur les 15 lieux Stockholm et correction des raccourcis horaires | Développement 23/12/2026 |
 | Série 6.26–6.27 | Aide intégrée par rubrique ; numéro exact non établi | PR #64, bf64073b |
 ## Versions antérieures
 | Version/série | Évolution |
