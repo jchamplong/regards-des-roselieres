@@ -358,9 +358,9 @@
     {
       "id": "SE-AB",
       "department": "Stockholm (Suède)",
-      "version": 2,
-      "count": 13,
-      "bytes": 23305,
+      "version": 3,
+      "count": 15,
+      "bytes": 35417,
       "country": "Suède",
       "type": "Comté",
       "region": "Stockholms län",
@@ -416,6 +416,14 @@
         [
           59.249427,
           18.047725
+        ],
+        [
+          59.32834,
+          18.07061
+        ],
+        [
+          59.37167,
+          17.9675
         ]
       ]
     }
