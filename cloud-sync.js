@@ -15,6 +15,8 @@
   let sharedLoaded = false;
   const expandedAuthors = new Set();
   let member = false;
+  let roster = null;
+  let rosterNotice = '';
   let generatedInvite = '';
   let staleTab = false;
   const readStored = (storage, key) => {
@@ -58,7 +60,7 @@
     } catch (error) {
       if ([400, 401, 403].includes(error.status)) {
         sessionStorage.removeItem(sessionKey);
-        session = null;
+        session = null; roster = null; rosterNotice = '';
       }
       throw error;
     }
@@ -323,7 +325,7 @@
           recoveryToken = null;
           acceptingInvite = false;
           sessionStorage.removeItem(sessionKey);
-          session = null;
+          session = null; roster = null; rosterNotice = '';
           authMode = 'login';
           notice = 'Mot de passe mis à jour. Connecte-toi avec ton nouveau mot de passe.';
         } else {
@@ -374,6 +376,18 @@
     installPrompt = null;
     hideInstallOffer();
   });
+  function renderRoster(escape) {
+    if (!roster?.length) return '';
+    const formatDate = new Intl.DateTimeFormat('fr-FR', {dateStyle: 'medium'});
+    const rows = roster.map(({display_name, joined_at, is_recent, is_me}) => {
+      const name = display_name || (is_me ? 'Moi' : 'Membre sans nom');
+      return '<li><strong>' + escape(name) + '</strong>' +
+        (is_me && display_name ? ' (moi)' : '') +
+        (joined_at ? ' · A rejoint le ' + escape(formatDate.format(new Date(joined_at))) : '') +
+        (is_recent ? ' · <strong>Nouveau</strong>' : '') + '</li>';
+    });
+    return '<ul class="cloud-feed">' + rows.join('') + '</ul>';
+  }
   function draw() {
     const shared = document.getElementById('sharedObservationsPanel');
     if (shared) { drawShared(shared); return; }
@@ -435,6 +449,10 @@
       '</article><article class="cloud-section" aria-labelledby="cloudGroupTitle"><h3 id="cloudGroupTitle">Groupe privé</h3>' +
       '<p class="muted">Tu choisis les observations que tu publies dans le groupe.</p>' +
       '<div class="cloud-actions"><button type="button" onclick="go(\'Observations partagées\')">Voir les observations partagées</button> <button type="button" id="cloudFeed">Actualiser le groupe</button></div>' +
+      '<section class="cloud-subsection" aria-labelledby="cloudRosterTitle"><h4 id="cloudRosterTitle">Membres du groupe</h4>' +
+      '<button type="button" id="cloudRoster">' + (roster?.length ? 'Actualiser la liste des membres' : 'Voir les membres') + '</button>' +
+      '<p id="cloudRosterStatus" role="status"' + (rosterNotice ? '' : ' hidden') + '>' + esc(rosterNotice) + '</p>' +
+      renderRoster(esc) + '</section>' +
       (member && localNotes.length ? '<section class="cloud-subsection"><h4>Publier depuis mon carnet</h4><label>Observation à partager<select id="cloudShareChoice">' +
         localNotes.map((note, i) => '<option value="' + i + '">' + esc(note.species + ' · ' + note.date + (note.sector ? ' · ' + note.sector : '')) + '</option>').join('') +
         '</select></label><label><input id="cloudShareComment" type="checkbox" style="width:auto"> Inclure le commentaire du carnet</label>' +
@@ -483,7 +501,7 @@
     click('cloudLogout', () => {
       if (busy) return;
       sessionStorage.removeItem(sessionKey);
-      session = null; conflict = null; generatedInvite = ''; member = false; membersFeed = []; authorProfiles = []; sharedFeed = []; sharedLoaded = false; sharedNotice = ''; expandedAuthors.clear(); notice = ''; photoConflict = null; photoNotice = '';
+      session = null; roster = null; rosterNotice = ''; conflict = null; generatedInvite = ''; member = false; membersFeed = []; authorProfiles = []; sharedFeed = []; sharedLoaded = false; sharedNotice = ''; expandedAuthors.clear(); notice = ''; photoConflict = null; photoNotice = '';
       draw();
     });
     const resolution = view.querySelector('#cloudResolveItems');
@@ -523,6 +541,25 @@
         field.focus();
         field.select();
       }
+    });
+    click('cloudRoster', () => {
+      if (busy) return;
+      const button = view.querySelector('#cloudRoster');
+      const status = view.querySelector('#cloudRosterStatus');
+      button.disabled = true;
+      status.hidden = false;
+      status.textContent = 'Chargement des membres…';
+      run(async () => {
+        roster = null;
+        try {
+          roster = await api('rpc/pilot_group_members');
+          rosterNotice = roster.length
+            ? roster.length + (roster.length === 1 ? ' membre' : ' membres') + ' · Nouveau : arrivée dans les 30 derniers jours.'
+            : 'Cette liste est réservée aux membres du groupe privé.';
+        } catch {
+          rosterNotice = 'Impossible de charger les membres. Réessaie dans un instant.';
+        }
+      }, 'Impossible de charger les membres.').then(() => document.getElementById('cloudRoster')?.focus());
     });
     click('cloudFeed', () => run(loadFeed, 'Le groupe est inaccessible pour le moment.'));
     click('cloudShare', () => {
