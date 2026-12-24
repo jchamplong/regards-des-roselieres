@@ -28,7 +28,7 @@
 <p id="sun" aria-live="polite"></p>
 <p id="recommendation" aria-live="polite"></p>
 <button id="showSuggestion" type="button" hidden>Afficher le point conseillé</button>
-<div id="map" aria-label="Carte interactive des points de prise de vue"></div>
+<button id="addPhotoPoint" type="button" hidden>Ajouter un emplacement photo</button><p id="mapPlacementStatus" role="status"></p><div id="map" aria-label="Carte interactive des points de prise de vue"></div>
 <div class="legend"><span style="--swatch:#a66500">Repère cerclé d’or · point conseillé</span><span style="--swatch:#1b6658">Cadrage indicatif</span><span style="--swatch:#edb951">Direction du soleil</span></div>
 <p id="selection" aria-live="polite"></p>
 <ol class="cards" id="cards"></ol>
@@ -38,7 +38,7 @@
 <h2>Mes repères de terrain</h2>
 <label for="spot">Point de vue</label><select id="spot"></select>
 <label for="bearing">Direction du cadrage en degrés · 0° nord, 90° est</label><input id="bearing" type="number" min="0" max="359" step="1">
-<div id="positionTools" hidden><label>Position du point (facultative)</label><p id="pointLocation"></p><button id="placePoint" type="button">Placer ce point sur la carte</button><button id="resetPoint" type="button">Réinitialiser la position</button><p id="placementStatus" role="status"></p></div><label for="notes">Notes photo pour ce point de vue</label><textarea id="notes" placeholder="En hiver, quand le soleil atteint-il cette ouverture ?"></textarea><small id="saved">Enregistré sur cet appareil.</small>
+<div id="positionTools" hidden><label>Position du point (facultative)</label><p id="pointLocation"></p><button id="placePoint" type="button">Placer ce point sur la carte</button><button id="resetPoint" type="button">Réinitialiser la position</button></div><label for="notes">Notes photo pour ce point de vue</label><textarea id="notes" placeholder="En hiver, quand le soleil atteint-il cette ouverture ?"></textarea><small id="saved">Enregistré sur cet appareil.</small>
 </section>
 <section><details><summary>Accès et méthode de calcul</summary>
 <p id="accessAdvice">Rester sur les aménagements ouverts et photographier à distance. La fiche du pack invite à vérifier l’état du sentier après la crue.</p>
@@ -805,7 +805,7 @@ function daylight(date) {
   }
   return altitudes;
 }
-const points = stockholm ? stockholm.points : isBasLac ? [
+const basePoints = stockholm ? stockholm.points : isBasLac ? [
   {name:'Môle côté lac', bearing:222, coordinates:[46.9988376,7.0172762], subject:'Cadrer vers l’eau libre dans l’axe du môle'},
   {name:'Chemin du môle · vue latérale', bearing:135, coordinates:[47.0000246,7.0186835], subject:'Cadrer vers l’eau et les bordures depuis le chemin'}
 ] : isLeche ? [
@@ -817,6 +817,9 @@ const points = stockholm ? stockholm.points : isBasLac ? [
   {name:'Tour de Beauvivier', bearing:285, coordinates:[45.7954916,6.2250981], subject:'Plans larges sur l’eau et les roseaux'},
   {name:'Platelage de la roselière', bearing:55, coordinates:[45.7946622,6.2239714], subject:'Oiseaux dans les ouvertures de la roselière'}
 ];
+const pointBridge = window.frameElement?.photoPoints;
+let points = [...basePoints,...sharedPoints(pointBridge?.list()||[])];
+function sharedPoints(rows){return rows.map(row=>({...row,subject:'Point personnel · '+row.type,shared:true}));}
 const byId = id => document.getElementById(id);
 const sitePicker = byId('site');
 for (const [id,site] of Object.entries(stockholmSites)) sitePicker.add(new Option(site.name,id));
@@ -867,8 +870,8 @@ date.value = [current.year,current.month,current.day].join('-');
 spot.replaceChildren(...points.map((point,index) => new Option(point.name,index)));
 let samples = [];
 let buttons = [];
-const actualBearing = index => Number.isInteger(personal[index]?.bearing) ? personal[index].bearing : points[index].bearing;
-const actualCoordinates = index => Array.isArray(personal[index]?.coordinates) && personal[index].coordinates.length===2 && personal[index].coordinates.every(Number.isFinite) ? personal[index].coordinates : points[index].coordinates;
+const actualBearing = index => points[index].shared ? points[index].bearing : (Number.isInteger(personal[index]?.bearing) ? personal[index].bearing : points[index].bearing);
+const actualCoordinates = index => points[index].shared ? points[index].coordinates : Array.isArray(personal[index]?.coordinates) && personal[index].coordinates.length===2 && personal[index].coordinates.every(Number.isFinite) ? personal[index].coordinates : points[index].coordinates;
 const band = altitude => altitude < -6 || altitude > 6 ? '' : altitude < -4 ? 'blue' : 'gold';
 const open = value => siteId !== 'bout-du-lac' || (value >= 420 && value < 1260);
 let selectedPoint = 0;
@@ -896,29 +899,51 @@ if (map) {
   if(stockholm) L.circleMarker(stockholm.coordinates,{radius:6,color:'#52675e',fillOpacity:.6}).addTo(map).bindTooltip('Repère général du site — pas nécessairement un point photo');
   map.fitBounds(stockholm ? [stockholm.coordinates,...located] : located,{padding:[65,65],maxZoom:isLeche ? 18 : 17});
   overlays = L.layerGroup().addTo(map);
-  function addPin(index) {
-    const coordinates = actualCoordinates(index);
-    return coordinates ? L.marker(coordinates,{icon:markerIcon(index,-1),title:points[index].name,alt:points[index].name}).addTo(map).on('click',()=>selectPoint(index)) : null;
-  }
-  pins = points.map((_,index)=>addPin(index));
-  if(stockholm) map.on('click',event=>{
+  rebuildPins();
+  map.on('click',event=>{
     if(!placing)return;
-    const coordinates=[Number(event.latlng.lat.toFixed(6)),Number(event.latlng.lng.toFixed(6))];
-    personal[selectedPoint]={...personal[selectedPoint],coordinates};
-    storePersonal();
-    if(pins[selectedPoint]) pins[selectedPoint].setLatLng(coordinates);
-    else pins[selectedPoint]=addPin(selectedPoint);
-    cancelPlacement();loadNote();refresh();
+    const coordinates=mapCoordinates(event.latlng);
+    if(placing==='add')applyShared('add',null,coordinates);
+    else movePoint(selectedPoint,coordinates);
   });
-  if(stockholm) byId('resetPoint').onclick=()=>{
-    if(personal[selectedPoint])delete personal[selectedPoint].coordinates;
-    storePersonal();
-    if(pins[selectedPoint]){pins[selectedPoint].remove();pins[selectedPoint]=null;}
-    pins[selectedPoint]=addPin(selectedPoint);
-    cancelPlacement();loadNote();refresh();
-  };
 } else {
   mapContainer.textContent = 'La carte est indisponible. Les points restent sélectionnables ci-dessous.';
+}
+function mapCoordinates(latlng){return [Number(latlng.lat.toFixed(6)),Number(latlng.lng.toFixed(6))];}
+function rebuildPins(){
+  if(!map)return;
+  pins.forEach(pin=>pin?.remove());
+  pins=points.map((point,index)=>{
+    const coordinates=actualCoordinates(index);
+    if(!coordinates)return null;
+    const pin=L.marker(coordinates,{icon:markerIcon(index,-1),title:point.name,alt:point.name,draggable:true}).addTo(map);
+    pin.on('click',()=>selectPoint(index));
+    pin.on('dragend',()=>{
+      const next=mapCoordinates(pin.getLatLng());
+      if(!movePoint(index,next))pin.setLatLng(coordinates);
+    });
+    return pin;
+  });
+}
+function applyShared(action,index,value){
+  const result=pointBridge.apply(action,index,value);
+  if(!result){byId('mapPlacementStatus').textContent='Le point n’a pas pu être enregistré.';return false;}
+  points=[...basePoints,...sharedPoints(result.points)];
+  selectedPoint=result.index===null ? 0 : points.findIndex(point=>point.shared&&point.index===result.index);
+  spot.replaceChildren(...points.map((point,i)=>new Option(point.name,i)));
+  spot.value=String(selectedPoint);
+  rebuildPins();cancelPlacement();loadNote();refresh();
+  return true;
+}
+function movePoint(index,coordinates){
+  const point=points[index];
+  if(point.shared)return applyShared('move',point.index,coordinates);
+  personal[index]={...personal[index],coordinates};
+  storePersonal();
+  if(pins[index])pins[index].setLatLng(coordinates);
+  else rebuildPins();
+  selectPoint(index);
+  return true;
 }
 function offset(origin, azimuth, metres) {
   const angle = azimuth * rad;
@@ -1070,31 +1095,61 @@ function drawDay() {
   refresh();
 }
 function loadNote() {
-  notes.value = personal[spot.value]?.note ?? '';
+  const point=points[Number(spot.value)];
+  notes.value = (point.shared ? point.note : personal[spot.value]?.note) ?? '';
   bearing.value = actualBearing(Number(spot.value)) ?? '';
-  if(stockholm){const xy=actualCoordinates(Number(spot.value));byId('pointLocation').textContent=xy ? xy.map(x=>x.toFixed(5)).join(', ')+' · repère à confirmer' : 'Non géolocalisé : choisis un point public sur la carte.';byId('resetPoint').hidden=!personal[spot.value]?.coordinates;}
+  const xy=actualCoordinates(Number(spot.value));
+  byId('pointLocation').textContent=xy ? xy.map(x=>x.toFixed(6)).join(', ')+' · Fais glisser le repère pour affiner.' : 'Touche la carte pour placer le repère.';
+  byId('resetPoint').hidden=point.shared ? !point.resettable : !personal[spot.value]?.coordinates;
+  byId('resetPoint').textContent=point.created ? 'Réinitialiser cet ajout' : 'Réinitialiser la position';
 }
 function storePersonal(){
   try { localStorage.setItem(storageKey,JSON.stringify(personal)); }
   catch { byId('saved').textContent = 'Stockage indisponible sur cet appareil.'; }
 }
 function cancelPlacement(){
-  placing=false; byId('placePoint').textContent='Placer ce point sur la carte'; byId('placementStatus').textContent='';
+  placing=false;
+  byId('placePoint').textContent='Placer ce point sur la carte';
+  byId('addPhotoPoint').textContent='Ajouter un emplacement photo';
+  byId('mapPlacementStatus').textContent='';
 }
-if(stockholm){
-  byId('positionTools').hidden=false;
-  byId('placePoint').disabled=!map;
-  byId('resetPoint').disabled=!map;
-  byId('placePoint').onclick=()=>{
-    if(placing){cancelPlacement();return;}
-    placing=true;byId('placePoint').textContent='Annuler le placement';
-    byId('placementStatus').textContent='Touche un emplacement accessible sur la carte.';
-    mapContainer.scrollIntoView({block:'center',behavior:'smooth'});
-  };
+function beginPlacement(mode){
+  if(placing===mode){cancelPlacement();return;}
+  cancelPlacement();
+  placing=mode;
+  byId(mode==='add'?'addPhotoPoint':'placePoint').textContent='Annuler le placement';
+  byId('mapPlacementStatus').textContent='Touche un emplacement accessible sur la carte.';
+  byId('mapPlacementStatus').scrollIntoView({block:'center',behavior:'smooth'});
 }
+byId('positionTools').hidden=false;
+byId('placePoint').disabled=!map;
+byId('placePoint').onclick=()=>beginPlacement('move');
+byId('addPhotoPoint').hidden=!pointBridge;
+byId('addPhotoPoint').disabled=!map;
+byId('addPhotoPoint').onclick=()=>beginPlacement('add');
+byId('resetPoint').onclick=()=>{
+  const point=points[selectedPoint];
+  if(point.shared){
+    if(point.created&&!confirm('Supprimer cet emplacement du module et de la fiche du lieu ?'))return;
+    applyShared('reset',point.index);
+    return;
+  }
+  if(personal[selectedPoint])delete personal[selectedPoint].coordinates;
+  storePersonal();
+  rebuildPins();cancelPlacement();loadNote();refresh();
+};
 function saveNote() {
-  const axis = bearing.value === '' ? points[spot.value].bearing : Number(bearing.value);
+  const axis = bearing.value === '' ? (points[spot.value].shared ? null : points[spot.value].bearing) : Number(bearing.value);
   if (axis!==null && (!Number.isInteger(axis) || axis < 0 || axis > 359)) return;
+  const point=points[Number(spot.value)];
+  if(point.shared){
+    const result=pointBridge.apply('settings',point.index,{note:notes.value,bearing:axis});
+    if(!result){byId('saved').textContent='Le point n’a pas pu être enregistré.';return;}
+    Object.assign(point,{note:notes.value,bearing:axis});
+    byId('saved').textContent='Enregistré dans la fiche du lieu.';
+    refresh();
+    return;
+  }
   personal[spot.value] = { ...personal[spot.value], note:notes.value, bearing:axis };
   storePersonal();
   refresh();
