@@ -1,4 +1,5 @@
-const CACHE='roselieres-v2.8.0-alpha.6.41-itineraires-lieux';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.42-preparation-photo-lieux';const FILES=[
+  './apercu-photo-bout-du-lac.html?lieu=fiche&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=stockholm-isbladskarret&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=stockholm-rastasjon&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=stockholm-kyrksjon&integre=1',
