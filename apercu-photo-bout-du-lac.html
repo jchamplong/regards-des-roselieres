@@ -9,6 +9,7 @@
 .sun-chart{margin:.85rem 0 .4rem}.sun-chart svg{display:block;width:100%;height:auto;background:#edf3f7;border-radius:.65rem}.sun-chart figcaption{margin-bottom:.35rem;font-weight:650}.sun-chart text{font:13px system-ui,sans-serif;fill:#375049}.sun-chart .horizon{stroke:#6f8581;stroke-dasharray:4 4}.sun-chart .path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.times button small{color:#375049}.times button{border-left:4px solid #ad6c16}.times button.twilight{border-left-color:#41689e}
 .photo-points{margin:.65rem 0}.photo-points summary{padding:.55rem .65rem;background:#edf3ee;border-radius:.5rem}#aimPhotoPoint{margin:.35rem 0;min-height:44px;background:#e5f1e8}#map[data-aiming]{cursor:crosshair}
 .photo-point-actions{display:flex;flex-wrap:wrap;gap:.45rem}.photo-point-actions button{margin:0;min-height:44px}.photo-point-tools{margin:.65rem 0}.photo-point-tools small{margin-bottom:.35rem}#mapPlacementStatus:empty{display:none}#mapPlacementStatus{margin:.45rem 0 0}.photo-map-wrap{position:relative;isolation:isolate}#aimSurface{position:absolute;inset:0;z-index:1100;cursor:crosshair;touch-action:none;border:3px solid #b75a0a;border-radius:.7rem}#aimPhotoPoint[aria-pressed=false]{background:#e5f1e8;color:#17342d;border-color:#78998a}#aimPhotoPoint[aria-pressed=true]{background:#a34708;color:white;border-color:#753202;outline-color:#a34708}
+.photo-light-choice{margin:.65rem 0;padding:.85rem 1rem;background:#e8effb;border:1px solid #aebfdf;border-radius:.65rem}.photo-light-choice label{color:#233b65}.photo-light-choice p{margin:.45rem 0 0}.photo-light-choice button{margin-top:.45rem}.framing-body{padding:.75rem .25rem .25rem}.framing-body h3{font-size:1rem;margin:0}.framing-body .photo-point-actions{margin:.65rem 0}.bearing-field{margin:.7rem 0}.photo-point-note{margin-top:1rem;padding-top:.75rem;border-top:1px solid #d5dfd6}
 </style>
 <header><div><p>Regards des roselières · Fiche pilote photo</p><h1 id="siteName">Bout du Lac</h1><p id="siteSubtitle">Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
 <main>
@@ -45,32 +46,38 @@
 </section>
 <section>
 <h2>Où cadrer à cette heure ?</h2>
+<div class="photo-light-choice">
 <label for="intent">Lumière recherchée</label>
 <select id="intent"><option value="180">Soleil derrière moi</option><option value="90">Lumière de côté</option><option value="0">Contre-jour</option></select>
 <p id="sun" aria-live="polite"></p>
 <p id="recommendation" aria-live="polite"></p>
 <button id="showSuggestion" type="button" hidden>Afficher le point conseillé</button>
-<div class="photo-point-tools">
-  <small id="aimHint"></small>
+</div>
+<details id="framingSettings" class="photo-points framing-settings">
+  <summary id="pointListHeading">Réglages du cadrage</summary>
+  <div class="framing-body">
+    <select id="spot" hidden></select>
+    <h3>Emplacements de prise de vue</h3>
+    <ol class="cards" id="cards"></ol>
   <div class="photo-point-actions">
     <button id="addPhotoPoint" type="button" hidden>Ajouter un emplacement photo</button>
     <button id="placePoint" type="button" aria-pressed="false">Placer le repère sélectionné</button>
     <button id="aimPhotoPoint" type="button" aria-pressed="false">Orienter le cadrage</button>
   </div>
-  <p id="mapPlacementStatus" role="status"></p>
-</div>
+
+    <div class="bearing-field"><label for="bearing">Direction du cadrage · 0° nord, 90° est</label><input id="bearing" type="number" min="0" max="359" step="1"></div>
+    <div id="positionTools" hidden><p id="pointLocation"></p><button id="resetPoint" type="button">Réinitialiser la position</button></div>
+  </div>
+</details>
+<small id="aimHint"></small>
+<p id="mapPlacementStatus" role="status"></p>
 <div class="photo-map-wrap">
   <div id="map" aria-label="Carte interactive des points de prise de vue"></div>
   <div id="aimSurface" aria-hidden="true" hidden></div>
 </div>
 <div class="legend"><span style="--swatch:#a66500">Repère cerclé d’or · point conseillé</span><span style="--swatch:#1b6658">Cadrage indicatif</span><span style="--swatch:#edb951">Direction du soleil</span></div>
-<details class="photo-points"><summary id="pointListHeading">Emplacements de prise de vue</summary><ol class="cards" id="cards"></ol></details>
 <small>Les repères et les axes sont à confirmer sur le terrain. Le relief et les nuages peuvent masquer le soleil.</small>
-<details class="photo-points"><summary>Réglages et notes du point sélectionné</summary>
-<select id="spot" hidden></select>
-<details><summary>Réglage précis en degrés</summary><label for="bearing">Direction du cadrage · 0° nord, 90° est</label><input id="bearing" type="number" min="0" max="359" step="1"></details>
-<div id="positionTools" hidden><p id="pointLocation"></p><button id="resetPoint" type="button">Réinitialiser la position</button></div><label for="notes">Notes photo pour ce point de vue</label><textarea id="notes" placeholder="En hiver, quand le soleil atteint-il cette ouverture ?"></textarea><small id="saved">Enregistré sur cet appareil.</small>
-</details>
+<div class="photo-point-note"><label for="notes">Notes photo pour ce point de vue</label><textarea id="notes" placeholder="En hiver, quand le soleil atteint-il cette ouverture ?"></textarea><small id="saved">Enregistré sur cet appareil.</small></div>
 </section>
 <section><details><summary>Accès et méthode de calcul</summary>
 <p id="accessAdvice">Rester sur les aménagements ouverts et photographier à distance. La fiche du pack invite à vérifier l’état du sentier après la crue.</p>
@@ -1056,7 +1063,7 @@ function drawFraming(origin,axis){
 }
 function drawMap(position, suggested = -1) {
   const point = points[selectedPoint];
-  byId('pointListHeading').textContent='Emplacements de prise de vue ('+points.length+')';
+  byId('pointListHeading').textContent='Réglages du cadrage · '+points.length+(points.length===1?' emplacement':' emplacements');
   byId('aimPhotoPoint').disabled=!map||!actualCoordinates(selectedPoint);
   byId('aimHint').textContent='Point sélectionné · '+point.name+(Number.isFinite(actualBearing(selectedPoint))?' · '+direction(actualBearing(selectedPoint))+' '+actualBearing(selectedPoint)+'°':' · orientation à régler');
   const recommendation = byId('recommendation');
@@ -1263,6 +1270,7 @@ function drawDay() {
 }
 function loadNote() {
   const point=points[Number(spot.value)];
+  notes.labels[0].textContent='Note · '+point.name;
   notes.value = (point.shared ? point.note : personal[spot.value]?.note) ?? '';
   bearing.value = actualBearing(Number(spot.value)) ?? '';
   const xy=actualCoordinates(Number(spot.value));
@@ -1314,6 +1322,10 @@ function beginPlacement(mode){
   byId('mapPlacementStatus').textContent='Touche un emplacement accessible sur la carte.';
   byId('mapPlacementStatus').scrollIntoView({block:'center',behavior:'smooth'});
 }
+const framingSettings=byId('framingSettings');
+framingSettings.addEventListener('toggle',()=>{
+  if(!framingSettings.open&&placing)cancelPlacement();
+});
 byId('positionTools').hidden=false;
 byId('placePoint').disabled=!map;
 byId('placePoint').onclick=()=>beginPlacement(actualCoordinates(selectedPoint)?'move':'place');
