@@ -3379,7 +3379,44 @@ function installPlaceBasemap(dlg, map, department){
   });
   offlineMapsReady.then(refresh);
 }
-function initLocal(dlg,s,d){if(typeof L==='undefined'||!Number.isFinite(s[2])||!Number.isFinite(s[3])){const map=document.getElementById('localGeo');map.hidden=true;map.nextElementSibling.hidden=true;document.getElementById('localGpsNote').textContent='Carte locale indisponible.';return}let m=dlg._map=L.map('localGeo').setView([s[2],s[3]],14);installPlaceBasemap(dlg,m,s[1]);dlg._mainMarker=L.marker([s[2],s[3]],{draggable:false}).addTo(m).bindTooltip(placePosition(s,d));let pts=[[s[2],s[3]]];for(let p of d.points||[]){pts.push([p.lat,p.lon]);L.marker([p.lat,p.lon],{icon:L.divIcon({className:'custom-pin',html:`<span style="background:#397450">${p.type==='Parking'?'P':p.type==='Photo'?'📷':'●'}</span>`,iconSize:[30,30]})}).addTo(m).bindTooltip(esc(p.name))}if(pts.length>1)m.fitBounds(pts,{maxZoom:16,padding:[20,20]});setTimeout(()=>m.invalidateSize(),100)}
+function photoPlaceMarkers(site){
+  const module=window.rozelieresPhotoSites;
+  const preset=photoPilotSite(site);
+  const generic=preset?null:photoLocation(site);
+  if(!module||(!preset&&!generic))return [];
+  const settings=module.readSettings(preset,generic);
+  return module.basePoints(preset,generic).flatMap((point,index)=>{
+    const coordinates=module.coordinates(point,settings[index]);
+    if(!coordinates || (generic&&coordinates[0]===site[2]&&coordinates[1]===site[3]))return [];
+    return [{name:point.name,type:'Photo',lat:coordinates[0],lon:coordinates[1]}];
+  });
+}
+function initLocal(dlg,site,detail){
+  if(typeof L==='undefined'||!Number.isFinite(site[2])||!Number.isFinite(site[3])){
+    const map=document.getElementById('localGeo');
+    map.hidden=true;
+    map.nextElementSibling.hidden=true;
+    document.getElementById('localGpsNote').textContent='Carte locale indisponible.';
+    return;
+  }
+  const center=site.slice(2,4);
+  const map=dlg._map=L.map('localGeo').setView(center,14);
+  installPlaceBasemap(dlg,map,site[1]);
+  dlg._mainMarker=L.marker(center,{draggable:false}).addTo(map).bindTooltip(placePosition(site,detail));
+  const bounds=[center];
+  for(const point of [...(detail.points||[]),...photoPlaceMarkers(site)]){
+    if(!Number.isFinite(point?.lat)||!Number.isFinite(point?.lon))continue;
+    const coordinates=[point.lat,point.lon];
+    const icon=point.type==='Parking'?'P':point.type==='Photo'?'📷':'●';
+    const color=point.type==='Photo'?'#345d77':'#397450';
+    bounds.push(coordinates);
+    L.marker(coordinates,{alt:point.name,icon:L.divIcon({className:'custom-pin',
+      html:'<span style="background:'+color+'">'+icon+'</span>',iconSize:[30,30]})})
+      .addTo(map).bindTooltip(esc(point.name));
+  }
+  if(bounds.length>1)map.fitBounds(bounds,{maxZoom:16,padding:[20,20]});
+  setTimeout(()=>map.invalidateSize(),100);
+}
 function managePoints(i){let s=allSites()[i],key=siteKey(s),d=siteDetails[key]||{},ps=d.points||[];let dlg=placeDialog(`<h2>Points secondaires</h2>${ps.map((p,j)=>`<p>${esc(p.type)} — ${esc(p.name)} <button onclick="changePoint(${i},${j})">Modifier</button><button onclick="deletePoint(${i},${j})">Supprimer</button></p>`).join('')}<button onclick="changePoint(${i},-1)">Ajouter un point</button><button onclick="showPlace(${i})">Retour à la fiche</button>`)}
 function deletePoint(i,j){if(!confirm('Supprimer ce point ?'))return;let d=siteDetails[siteKey(allSites()[i])];d.points.splice(j,1);saveDetails();managePoints(i)}
 function changePoint(i,j){let s=allSites()[i],d=siteDetails[siteKey(s)]||{},p=(d.points||[])[j]||{name:'',type:'Parking',lat:s[2],lon:s[3]};let dlg=placeDialog(`<h2>Point secondaire</h2><label>Nom<input id="pointName" value="${esc(p.name)}"></label><label>Type<select id="pointType">${['Parking','Observation','Photo','Accès','Autre'].map(t=>`<option ${t===p.type?'selected':''}>${t}</option>`).join('')}</select></label><label>Latitude<input id="plat" type="number" step="any" value="${p.lat??''}"></label><label>Longitude<input id="plon" type="number" step="any" value="${p.lon??''}"></label><div id="pointGeo" style="height:240px"></div><p>Toucher la carte pour choisir le point.</p><button onclick="placeGPS()">GPS</button><button onclick="savePoint(${i},${j})">Enregistrer</button><button onclick="managePoints(${i})">Annuler</button>`);if(typeof L!=='undefined'){let xy=p.lat==null?[45.8,5.8]:[p.lat,p.lon];let m=dlg._map=L.map('pointGeo').setView(xy,14);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(m);placeXY(...xy);m.on('click',e=>placeXY(e.latlng.lat,e.latlng.lng));setTimeout(()=>m.invalidateSize(),100)}}
@@ -3464,4 +3501,4 @@ window.rozelieresCloudLocal = {
     render();
   }
 };
-</script><script src="./cloud-config.js"></script><script src="./cloud-sync.js"></script></html>
+</script><script src="./photo-sites.js"></script><script src="./cloud-config.js"></script><script src="./cloud-sync.js"></script></html>
