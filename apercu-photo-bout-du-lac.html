@@ -200,8 +200,8 @@ if(/^([01]\d|2[0-3]):[0-5]\d$/.test(tripContext?.start||'')){
 spot.replaceChildren(...points.map((point,index) => new Option(point.name,index)));
 let samples = [];
 let buttons = [];
-const actualBearing = index => points[index].shared ? points[index].bearing : (Number.isInteger(personal[index]?.bearing) ? personal[index].bearing : points[index].bearing);
-const actualCoordinates = index => photoCoordinates(points[index],points[index].shared ? null : personal[index]);
+const actualBearing = index => points[index]?.shared ? points[index].bearing : (Number.isInteger(personal[index]?.bearing) ? personal[index].bearing : points[index]?.bearing);
+const actualCoordinates = index => points[index] ? photoCoordinates(points[index],points[index].shared ? null : personal[index]) : null;
 const band = altitude => altitude < -6 || altitude > 6 ? '' : altitude < -4 ? 'blue' : 'gold';
 const open = value => siteId !== 'bout-du-lac' || (value >= 420 && value < 1260);
 let selectedPoint = 0;
@@ -229,8 +229,9 @@ if (map) {
     maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   const located = points.map((_,i)=>actualCoordinates(i)).filter(Boolean);
-  if(stockholm) L.circleMarker(stockholm.coordinates,{radius:6,color:'#52675e',fillOpacity:.6}).addTo(map).bindTooltip('Repère général du site — pas nécessairement un point photo');
-  map.fitBounds(stockholm ? [stockholm.coordinates,...located] : located,{padding:[65,65],maxZoom:isLeche ? 18 : 17});
+  const mapCenter=[latitudeDeg,longitude];
+  L.circleMarker(mapCenter,{radius:6,color:'#52675e',fillOpacity:.6}).addTo(map).bindTooltip('Repère du lieu');
+  map.fitBounds([mapCenter,...located],{padding:[65,65],maxZoom:isLeche ? 18 : 17});
   overlays = L.layerGroup().addTo(map);
   framing = L.layerGroup().addTo(map);
   rebuildPins();
@@ -356,7 +357,7 @@ function drawMap(position, suggested = -1) {
   const point = points[selectedPoint];
   byId('pointListHeading').textContent='Réglages du cadrage · '+points.length+(points.length===1?' emplacement':' emplacements');
   byId('aimPhotoPoint').disabled=!map||!actualCoordinates(selectedPoint);
-  byId('aimHint').textContent='Point sélectionné · '+point.name+(Number.isFinite(actualBearing(selectedPoint))?' · '+direction(actualBearing(selectedPoint))+' '+actualBearing(selectedPoint)+'°':' · orientation à régler');
+  byId('aimHint').textContent=point?'Point sélectionné · '+point.name+(Number.isFinite(actualBearing(selectedPoint))?' · '+direction(actualBearing(selectedPoint))+' '+actualBearing(selectedPoint)+'°':' · orientation à régler') : 'Ajoute un emplacement photo pour définir un cadrage.';
   const recommendation = byId('recommendation');
   const showSuggestion = byId('showSuggestion');
   const access = open(Number(minute.value));
@@ -377,10 +378,10 @@ function drawMap(position, suggested = -1) {
   const axis = actualBearing(selectedPoint);
   const origin = actualCoordinates(selectedPoint);
   drawFraming(origin,previewAxis??axis);
-  if(!origin)return;
   if (!position) return;
-  const end = offset(origin,position.azimuth,isLeche ? 90 : 165);
-  const ray = [origin,end];
+  const sunOrigin = origin || [latitudeDeg,longitude];
+  const end = offset(sunOrigin,position.azimuth,isLeche ? 90 : 165);
+  const ray = [sunOrigin,end];
   L.polyline(ray,{color:'#644508',weight:6,interactive:false}).addTo(overlays);
   L.polyline(ray,{
     color:'#ffd064',weight:4,dashArray:position.altitude < 0 ? '4 8' : null,interactive:false
@@ -414,7 +415,7 @@ function refresh() {
     return { ...point, index, axis, angle, score:angle===null || !actualCoordinates(index) ? Infinity : Math.abs(angle - Number(intent.value)) };
   });
   if (canRank) ranked.sort((a,b) => a.score - b.score);
-  const suggested = canRank && ranked[0].score <= 45 ? ranked[0].index : -1;
+  const suggested = canRank && ranked[0]?.score <= 45 ? ranked[0].index : -1;
   drawMap(position,suggested);
   byId('cards').replaceChildren(...ranked.map(point => {
     const relation = point.angle < 45 ? 'Contre-jour' : point.angle > 135 ? 'Soleil dans le dos' : 'Lumière latérale';
@@ -561,6 +562,17 @@ function drawDay() {
 }
 function loadNote() {
   const point=points[Number(spot.value)];
+  byId('placePoint').disabled=!map||!point;
+  bearing.disabled=!point;
+  notes.disabled=!point;
+  if(!point){
+    notes.labels[0].textContent='Notes photo';
+    notes.value='';
+    bearing.value='';
+    byId('pointLocation').textContent='';
+    byId('resetPoint').hidden=true;
+    return;
+  }
   notes.labels[0].textContent='Note · '+point.name;
   notes.value = (point.shared ? point.note : personal[spot.value]?.note) ?? '';
   bearing.value = actualBearing(Number(spot.value)) ?? '';
@@ -636,9 +648,10 @@ byId('resetPoint').onclick=()=>{
   rebuildPins();cancelPlacement();loadNote();refresh();
 };
 function saveNote() {
-  const axis = bearing.value === '' ? (points[spot.value].shared ? null : points[spot.value].bearing) : Number(bearing.value);
-  if (axis!==null && (!Number.isInteger(axis) || axis < 0 || axis > 359)) return;
   const point=points[Number(spot.value)];
+  if(!point)return;
+  const axis = bearing.value === '' ? (point.shared ? null : point.bearing) : Number(bearing.value);
+  if (axis!==null && (!Number.isInteger(axis) || axis < 0 || axis > 359)) return;
   if(point.shared){
     const result=pointBridge.apply('settings',point.index,{note:notes.value,bearing:axis});
     if(!result){byId('saved').textContent='Le point n’a pas pu être enregistré.';return false;}

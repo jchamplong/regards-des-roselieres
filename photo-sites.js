@@ -719,9 +719,7 @@ function basePoints(siteId, generic) {
   const stockholm = stockholmSites[siteId];
   const isBasLac = siteId === 'bas-lac';
   const isLeche = siteId === 'leche';
-  return generic ? [
-  {name:'Repère du lieu',bearing:null,coordinates:generic.coordinates,subject:'Repère de départ à ajuster selon le terrain'}
-] : stockholm ? stockholm.points : isBasLac ? [
+  return generic ? [] : stockholm ? stockholm.points : isBasLac ? [
   {name:'Môle côté lac', bearing:222, coordinates:[46.9988376,7.0172762], subject:'Cadrer vers l’eau libre dans l’axe du môle'},
   {name:'Chemin du môle · vue latérale', bearing:135, coordinates:[47.0000246,7.0186835], subject:'Cadrer vers l’eau et les bordures depuis le chemin'}
 ] : isLeche ? [
