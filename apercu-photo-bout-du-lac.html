@@ -905,7 +905,13 @@ const storageKey = 'rdr-photo-' + siteId;
 let personal = {};
 try { personal = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
 const current = parts(Date.now());
-date.value = [current.year,current.month,current.day].join('-');
+const tripContext=window.frameElement?.photoTrip;
+date.value=tripContext?.date||'';
+if(!date.value||!date.validity.valid)date.value=[current.year,current.month,current.day].join('-');
+if(/^([01]\d|2[0-3]):[0-5]\d$/.test(tripContext?.start||'')){
+  const [hours,minutes]=tripContext.start.split(':').map(Number);
+  minute.value=String(hours*60+minutes);
+}
 spot.replaceChildren(...points.map((point,index) => new Option(point.name,index)));
 let samples = [];
 let buttons = [];
