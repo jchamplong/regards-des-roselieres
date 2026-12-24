@@ -54,7 +54,7 @@
   <small id="aimHint"></small>
   <div class="photo-point-actions">
     <button id="addPhotoPoint" type="button" hidden>Ajouter un emplacement photo</button>
-    <button id="placePoint" type="button" hidden>Placer le repère sélectionné</button>
+    <button id="placePoint" type="button" aria-pressed="false">Placer le repère sélectionné</button>
     <button id="aimPhotoPoint" type="button" aria-pressed="false">Orienter le cadrage</button>
   </div>
   <p id="mapPlacementStatus" role="status"></p>
@@ -940,7 +940,7 @@ if (map) {
     if(!placing)return;
     const coordinates=mapCoordinates(event.latlng);
     if(placing==='add')applyShared('add',null,coordinates);
-    else movePoint(selectedPoint,coordinates);
+    else if(placing==='place')movePoint(selectedPoint,coordinates);
   });
 } else {
   mapContainer.textContent = 'La carte est indisponible. Les points restent sélectionnables ci-dessous.';
@@ -1005,11 +1005,15 @@ function rebuildPins(){
   pins=points.map((point,index)=>{
     const coordinates=actualCoordinates(index);
     if(!coordinates)return null;
-    const pin=L.marker(coordinates,{icon:markerIcon(index,-1),title:point.name,alt:point.name,draggable:true}).addTo(map);
+    const pin=L.marker(coordinates,{icon:markerIcon(index,-1),title:point.name,alt:point.name,draggable:false}).addTo(map);
     pin.on('click',()=>selectPoint(index));
     pin.on('dragend',()=>{
+      if(placing!=='move'||index!==selectedPoint){
+        pin.setLatLng(actualCoordinates(index));
+        return;
+      }
       const next=mapCoordinates(pin.getLatLng());
-      if(!movePoint(index,next))pin.setLatLng(coordinates);
+      if(!movePoint(index,next))pin.setLatLng(actualCoordinates(index));
     });
     return pin;
   });
@@ -1262,8 +1266,8 @@ function loadNote() {
   notes.value = (point.shared ? point.note : personal[spot.value]?.note) ?? '';
   bearing.value = actualBearing(Number(spot.value)) ?? '';
   const xy=actualCoordinates(Number(spot.value));
-  byId('placePoint').hidden=!!xy;
-  byId('pointLocation').textContent=xy ? xy.map(x=>x.toFixed(6)).join(', ')+' · Fais glisser le repère pour affiner.' : 'Touche la carte pour placer le repère.';
+  byId('placePoint').textContent=xy?'Modifier la position':'Placer le repère sélectionné';
+  byId('pointLocation').textContent=xy ? xy.map(x=>x.toFixed(6)).join(', ')+' · Utilise « Modifier la position » pour ajuster le repère.' : 'Touche la carte pour placer le repère.';
   byId('resetPoint').hidden=point.shared ? !point.resettable : !personal[spot.value]?.coordinates;
   byId('resetPoint').textContent=point.created ? 'Réinitialiser cet ajout' : 'Réinitialiser la position';
 }
@@ -1273,6 +1277,7 @@ function storePersonal(){
 }
 function cancelPlacement(){
   const hadPreview=previewAxis!==null;
+  pins[selectedPoint]?.dragging?.disable();
   placing=false;
   aimPointer=null;
   previewAxis=null;
@@ -1280,7 +1285,8 @@ function cancelPlacement(){
   if(hadPreview)refresh();
   byId('aimPhotoPoint').textContent='Orienter le cadrage';
   byId('aimPhotoPoint').setAttribute('aria-pressed','false');
-  byId('placePoint').textContent='Placer le repère sélectionné';
+  byId('placePoint').textContent=actualCoordinates(selectedPoint)?'Modifier la position':'Placer le repère sélectionné';
+  byId('placePoint').setAttribute('aria-pressed','false');
   byId('addPhotoPoint').textContent='Ajouter un emplacement photo';
   byId('mapPlacementStatus').textContent='';
 }
@@ -1288,6 +1294,14 @@ function beginPlacement(mode){
   if(placing===mode){cancelPlacement();return;}
   cancelPlacement();
   placing=mode;
+  if(mode==='move'){
+    pins[selectedPoint].dragging.enable();
+    byId('placePoint').textContent='Annuler le déplacement';
+    byId('placePoint').setAttribute('aria-pressed','true');
+    byId('mapPlacementStatus').textContent='Fais glisser le repère sélectionné, puis relâche pour enregistrer sa position.';
+    map.panTo(actualCoordinates(selectedPoint));
+    return;
+  }
   if(mode==='aim'){
     aimSurface.hidden=false;
     byId('aimPhotoPoint').textContent='Terminer l’orientation';
@@ -1302,7 +1316,7 @@ function beginPlacement(mode){
 }
 byId('positionTools').hidden=false;
 byId('placePoint').disabled=!map;
-byId('placePoint').onclick=()=>beginPlacement('move');
+byId('placePoint').onclick=()=>beginPlacement(actualCoordinates(selectedPoint)?'move':'place');
 byId('aimPhotoPoint').onclick=()=>beginPlacement('aim');
 byId('addPhotoPoint').hidden=!pointBridge;
 byId('addPhotoPoint').disabled=!map;
