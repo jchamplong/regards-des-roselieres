@@ -8,8 +8,7 @@
   let syncWork = '';
   let conflict;
   let notice = '';
-  let membersFeed = [];
-  let authorProfiles = [];
+  let groupMembers = [];
   let sharedFeed = [];
   let sharedNotice = '';
   let sharedLoaded = false;
@@ -44,6 +43,14 @@
     return payload ? JSON.parse(payload) : null;
   }
   function keepSession(value) {
+    if (session?.user.id !== value.user.id) {
+      groupMembers = [];
+      sharedFeed = [];
+      member = false;
+      sharedLoaded = false;
+      sharedNotice = '';
+      expandedAuthors.clear();
+    }
     sessionStorage.setItem(sessionKey, JSON.stringify(value));
     session = value;
   }
@@ -191,11 +198,6 @@
       updateSyncIndicator();
       if (refresh === true || typeof refresh === 'function' && refresh()) draw();
     }
-  }
-  async function loadFeed() {
-    const membership = await api('pilot_members?select=member');
-    member = membership.length > 0;
-    membersFeed = await api('pilot_observations?select=id,owner,species,observed_on,sector&order=created_at.desc&limit=100');
   }
   const photoKey = 'reedCloudPhotos';
   let photoConflict = null;
@@ -386,7 +388,6 @@
       return;
     }
     if (!session || authMode === 'newPassword') { drawAuth(view, status); return; }
-    const localNotes = local().shares();
     const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
     const installOffer = '<article id="cloudInstallOffer" hidden><h3>Installer l’application</h3>' +
       '<p>Ouvre Regards des roselières depuis son icône sur cet appareil.</p>' +
@@ -433,15 +434,8 @@
         '<button id="cloudKeepPhotoDevice">Garder les photos de cet appareil</button>'+
         (photoConflict.remote?' <button id="cloudKeepPhotoRemote">Garder les photos du compte</button>':'') : '')+
       '</article><article class="cloud-section" aria-labelledby="cloudGroupTitle"><h3 id="cloudGroupTitle">Groupe privé</h3>' +
-      '<p class="muted">Tu choisis les observations que tu publies dans le groupe.</p>' +
-      '<div class="cloud-actions"><button type="button" onclick="go(\'Observations partagées\')">Voir les observations partagées</button> <button type="button" id="cloudFeed">Actualiser le groupe</button></div>' +
-      (member && localNotes.length ? '<section class="cloud-subsection"><h4>Publier depuis mon carnet</h4><label>Observation à partager<select id="cloudShareChoice">' +
-        localNotes.map((note, i) => '<option value="' + i + '">' + esc(note.species + ' · ' + note.date + (note.sector ? ' · ' + note.sector : '')) + '</option>').join('') +
-        '</select></label><label><input id="cloudShareComment" type="checkbox" style="width:auto"> Inclure le commentaire du carnet</label>' +
-        '<label><input id="cloudSharePlace" type="checkbox" style="width:auto"> Inclure le nom du lieu</label>' +
-        '<button id="cloudShare">Partager avec le groupe</button></section>' : member ? '<p>Enregistre une observation avec une espèce et une date pour la partager.</p>' : '') +
-      (membersFeed.length ? '<div class="cloud-subsection"><h4>Publications récentes</h4><ul class="cloud-feed">' + membersFeed.map(entry => '<li>' + esc([entry.species, entry.observed_on, entry.sector].filter(Boolean).join(' · ')) +
-        (entry.owner === session.user.id ? ' <button data-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') + '</li>').join('') + '</ul></div>' : '') + '</article>' +
+      '<p class="muted">Consulte les membres et les publications, ou partage une observation de ton carnet.</p>' +
+      '<button type="button" onclick="go(\'Observations partagées\')">Ouvrir le groupe privé</button></article>' +
       (canInvite ? '<article class="cloud-section" aria-labelledby="cloudInviteTitle"><h3 id="cloudInviteTitle">Inviter un membre</h3><form id="cloudInviteForm">' +
         '<label>Adresse e-mail de la personne<input name="email" type="email" required maxlength="254"></label>' +
         '<button type="submit">Générer une invitation</button></form>' +
@@ -483,7 +477,7 @@
     click('cloudLogout', () => {
       if (busy) return;
       sessionStorage.removeItem(sessionKey);
-      session = null; conflict = null; generatedInvite = ''; member = false; membersFeed = []; authorProfiles = []; sharedFeed = []; sharedLoaded = false; sharedNotice = ''; expandedAuthors.clear(); notice = ''; photoConflict = null; photoNotice = '';
+      session = null; conflict = null; generatedInvite = ''; member = false; groupMembers = []; sharedFeed = []; sharedLoaded = false; sharedNotice = ''; expandedAuthors.clear(); notice = ''; photoConflict = null; photoNotice = '';
       draw();
     });
     const resolution = view.querySelector('#cloudResolveItems');
@@ -524,49 +518,26 @@
         field.select();
       }
     });
-    click('cloudFeed', () => run(loadFeed, 'Le groupe est inaccessible pour le moment.'));
-    click('cloudShare', () => {
-      if (busy) return;
-      const note = localNotes[Number(view.querySelector('#cloudShareChoice').value)];
-      if (!note) return;
-      const comment = view.querySelector('#cloudShareComment').checked ? note.comment : '';
-      const place = view.querySelector('#cloudSharePlace').checked ? note.place : '';
-      if (comment.length > 10000 || place.length > 300) {
-        alert('Le commentaire ou le nom du lieu est trop long pour être partagé.');
-        return;
-      }
-      const preview = [note.species, note.date, note.sector, place, comment].filter(Boolean).join('\n');
-      if (!confirm('Publier dans le groupe privé ?\n\n' + preview)) return;
-      run(async () => {
-        const result = await api('pilot_observations?on_conflict=owner,source_log_id&select=id', { method: 'POST', body: {
-          id: crypto.randomUUID(), source_log_id: note.sourceId(), species: note.species, observed_on: note.date, sector: note.sector,
-          observed_species:note.observed, photographed_species:note.photographed, shared_comment:comment, shared_place:place
-        }, prefer: 'resolution=ignore-duplicates,return=representation' });
-        notice = result.length ? 'Observation partagée.' : 'Cette observation est déjà partagée.';
-        try { await loadFeed(); } catch { /* The publication result is already known. */ }
-      }, 'Le partage n’a pas pu être confirmé. Actualise le groupe avant de réessayer.');
-    });
-    view.querySelectorAll('[data-withdraw]').forEach(button => button.onclick = () => run(async () => {
-      await api('pilot_observations?id=eq.' + encodeURIComponent(button.dataset.withdraw), { method: 'DELETE' });
-      await loadFeed();
-    }, 'Le retrait n’a pas pu être confirmé. Actualise le groupe avant de réessayer.'));
   }
   async function loadShared() {
     member = (await api('pilot_members?select=member')).length > 0;
     const entries = [];
     if (member) {
-      authorProfiles = await api('pilot_author_profiles?select=owner,display_name');
+      groupMembers = (await api('rpc/pilot_group_directory')).map((person, index) => ({
+        ...person,
+        label: person.display_name || 'Membre sans pseudo ' + (index + 1)
+      }));
       for (let offset = 0;; offset += 100) {
-        const batch = await api('pilot_observations?select=id,owner,species,observed_on,sector,observed_species,photographed_species,shared_comment,shared_place&order=observed_on.desc,created_at.desc,id.desc&limit=100&offset=' + offset);
+        const batch = await api('pilot_observations?select=id,owner,species,observed_on,sector,observed_species,photographed_species,shared_comment,shared_place,recipient_ids&order=observed_on.desc,created_at.desc,id.desc&limit=100&offset=' + offset);
         entries.push(...batch);
         if (batch.length < 100) break;
       }
-    } else authorProfiles = [];
+    } else groupMembers = [];
     sharedFeed = entries;
     sharedLoaded = true;
   }
-  function groupedAuthors(feed, profiles, ownId) {
-    const names = new Map(profiles.map(profile => [profile.owner, profile.display_name]));
+  function groupedAuthors(feed, members, ownId) {
+    const names = new Map(members.map(person => [person.member_id, person.label]));
     const groups = new Map();
     for (const entry of feed) {
       if (!groups.has(entry.owner)) groups.set(entry.owner, []);
@@ -584,23 +555,83 @@
       view.innerHTML = '<p>Connecte-toi pour consulter les observations de ton groupe privé.</p><button onclick="go(\'Compte\')">Compte et synchronisation</button>';
       return;
     }
-    const displayName = authorProfiles.find(profile => profile.owner === session.user.id)?.display_name || '';
-    const status = '<p role="status">' + esc(sharedNotice) + '</p>';
-    const groups = member && sharedLoaded ? groupedAuthors(sharedFeed, authorProfiles, session.user.id) : [];
-    view.innerHTML = '<button type="button" id="sharedRefresh">Actualiser</button> ' +
-      '<button type="button" onclick="go(\'Compte\')">Partager une observation</button>' + status +
-      (member && sharedLoaded ? '<form id="sharedAuthorForm"><label>Mon nom dans le groupe<input name="displayName" required maxlength="60" value="' +
-        esc(displayName) + '" placeholder="Prénom ou pseudonyme"></label><button>Enregistrer mon nom</button></form>' +
-        (groups.length ? '<h3>Publications par auteur</h3>' + groups.map(({owner,entries,label}) =>
+    const displayName = groupMembers.find(person => person.member_id === session.user.id)?.display_name || '';
+    const status = '<p role="status"' + (sharedNotice ? '' : ' hidden') + '>' + esc(sharedNotice) + '</p>';
+    const groups = member && sharedLoaded ? groupedAuthors(sharedFeed, groupMembers, session.user.id) : [];
+    const notes = local().shares();
+    const recipients = groupMembers.filter(person => person.member_id !== session.user.id);
+    view.innerHTML = '<div class="cloud-layout"><article class="cloud-section"><h3>Groupe privé</h3>' +
+      '<div class="cloud-actions"><button type="button" id="sharedRefresh">Actualiser</button>' +
+      '<button type="button" onclick="go(\'Compte\')">Compte et invitations</button></div>' + status + '</article>' +
+      (member && sharedLoaded ? '<article class="cloud-section"><h3>Membres (' + groupMembers.length + ')</h3>' +
+        '<ul class="cloud-feed">' + groupMembers.map(person => '<li><strong>' + esc(person.label) + '</strong>' +
+          (person.member_id === session.user.id ? ' (moi)' : '') +
+          (person.joined_at ? ' · Depuis le ' + esc(new Date(person.joined_at).toLocaleDateString('fr-FR')) : '') + '</li>').join('') + '</ul>' +
+        '<div class="cloud-subsection"><form id="sharedAuthorForm"><label>Mon nom dans le groupe<input name="displayName" required maxlength="60" value="' +
+        esc(displayName) + '" placeholder="Prénom ou pseudonyme"></label><button>Enregistrer mon nom</button></form></div></article>' +
+        '<article class="cloud-section"><h3>Partager une observation</h3>' +
+        (notes.length ? '<form id="groupShareForm"><label>Observation du carnet<select name="observation">' +
+          notes.map((note, i) => '<option value="' + i + '">' + esc([note.species, note.date, note.sector].filter(Boolean).join(' · ')) + '</option>').join('') +
+          '</select></label><label>Destinataires<select name="audience" required><option value="">Choisir les destinataires</option>' +
+          '<option value="all">Tout le groupe</option>' +
+          (recipients.length ? '<option value="selected">Certains membres</option>' : '') + '</select></label>' +
+          '<fieldset id="groupRecipients" hidden disabled><legend>Membres destinataires</legend>' +
+          recipients.map(person => '<label><input type="checkbox" name="recipient" style="width:auto" value="' +
+            esc(person.member_id) + '"> ' + esc(person.label) + '</label>').join('') + '</fieldset>' +
+          '<label><input name="comment" type="checkbox" style="width:auto"> Inclure le commentaire du carnet</label>' +
+          '<label><input name="place" type="checkbox" style="width:auto"> Inclure le nom du lieu</label>' +
+          '<button type="submit">Partager</button></form>' : '<p>Enregistre une observation dans ton carnet pour la partager.</p>') +
+        '</article><article class="cloud-section"><h3>Observations partagées</h3>' +
+        (groups.length ? groups.map(({owner,entries,label}) =>
           '<details class="carnet-group"' + (expandedAuthors.has(owner) ? ' open' : '') + '><summary>' +
           esc(label) + (owner === session.user.id && label !== 'Moi' ? ' (moi)' : '') +
           ' <small>(' + entries.length + (entries.length === 1 ? ' publication' : ' publications') + ')</small></summary><ul>' +
           entries.map(entry => '<li><button type="button" class="result" data-shared-entry="' + esc(entry.id) + '">' +
             esc([entry.species,entry.observed_on,entry.sector].filter(Boolean).join(' · ')) + '</button>' +
+            '<small> ' + (entry.recipient_ids ? 'Partage ciblé' : 'Tout le groupe') + '</small>' +
             (entry.owner === session.user.id ? ' <button type="button" data-shared-withdraw="' + esc(entry.id) + '">Retirer du groupe</button>' : '') +
-            '</li>').join('') + '</ul></details>').join('') : '<p>Aucune observation partagée dans le groupe.</p>') :
-        sharedLoaded ? '<p>Cette page est réservée aux membres du groupe privé.</p>' : '');
+            '</li>').join('') + '</ul></details>').join('') : '<p>Aucune observation partagée dans le groupe.</p>') + '</article>' :
+        sharedLoaded ? '<p>Cette page est réservée aux membres du groupe privé.</p>' : '') + '</div>';
     view.querySelector('#sharedRefresh').onclick = refreshShared;
+    const shareForm = view.querySelector('#groupShareForm');
+    if (shareForm) {
+      const audience = shareForm.elements.audience;
+      const picker = shareForm.querySelector('#groupRecipients');
+      audience.onchange = () => { picker.hidden = picker.disabled = audience.value !== 'selected'; };
+      shareForm.onsubmit = event => {
+        event.preventDefault();
+        if (busy) return;
+        const fields = new FormData(shareForm);
+        const note = notes[Number(fields.get('observation'))];
+        if (!note || !['all', 'selected'].includes(audience.value)) return;
+        const selected = audience.value === 'selected' ? fields.getAll('recipient') : null;
+        if (selected && !selected.length) { alert('Choisis au moins un membre.'); return; }
+        const comment = fields.has('comment') ? note.comment : '';
+        const place = fields.has('place') ? note.place : '';
+        if (comment.length > 10000 || place.length > 300) {
+          alert('Le commentaire ou le nom du lieu est trop long pour être partagé.');
+          return;
+        }
+        const destination = selected
+          ? recipients.filter(person => selected.includes(person.member_id)).map(person => person.label).join(', ')
+          : 'Tout le groupe';
+        const preview = [note.species, note.date, note.sector, place, comment].filter(Boolean).join('\n');
+        if (!confirm(destination + '\n\n' + preview)) return;
+        runShared(async () => {
+          const result = await api('pilot_observations?on_conflict=owner,source_log_id&select=id', {
+            method: 'POST',
+            body: {
+              id: crypto.randomUUID(), source_log_id: note.sourceId(), species: note.species, observed_on: note.date,
+              sector: note.sector, observed_species: note.observed, photographed_species: note.photographed,
+              shared_comment: comment, shared_place: place, recipient_ids: selected
+            },
+            prefer: 'resolution=ignore-duplicates,return=representation'
+          });
+          sharedNotice = result.length ? 'Observation partagée.' : 'Cette observation est déjà partagée. Retire le partage existant pour modifier ses destinataires.';
+          try { await loadShared(); } catch { sharedNotice += ' Actualise le groupe pour afficher la liste à jour.'; }
+        });
+      };
+    }
     const profileForm = view.querySelector('#sharedAuthorForm');
     if (profileForm) profileForm.onsubmit = event => {
       event.preventDefault();
