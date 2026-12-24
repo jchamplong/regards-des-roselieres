@@ -6,6 +6,7 @@
 <link rel="stylesheet" href="./vendor/leaflet.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#17342d;font:16px/1.5 system-ui,sans-serif}header{background:#173c34;color:#fff;padding:2.5rem 1rem}header div,main{max-width:54rem;margin:auto}h1,h2,h3,p{margin:0 0 .6rem}h1{font:clamp(2.5rem,7vw,4.2rem)/1 Georgia,serif}header p{color:#d5e8dc}main{padding:1rem}section{background:white;border:1px solid #d5dfd6;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin-bottom:1rem}label{display:block;font-weight:650}input,select,button,textarea{font:inherit;color:inherit}input[type=date],select,button,textarea{border:1px solid #aebfb4;background:white;border-radius:.6rem;padding:.55rem .65rem}button{cursor:pointer;text-align:left}button[aria-pressed=true]{outline:2px solid #173c34;outline-offset:2px}small{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}.times div{padding:.5rem;background:#edf3ee;border-radius:.5rem}.blue{background:#e2ecff}.gold{background:#fce7b6}output{font-weight:bold;font-variant-numeric:tabular-nums}.track{height:1.35rem;display:flex;position:relative;border-radius:.25rem;overflow:hidden;background:#dce9de}.track i{height:100%;flex:1}.track span{position:absolute;height:100%;width:3px;background:#102e27}.ticks{display:flex;justify-content:space-between;font-size:.8rem}input[type=range]{width:100%;accent-color:#205b49;margin:.6rem 0}.cards{list-style:none;padding:0;margin:0}.cards li{padding:.35rem 0}.cards button{width:100%}.cards button[aria-pressed=true]{background:#e5f1e8}#map{height:clamp(20rem,56vw,29rem);background:#dce7dc;border-radius:.7rem;margin:.75rem 0}.legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.5rem 0}.legend span::before{content:'';display:inline-block;width:1em;height:.6em;margin-right:.4em;border-radius:.2em;background:var(--swatch)}.map-pin{display:grid;place-items:center;background:#fff;color:#123e34;font-weight:bold;border:2px solid #185143;border-radius:50%;box-shadow:0 1px 5px #0005}.map-pin.selected{background:#185143;color:white;border-color:white}.map-pin.suggested{background:#ffcf56;color:#3b2504;border:2px solid #553600;box-shadow:0 0 0 3px white,0 0 0 6px #a66500;z-index:1000!important}.map-pin.suggested.selected{border-style:double;border-width:4px}#recommendation{margin:.65rem 0 0}#showSuggestion{margin-top:.35rem;background:#fff0c5;border-color:#946317;font-weight:650}.map-sun{font-size:22px;color:#693f00;text-shadow:0 0 3px white;text-align:center;line-height:24px}textarea{width:100%;min-height:5rem}a{color:#205b49}summary{cursor:pointer;font-weight:650}
+.sun-chart{margin:.85rem 0 .4rem}.sun-chart svg{display:block;width:100%;height:auto;background:#edf3f7;border-radius:.65rem}.sun-chart figcaption{margin-bottom:.35rem;font-weight:650}.sun-chart text{font:13px system-ui,sans-serif;fill:#375049}.sun-chart .horizon{stroke:#6f8581;stroke-dasharray:4 4}.sun-chart .path{fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.times button small{color:#375049}.times button{border-left:4px solid #ad6c16}.times button.twilight{border-left-color:#41689e}
 </style>
 <header><div><p>Regards des roselières · Fiche pilote photo</p><h1 id="siteName">Bout du Lac</h1><p id="siteSubtitle">Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
 <main>
@@ -14,6 +15,25 @@
 <select id="site"><option value="bout-du-lac">Bout du Lac</option><option value="leche">Étang de la Lèche</option><option value="bas-lac">Réserve du Bas-Lac — La Tène</option></select></div>
 <h2>Choisir sa lumière</h2>
 <label for="date">Date de la sortie</label><input id="date" type="date" min="1900-01-01" max="2100-12-31">
+<figure class="sun-chart">
+<figcaption>Trajectoire du soleil</figcaption>
+<svg viewBox="0 0 360 202" role="img" aria-labelledby="solarChartTitle">
+  <title id="solarChartTitle">Hauteur du soleil au fil de la journée</title>
+  <defs><clipPath id="daylightClip"><rect x="0" y="0" width="360" height="148"/></clipPath></defs>
+  <path class="horizon" d="M 22 148 H 338"/>
+  <text x="25" y="142">Horizon</text>
+  <path id="nightArc" class="path" stroke="#71819c" stroke-dasharray="4 4"/>
+  <path id="dayArc" class="path" stroke="#a86111" clip-path="url(#daylightClip)"/>
+  <g id="solarEvents"></g>
+  <g id="chartSun" aria-hidden="true">
+    <circle r="8" fill="#ffce59" stroke="#683e03" stroke-width="1.5"/>
+    <path d="M0 -12v-3 M0 12v3 M-12 0h-3 M12 0h3" stroke="#683e03" stroke-width="1.5"/>
+  </g>
+  <text x="22" y="195" text-anchor="middle">0 h</text><text x="101" y="195" text-anchor="middle">6 h</text>
+  <text x="180" y="195" text-anchor="middle">12 h</text><text x="259" y="195" text-anchor="middle">18 h</text>
+  <text x="338" y="195" text-anchor="middle">24 h</text>
+</svg>
+</figure>
 <div class="grid times" id="times"></div>
 <div class="grid" id="windows"></div>
 <label for="minute">Heure à examiner · <output id="clock" for="minute"></output></label>
@@ -994,6 +1014,7 @@ function drawMap(position, suggested = -1) {
 function refresh() {
   const selected = Number(minute.value);
   const position = samples[selected];
+  drawSolarPosition(selected,position);
   byId('clock').value = time(selected);
   buttons.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.start) <= selected && selected <= Number(button.dataset.end)));
   if (!position) {
@@ -1047,6 +1068,65 @@ function matchingWindows(axis){
   }
   return intervals.join(' / ') || 'aucun (soleil au-dessus de l’horizon)';
 }
+function chartPosition(minute, altitude){
+  return [22+316*minute/1440,148-altitude*(altitude>=0?1.48:.29)];
+}
+function drawSolarPosition(selected, position){
+  const sun=byId('chartSun');
+  sun.style.display=position?'':'none';
+  if(!position)return;
+  const [x,y]=chartPosition(selected,position.altitude);
+  sun.setAttribute('transform','translate('+x+' '+y+')');
+  sun.setAttribute('opacity',position.altitude<0?'.65':'1');
+}
+function drawSolarChart(events){
+  let path='', connected=false;
+  for(let m=0;m<1440;m+=4){
+    const sample=samples[m];
+    if(!sample){connected=false;continue;}
+    const [x,y]=chartPosition(m,sample.altitude);
+    path+=(connected?' L ':' M ')+x.toFixed(2)+' '+y.toFixed(2);
+    connected=true;
+  }
+  byId('nightArc').setAttribute('d',path);
+  byId('dayArc').setAttribute('d',path);
+  const eventDots=[];
+  const controls=[];
+  for(const [label,m,twilight] of events){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className=twilight?'twilight':'';
+    button.disabled=m<0;
+    const caption=document.createElement('small');
+    caption.textContent=label;
+    const value=document.createElement('strong');
+    value.textContent=m<0?'—':time(m);
+    button.append(caption,value);
+    controls.push(button);
+    if(m<0)continue;
+    button.onclick=()=>{minute.value=Math.min(m,1439);refresh();};
+    const sample=samples[Math.min(m,1439)]||samples[m-1];
+    if(!sample)continue;
+    const [x,y]=chartPosition(m,sample.altitude);
+    const dot=document.createElementNS('http://www.w3.org/2000/svg',twilight?'rect':'circle');
+    if(twilight){
+      dot.setAttribute('x',x-3.5);dot.setAttribute('y',y-3.5);
+      dot.setAttribute('width',7);dot.setAttribute('height',7);
+      dot.setAttribute('transform','rotate(45 '+x+' '+y+')');
+    }else{
+      dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',4.5);
+    }
+    dot.setAttribute('fill',twilight?'#41689e':'#ad6c16');
+    dot.setAttribute('stroke','white');
+    dot.setAttribute('stroke-width','1.2');
+    const title=document.createElementNS('http://www.w3.org/2000/svg','title');
+    title.textContent=label+' · '+time(m);
+    dot.append(title);
+    eventDots.push(dot);
+  }
+  byId('solarEvents').replaceChildren(...eventDots);
+  byId('times').replaceChildren(...controls);
+}
 function drawDay() {
   if (!date.value || !date.validity.valid) return;
   samples = daylight(date.value);
@@ -1055,10 +1135,17 @@ function drawDay() {
     const evening = samples.findLastIndex(value => value && value.altitude >= level);
     return morning<0 ? ['—','—'] : [time(morning),time(evening + 1)];
   };
-  const [dawn,dusk] = threshold(-6);
-  const [rise,set] = threshold(-.833);
+  const eventPair=altitude=>{
+    const from=samples.findIndex(value=>value&&value.altitude>=altitude);
+    return from<0 ? [-1,-1] : [from,samples.findLastIndex(value=>value&&value.altitude>=altitude)+1];
+  };
+  const [dawn,dusk]=eventPair(-6);
+  const [rise,set]=eventPair(-.833);
+  drawSolarChart([
+    ['Début de l’aube',dawn,true],['Lever du soleil',rise,false],
+    ['Coucher du soleil',set,false],['Fin du crépuscule',dusk,true]
+  ]);
   if(stockholm){const peak=Math.max(...samples.map(v=>v?.altitude??-90));const [from,to]=threshold(Math.max(0,peak*.65));const advice=byId('stockDayAdvice');advice.hidden=false;advice.textContent='Plage lumineuse (soleil relativement haut, ciel dégagé) : '+from+' – '+to+'. Pour une lumière douce, choisir plutôt une heure dorée.';}
-  byId('times').innerHTML = [['Début de l’aube',dawn],['Lever du soleil',rise],['Coucher du soleil',set],['Fin du crépuscule',dusk]].map(([label,value]) => '<div><small>' + label + '</small><strong>' + value + '</strong></div>').join('');
   const windows = byId('windows');
   windows.replaceChildren();
   buttons = [];
