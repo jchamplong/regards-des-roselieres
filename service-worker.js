@@ -1,4 +1,10 @@
-const CACHE='roselieres-v2.8.0-alpha.6.48-plumages';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.49-plumages-canards';const FILES=[
+  './canard-colvert-femelle.webp',
+  './canard-chipeau-femelle.webp',
+  './canard-souchet-femelle.webp',
+  './sarcelle-d-hiver-femelle.webp',
+  './fuligule-morillon-femelle.webp',
+  './fuligule-milouin-femelle.webp',
   './garrot-a-oeil-d-or-femelle.webp',
   './garrot-a-oeil-d-or.webp',
   './photo-sites.js',

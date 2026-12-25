@@ -269,3 +269,7 @@ La fiche du Garrot à œil d’or présente un mâle nuptial en WebP transparent
 ### Comparaison des plumages mâle et femelle
 
 Premier comparatif sur la fiche du Garrot à œil d’or, avec vues Mâle, Femelle et Comparer, repères cliquables et illustrations hors connexion. Le format est destiné aux espèces dont les différences aident à l’identification sur le terrain. Les nouvelles planches passent par la validation habituelle avant publication.
+
+### Comparatifs de plumage des canards
+
+Ajout des femelles du Colvert, du Chipeau, du Souchet, de la Sarcelle d’hiver, du Fuligule morillon et du Fuligule milouin, avec repères cliquables et mise en cache hors connexion.
