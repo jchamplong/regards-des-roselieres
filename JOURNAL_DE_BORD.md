@@ -265,3 +265,7 @@ Douze WebP individuels détourés à partir des planches corrigées. Les fiches 
 ### Illustration du Garrot à œil d’or — 25 décembre 2026
 
 La fiche du Garrot à œil d’or présente un mâle nuptial en WebP transparent, avec quatre repères d’identification cliquables. L’image est incluse dans le cache hors connexion.
+
+### Comparaison des plumages mâle et femelle
+
+Premier comparatif sur la fiche du Garrot à œil d’or, avec vues Mâle, Femelle et Comparer, repères cliquables et illustrations hors connexion. Le format est destiné aux espèces dont les différences aident à l’identification sur le terrain. Les nouvelles planches passent par la validation habituelle avant publication.
