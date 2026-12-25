@@ -722,7 +722,7 @@ function renderHelp(view){
       <details open>
         <summary>Explorer les espèces et les lieux</summary>
         <p>Dans <b>Espèces</b>, recherche un oiseau par son nom ou filtre par milieu. Ouvre sa fiche pour retrouver ses critères d’identification et son calendrier indicatif.</p>
-        <p>Dans <b>Carte</b>, filtre les lieux puis touche un repère pour voir les accès et les points d’observation disponibles. Les espèces signalées comme documentées proviennent des sources du lieu. Tes propres observations apparaissent dans une rubrique dédiée.</p>
+        <p>Dans <b>Carte</b>, filtre les lieux puis touche un repère. <b>Voir la fiche</b> ouvre les accès et les points d’observation. <b>Y aller</b> vise un parking géolocalisé s’il est renseigné, sinon le repère du lieu. <b>Préparer une sortie ici</b> reprend le lieu dans une nouvelle sortie. Les espèces signalées comme documentées proviennent des sources du lieu. Tes propres observations apparaissent dans une rubrique dédiée.</p>
         <button type="button" onclick="go('Espèces')">Ouvrir les espèces</button>
         <button type="button" onclick="go('Carte')">Ouvrir la carte</button>
       </details>
@@ -730,12 +730,12 @@ function renderHelp(view){
       <details>
         <summary>Préparer la lumière et le cadrage d’une photo</summary>
         <ol>
-          <li>Dans <b>Carte</b>, ouvre la fiche du lieu, puis déplie <b>Photos, conseils et outils de préparation</b>. Touche <b>Lumière et cadrages photo · pilote</b> quand le bouton est disponible.</li>
+          <li>Dans <b>Carte</b>, ouvre la fiche du lieu, puis déplie <b>Photos, conseils et outils de préparation</b>. Touche <b>Lumière et cadrages photo</b>. L’outil est disponible pour les lieux géolocalisés, y compris les lieux personnels et ceux des packs.</li>
           <li>Choisis la date de la sortie et déplace le curseur d’heure. Tu peux aussi toucher un créneau d’<b>heure bleue</b> ou d’<b>heure dorée</b> pour examiner le début de la plage (ou le premier instant de soleil au-dessus de l’horizon pour l’heure dorée du matin). Les horaires sont calculés en heure locale, pour un horizon dégagé.</li>
           <li>Dans <b>Lumière recherchée</b>, choisis <b>Soleil derrière moi</b>, <b>Lumière de côté</b> ou <b>Contre-jour</b>. L’outil compare cette intention aux cadrages des points de vue à l’heure choisie. Le repère cerclé d’or indique le point conseillé lorsque l’outil trouve un cadrage proche.</li>
           <li>Touche un repère sur la carte ou choisis un <b>Point de vue</b>. Le cadrage indicatif est en vert et la direction du soleil en jaune. Tu peux ajuster la direction du cadrage et ajouter des notes photo pour ce point de vue. Les notes sont enregistrées sur l’appareil.</li>
         </ol>
-        <p>Le pilote est disponible au <b>Bout du lac d’Annecy</b>, à l’<b>Étang de la Lèche</b> et à la <b>Réserve du Bas-Lac — La Tène</b> dans le pack Neuchâtel et aux <b>15 lieux du pack Stockholm</b>. Pour ces derniers, les secteurs dont le point précis ou l’axe reste inconnu peuvent être positionnés sur la carte et renseignés sur place. Les créneaux calculés dépendent de la lumière recherchée. Dans la même rubrique de la fiche du lieu, tu peux aussi consulter les conseils photo disponibles et ajouter ta propre photo du site.</p>
+        <p>Dans <b>Réglages du cadrage</b>, tu peux ajouter un emplacement photo ou modifier explicitement sa position. Les points photo géolocalisés apparaissent aussi dans <b>Carte et points secondaires</b> sur la fiche du lieu.</p>
         <details>
           <summary>Voir l’outil en action au Bout du lac</summary>
           <iframe title="Exemple interactif de lumière et cadrages photo au Bout du lac"
@@ -748,20 +748,29 @@ function renderHelp(view){
         <summary>Préparer et suivre une sortie</summary>
         <ol>
           <li>Depuis l’accueil, touche <b>Préparer une sortie</b>. Choisis un lieu, une date et, si tu le souhaites, des objectifs photo.</li>
-          <li>Enregistre la sortie. Le jour venu, retrouve-la dans <b>Mes sorties</b> et touche <b>Démarrer</b>.</li>
-          <li>Ajoute tes observations depuis la sortie pour les y rattacher, puis renseigne le bilan et touche <b>Terminer</b>.</li>
+          <li>Enregistre la sortie. Le jour venu, retrouve-la dans <b>Mes sorties</b> et touche <b>Démarrer la sortie</b>.</li>
+          <li>Depuis une sortie enregistrée, touche <b>Ajouter une observation</b>. La note reprend la sortie, le lieu, le territoire et la date du jour. Après l’enregistrement, tu retrouves la note dans <b>Observations de la sortie</b>. En fin de sortie, renseigne le bilan et touche <b>Terminer la sortie</b>.</li>
         </ol>
         <button type="button" onclick="go('Mes sorties')">Ouvrir mes sorties</button>
       </details>
       <details>
         <summary>Noter une observation dans le carnet</summary>
-        <p>Touche <b>Noter une observation</b> depuis l’accueil. Vérifie la date et le lieu, puis choisis les espèces dans les listes <b>photographiées</b> et <b>observées sans photo</b>. Ajoute tes notes et enregistre.</p>
+        <ol>
+          <li>Dans <b>Carnet</b>, touche <b>Nouvelle note</b>. Si tu sélectionnes une <b>Sortie associée</b>, son lieu remplit le champ vide. Si un lieu est déjà saisi, tu peux le conserver ou toucher <b>Utiliser le lieu de la sortie</b>.</li>
+          <li>Dans <b>Espèces photographiées</b> ou <b>Espèces observées sans photo</b>, ouvre <b>Choisir une espèce</b>. Tu peux chercher par nom français ou scientifique. Quand le lieu correspond à une fiche, la <b>Liste d’espèces</b> propose aussi <b>Présence documentée</b> pour les espèces signalées dans les sources du lieu et <b>Habitat favorable</b> pour les espèces dont le milieu correspond. <b>Toutes les espèces</b> donne accès au catalogue complet.</li>
+          <li>Ajoute tes notes de terrain, puis touche <b>Enregistrer</b>.</li>
+        </ol>
         <p>Dans <b>Mon carnet</b>, utilise la recherche ou les filtres pour retrouver tes notes. Lorsqu’une note est associée à un lieu, les fiches du lieu et des espèces du catalogue présentent tes observations personnelles.</p>
         <button type="button" onclick="go('Carnet')">Ouvrir mon carnet</button>
       </details>
       <details>
         <summary>Identifier un oiseau sur une photo</summary>
-        <p>Dans <b>Identifier sur photo</b>, choisis une image et consulte les espèces proposées. Compare le meilleur résultat à la fiche de l’oiseau avant de l’ajouter au carnet. La reconnaissance couvre les espèces du modèle et le score sert d’indication.</p>
+        <ol>
+          <li>Dans une note, touche <b>Identifier un oiseau sur photo</b>, puis <b>Charger le modèle</b>. Le premier chargement nécessite une connexion et environ 105 Mo.</li>
+          <li>Touche <b>Choisir une image</b> pour utiliser une photo existante ou <b>Prendre une photo</b> sur un téléphone ou une tablette compatible. Recadre l’oiseau puis touche <b>Analyser la photo</b>. L’analyse se fait sur ton appareil.</li>
+          <li>Compare les suggestions à l’aide de <b>Comparer la fiche</b>. L’écart entre les scores indique à quel point le modèle hésite. Touche <b>Ajouter à la note</b> pour retenir une espèce dans <b>Espèces photographiées</b> et reprendre ta saisie.</li>
+        </ol>
+        <p>Depuis l’accueil, tu peux aussi ouvrir <b>Identifier sur photo</b> et créer une note à partir d’une suggestion avec <b>Noter cette espèce</b>.</p>
         <button type="button" onclick="location.href='./reconnaissance-photo.html'">Ouvrir l’identification sur photo</button>
       </details>
       <details>
