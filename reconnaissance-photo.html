@@ -17,11 +17,12 @@ li{margin:1rem 0}a{color:#245640}.status{min-height:1.5rem}.actions{display:flex
 #candidates>li.leading-suggestion{background:#e4ecdf;border:2px solid #3c674e}
 .suggestion-label{display:block;color:#244333;font-size:.85rem;font-weight:650;margin-bottom:.3rem}
 </style></head>
-<body><header><a href="./index.html">← Regards des roselières</a><h1>Identifier un oiseau sur photo</h1></header>
+<body><header><a id="backHome" href="./index.html">← Regards des roselières</a><h1>Identifier un oiseau sur photo</h1></header>
 <main>
 <p>Prototype pour <span id="coverageCount"></span> espèces du catalogue. La photo est analysée sur cet appareil.</p>
 <article><h2>Préparer le modèle</h2><p>Le premier chargement nécessite une connexion et environ 105 Mo. Privilégie le Wi-Fi.</p><button id="prepare">Charger le modèle</button><progress id="activity" aria-label="Traitement en cours" hidden></progress><p id="status" role="status" class="status"></p></article>
-<section id="photoSection" hidden><h2>Choisir une photo</h2><label>Photo de l’oiseau <input id="photo" type="file" accept="image/*"></label>
+<section id="photoSection" hidden><h2>Choisir une photo</h2><label>Choisir une image <input id="photo" type="file" accept="image/*"></label>
+<label id="cameraChoice" hidden>Prendre une photo <input id="cameraPhoto" type="file" accept="image/*" capture="environment"></label>
 <div id="crop" hidden><canvas id="preview" width="224" height="224" aria-label="Aperçu du recadrage"></canvas>
 <label>Zoom <input id="zoom" type="range" min="1" max="4" step="0.05" value="1"></label>
 <label>Position horizontale <input id="horizontal" type="range" min="0" max="100" value="50"></label>
@@ -190,6 +191,11 @@ const sources = {
 const runtime = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/';
 const cacheName = 'rdroiseaux-bioclip-v1';
 const controls = Object.fromEntries([...document.querySelectorAll('[id]')].map(element => [element.id,element]));
+const selectPhotoSpecies = window.frameElement?.selectPhotoSpecies;
+if (selectPhotoSpecies) controls.backHome.hidden = true;
+const mobile = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+controls.cameraChoice.hidden = !mobile;
 let classifier, image, objectUrl, photoRequest = 0;
 const canvas = controls.preview;
 const context = canvas.getContext('2d',{willReadFrequently:true});
@@ -314,7 +320,16 @@ function showResults(ranked) {
       const link = document.createElement('a');
       link.textContent = text;
       link.href = './index.html?' + new URLSearchParams({photoSpecies:scientific,photoAction:mode});
-      links.append(link);
+      if (selectPhotoSpecies && mode === 'observation') {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Ajouter à la note';
+        button.onclick = () => selectPhotoSpecies(scientific);
+        links.append(button);
+      } else {
+        if (selectPhotoSpecies) { link.target = '_blank'; link.rel = 'noopener'; }
+        links.append(link);
+      }
     }
     item.append(title,links);
     controls.candidates.append(item);
@@ -324,7 +339,7 @@ function showResults(ranked) {
 function busy(active) {
   controls.activity.hidden = !active;
   controls.prepare.disabled = active || Boolean(classifier);
-  controls.photo.disabled = active;
+  controls.photo.disabled = controls.cameraPhoto.disabled = active;
   controls.analyse.disabled = active;
   for (const input of [controls.zoom,controls.horizontal,controls.vertical]) input.disabled = active;
 }
@@ -340,12 +355,12 @@ controls.prepare.onclick = async () => {
     controls.status.textContent = 'Chargement impossible. Vérifie la connexion et réessaie.';
   } finally { busy(false); }
 };
-controls.photo.onchange = async () => {
+async function loadPhoto(event) {
   const request = ++photoRequest;
   controls.crop.hidden = controls.results.hidden = true;
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   image = null;
-  const file = controls.photo.files[0];
+  const file = event.currentTarget.files[0];
   if (!file) return;
   objectUrl = URL.createObjectURL(file);
   const next = new Image();
@@ -362,7 +377,8 @@ controls.photo.onchange = async () => {
   } catch {
     if (request === photoRequest) controls.status.textContent = 'Cette image ne peut pas être ouverte. Essaie un fichier JPEG ou PNG.';
   }
-};
+}
+controls.photo.onchange = controls.cameraPhoto.onchange = loadPhoto;
 for (const input of [controls.zoom,controls.horizontal,controls.vertical]) input.oninput = () => {
   drawCrop();
   controls.results.hidden = true;
