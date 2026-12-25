@@ -1,4 +1,11 @@
-const CACHE='roselieres-v2.8.0-alpha.6.49-plumages-canards';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.50-plumages-canards-2';const FILES=[
+  './nette-rousse-femelle.webp',
+  './harle-bievre-femelle.webp',
+  './eider-a-duvet-femelle.webp',
+  './harelde-boreale-femelle.webp',
+  './tadorne-de-belon-femelle.webp',
+  './canard-siffleur-femelle.webp',
+  './canard-siffleur.webp',
   './canard-colvert-femelle.webp',
   './canard-chipeau-femelle.webp',
   './canard-souchet-femelle.webp',

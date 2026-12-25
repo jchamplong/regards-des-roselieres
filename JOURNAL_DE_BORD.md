@@ -273,3 +273,7 @@ Premier comparatif sur la fiche du Garrot à œil d’or, avec vues Mâle, Femel
 ### Comparatifs de plumage des canards
 
 Ajout des femelles du Colvert, du Chipeau, du Souchet, de la Sarcelle d’hiver, du Fuligule morillon et du Fuligule milouin, avec repères cliquables et mise en cache hors connexion.
+
+### Deuxième série de comparatifs de canards
+
+Ajout des femelles de la Nette rousse, du Harle bièvre, de l’Eider à duvet, de la Harelde boréale et du Tadorne de Belon. Création de la fiche du Canard siffleur avec les deux plumages. Les sept nouveaux WebP et leurs repères sont disponibles hors connexion après mise à jour.
