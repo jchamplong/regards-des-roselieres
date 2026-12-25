@@ -261,3 +261,7 @@ Seize illustrations individuelles WebP avec transparence, repères d’identific
 ### Lots 13 et 14 — Oiseaux des littoraux français — 21 décembre 2026
 
 Douze WebP individuels détourés à partir des planches corrigées. Les fiches disposent de repères d’identification cliquables et les images sont incluses dans le cache hors connexion. Fichiers individuels disponibles dans les archives des lots.
+
+### Illustration du Garrot à œil d’or — 25 décembre 2026
+
+La fiche du Garrot à œil d’or présente un mâle nuptial en WebP transparent, avec quatre repères d’identification cliquables. L’image est incluse dans le cache hors connexion.

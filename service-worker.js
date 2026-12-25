@@ -1,4 +1,5 @@
-const CACHE='roselieres-v2.8.0-alpha.6.46-garrot';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.47-illustration-garrot';const FILES=[
+  './garrot-a-oeil-d-or.webp',
   './photo-sites.js',
   './apercu-photo-bout-du-lac.html?lieu=fiche&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=stockholm-isbladskarret&integre=1',
