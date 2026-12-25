@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.45-aide-observation';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.46-garrot';const FILES=[
   './photo-sites.js',
   './apercu-photo-bout-du-lac.html?lieu=fiche&integre=1',
   './apercu-photo-bout-du-lac.html?lieu=stockholm-isbladskarret&integre=1',
