@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.57-charte-graphique';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.57-charte-navigation';const FILES=[
   './pictogrammes.js',
   './roitelet-huppe-femelle.webp',
   './roitelet-triple-bandeau-femelle.webp',
