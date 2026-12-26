@@ -24,3 +24,5 @@ Le fichier [pictogrammes.js](./pictogrammes.js) rassemble les pictogrammes de l�
 L’appareil photo représente les espèces photographiées. L’œil représente les espèces observées sans photo. Une note mixte affiche les deux. Sur les cartes, l’appareil photo représente un point de prise de vue.
 
 Associer chaque commande à un libellé visible ou accessible. Masquer le SVG aux lecteurs d’écran lorsque le texte ou le conteneur porte déjà ce libellé. Vérifier la lisibilité en thèmes clair et sombre et sur mobile. Les commandes fournies par les cartes tierces suivent leurs propres composants.
+
+Les boutons affichent le pictogramme de leur action avant leur libellé. Une même action garde le même pictogramme dans le Carnet, les sorties, le compte et les outils photo. Pour une entrée qui ouvre une fiche ou un choix dont le titre varie, le chevron indique l’accès au détail. La navigation inférieure garde ses icônes au-dessus des libellés, aux dimensions d’origine.
