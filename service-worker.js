@@ -1,4 +1,5 @@
-const CACHE='roselieres-v2.8.0-alpha.6.56-icones-observations';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.57-charte-graphique';const FILES=[
+  './pictogrammes.js',
   './roitelet-huppe-femelle.webp',
   './roitelet-triple-bandeau-femelle.webp',
   './tichodrome-echelette-femelle.webp',
