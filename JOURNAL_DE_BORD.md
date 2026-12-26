@@ -277,3 +277,7 @@ Ajout des femelles du Colvert, du Chipeau, du Souchet, de la Sarcelle d’hiver,
 ### Deuxième série de comparatifs de canards
 
 Ajout des femelles de la Nette rousse, du Harle bièvre, de l’Eider à duvet, de la Harelde boréale et du Tadorne de Belon. Création de la fiche du Canard siffleur avec les deux plumages. Les sept nouveaux WebP et leurs repères sont disponibles hors connexion après mise à jour.
+
+### Comparatifs de plumage de seize passereaux — 26 décembre 2026
+
+Intégration des deux planches validées de huit femelles, de la Panure à moustaches au Monticole de roche et du Bouvreuil pivoine au Bruant jaune. Les fiches proposent les vues Mâle, Femelle et Comparer, avec repères cliquables et images hors connexion.
