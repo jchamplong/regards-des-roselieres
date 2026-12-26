@@ -293,3 +293,7 @@ Intégration des deux planches validées, de la Gorgebleue à miroir à l’Éto
 ### Huit nouveaux comparatifs de plumage — 26 décembre 2026
 
 Intégration des femelles de la planche 07, avec calotte jaune corrigée pour le Roitelet triple-bandeau. Les portraits dont le sexe ne peut être confirmé sont présentés comme adultes de référence. Les fiches signalent les indices discrets à recouper. Images transparentes mises en cache hors connexion.
+
+### Rougegorge familier : comparaison adulte et juvénile
+
+La fiche compare le plumage adulte à poitrine orange et le plumage juvénile brun moucheté. Les deux vues ont des repères cliquables et sont disponibles hors connexion après mise à jour.

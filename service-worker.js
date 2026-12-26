@@ -1,4 +1,5 @@
-const CACHE='roselieres-v2.8.0-alpha.6.58-boutons-pictogrammes';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.59-rougegorge';const FILES=[
+  './rougegorge-familier-juvenile.webp',
   './pictogrammes.js',
   './roitelet-huppe-femelle.webp',
   './roitelet-triple-bandeau-femelle.webp',
