@@ -1,4 +1,5 @@
-const CACHE='roselieres-v2.8.0-alpha.6.55-observations-sortie';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.58-boutons-pictogrammes';const FILES=[
+  './pictogrammes.js',
   './roitelet-huppe-femelle.webp',
   './roitelet-triple-bandeau-femelle.webp',
   './tichodrome-echelette-femelle.webp',
