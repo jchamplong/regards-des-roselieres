@@ -289,3 +289,7 @@ Ajout des deux planches validées, du Bruant zizi au Martin-pêcheur d’Europe 
 ### Seize nouveaux comparatifs de plumage — 26 décembre 2026
 
 Intégration des deux planches validées, de la Gorgebleue à miroir à l’Étourneau sansonnet et du Combattant varié au Vanneau huppé. Bec de la Barge rousse et huppe du Vanneau retouchés. La forme rousse du Coucou gris et les saisons des illustrations du Lagopède alpin sont indiquées. WebP et repères inclus hors connexion.
+
+### Huit nouveaux comparatifs de plumage — 26 décembre 2026
+
+Intégration des femelles de la planche 07, avec calotte jaune corrigée pour le Roitelet triple-bandeau. Les portraits dont le sexe ne peut être confirmé sont présentés comme adultes de référence. Les fiches signalent les indices discrets à recouper. Images transparentes mises en cache hors connexion.

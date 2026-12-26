@@ -1,4 +1,12 @@
-const CACHE='roselieres-v2.8.0-alpha.6.53-plumages';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.54-plumages';const FILES=[
+  './roitelet-huppe-femelle.webp',
+  './roitelet-triple-bandeau-femelle.webp',
+  './tichodrome-echelette-femelle.webp',
+  './perdrix-grise-femelle.webp',
+  './perdrix-rouge-femelle.webp',
+  './etourneau-unicolore-femelle.webp',
+  './effraie-des-clochers-femelle.webp',
+  './mesange-bleue-femelle.webp',
   './gorgebleue-femelle.webp',
   './remiz-penduline-femelle.webp',
   './coucou-gris-femelle.webp',
