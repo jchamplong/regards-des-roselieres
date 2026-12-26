@@ -285,3 +285,7 @@ Intégration des deux planches validées de huit femelles, de la Panure à moust
 ### Seize nouveaux comparatifs de plumage — 26 décembre 2026
 
 Ajout des deux planches validées, du Bruant zizi au Martin-pêcheur d’Europe et du Pic épeiche au Faisan de Colchide. Les fiches proposent les vues Mâle, Femelle et Comparer, avec repères cliquables et illustrations hors connexion.
+
+### Seize nouveaux comparatifs de plumage — 26 décembre 2026
+
+Intégration des deux planches validées, de la Gorgebleue à miroir à l’Étourneau sansonnet et du Combattant varié au Vanneau huppé. Bec de la Barge rousse et huppe du Vanneau retouchés. La forme rousse du Coucou gris et les saisons des illustrations du Lagopède alpin sont indiquées. WebP et repères inclus hors connexion.
