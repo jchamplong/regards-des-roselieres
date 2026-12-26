@@ -297,3 +297,7 @@ Intégration des femelles de la planche 07, avec calotte jaune corrigée pour le
 ### Rougegorge familier : comparaison adulte et juvénile
 
 La fiche compare le plumage adulte à poitrine orange et le plumage juvénile brun moucheté. Les deux vues ont des repères cliquables et sont disponibles hors connexion après mise à jour.
+
+### Première planche de juvéniles
+
+Les sept portraits restants complètent le Rougegorge. Le Chardonneret conserve ses portraits mâle et femelle et reçoit une troisième vue Juvénile. Repères cliquables et images hors connexion.

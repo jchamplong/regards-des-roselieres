@@ -1,4 +1,11 @@
-const CACHE='roselieres-v2.8.0-alpha.6.59-rougegorge';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.60-juveniles';const FILES=[
+  './goeland-argente-juvenile.webp',
+  './goeland-marin-juvenile.webp',
+  './fou-de-bassan-juvenile.webp',
+  './grand-cormoran-juvenile.webp',
+  './bihoreau-gris-juvenile.webp',
+  './cygne-tubercule-juvenile.webp',
+  './chardonneret-elegant-juvenile.webp',
   './rougegorge-familier-juvenile.webp',
   './pictogrammes.js',
   './roitelet-huppe-femelle.webp',
