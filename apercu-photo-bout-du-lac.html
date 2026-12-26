@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bout du Lac · Préparer une sortie photo</title>
+<script src="./pictogrammes.js"></script>
 <link rel="stylesheet" href="./vendor/leaflet.css">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ed;color:#17342d;font:16px/1.5 system-ui,sans-serif}header{background:#173c34;color:#fff;padding:2.5rem 1rem}header div,main{max-width:54rem;margin:auto}h1,h2,h3,p{margin:0 0 .6rem}h1{font:clamp(2.5rem,7vw,4.2rem)/1 Georgia,serif}header p{color:#d5e8dc}main{padding:1rem}section{background:white;border:1px solid #d5dfd6;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin-bottom:1rem}label{display:block;font-weight:650}input,select,button,textarea{font:inherit;color:inherit}input[type=date],select,button,textarea{border:1px solid #aebfb4;background:white;border-radius:.6rem;padding:.55rem .65rem}button{cursor:pointer;text-align:left}button[aria-pressed=true]{outline:2px solid #173c34;outline-offset:2px}small{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.75rem 0}.times div{padding:.5rem;background:#edf3ee;border-radius:.5rem}.blue{background:#e2ecff}.gold{background:#fce7b6}output{font-weight:bold;font-variant-numeric:tabular-nums}.track{height:1.35rem;display:flex;position:relative;border-radius:.25rem;overflow:hidden;background:#dce9de}.track i{height:100%;flex:1}.track span{position:absolute;height:100%;width:3px;background:#102e27}.ticks{display:flex;justify-content:space-between;font-size:.8rem}input[type=range]{width:100%;accent-color:#205b49;margin:.6rem 0}.cards{list-style:none;padding:0;margin:0}.cards li{padding:.35rem 0}.cards button{width:100%}.cards button[aria-pressed=true]{background:#e5f1e8}#map{height:clamp(20rem,56vw,29rem);background:#dce7dc;border-radius:.7rem;margin:.75rem 0}.legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:.5rem 0}.legend span::before{content:'';display:inline-block;width:1em;height:.6em;margin-right:.4em;border-radius:.2em;background:var(--swatch)}.map-pin{display:grid;place-items:center;background:#fff;color:#123e34;font-weight:bold;border:2px solid #185143;border-radius:50%;box-shadow:0 1px 5px #0005}.map-pin.selected{background:#185143;color:white;border-color:white}.map-pin.suggested{background:#ffcf56;color:#3b2504;border:2px solid #553600;box-shadow:0 0 0 3px white,0 0 0 6px #a66500;z-index:1000!important}.map-pin.suggested.selected{border-style:double;border-width:4px}#recommendation{margin:.65rem 0 0}#showSuggestion{margin-top:.35rem;background:#fff0c5;border-color:#946317;font-weight:650}.map-sun{font-size:22px;color:#693f00;text-shadow:0 0 3px white;text-align:center;line-height:24px}textarea{width:100%;min-height:5rem}a{color:#205b49}summary{cursor:pointer;font-weight:650}
@@ -10,6 +11,7 @@
 .photo-points{margin:.65rem 0}.photo-points summary{padding:.55rem .65rem;background:#edf3ee;border-radius:.5rem}#aimPhotoPoint{margin:.35rem 0;min-height:44px;background:#e5f1e8}#map[data-aiming]{cursor:crosshair}
 .photo-point-actions{display:flex;flex-wrap:wrap;gap:.45rem}.photo-point-actions button{margin:0;min-height:44px}.photo-point-tools{margin:.65rem 0}.photo-point-tools small{margin-bottom:.35rem}#mapPlacementStatus:empty{display:none}#mapPlacementStatus{margin:.45rem 0 0}.photo-map-wrap{position:relative;isolation:isolate}#aimSurface{position:absolute;inset:0;z-index:1100;cursor:crosshair;touch-action:none;border:3px solid #b75a0a;border-radius:.7rem}#aimPhotoPoint[aria-pressed=false]{background:#e5f1e8;color:#17342d;border-color:#78998a}#aimPhotoPoint[aria-pressed=true]{background:#a34708;color:white;border-color:#753202;outline-color:#a34708}
 .photo-light-choice{margin:.65rem 0;padding:.85rem 1rem;background:#e8effb;border:1px solid #aebfdf;border-radius:.65rem}.photo-light-choice label{color:#233b65}.photo-light-choice p{margin:.45rem 0 0}.photo-light-choice button{margin-top:.45rem}.framing-body{padding:.75rem .25rem .25rem}.framing-body h3{font-size:1rem;margin:0}.framing-body .photo-point-actions{margin:.65rem 0}.bearing-field{margin:.7rem 0}.photo-point-note{margin-top:1rem;padding-top:.75rem;border-top:1px solid #d5dfd6}
+ .map-sun .rdr-icon{width:24px;height:24px;color:#644508;background:#ffd064;border-radius:50%;padding:2px}
 </style>
 <header><div><p>Regards des roselières · Préparation photo</p><h1 id="siteName">Bout du Lac</h1><p id="siteSubtitle">Réserve naturelle du lac d’Annecy · Doussard</p></div></header>
 <main>
@@ -386,7 +388,7 @@ function drawMap(position, suggested = -1) {
     color:'#ffd064',weight:4,dashArray:position.altitude < 0 ? '4 8' : null,interactive:false
   }).addTo(overlays);
   L.marker(end,{interactive:false,keyboard:false,icon:L.divIcon({
-    className:'map-sun',html:'☀',iconSize:[24,24],iconAnchor:[12,12]
+    className:'map-sun',html:rdrIcon('sun'),iconSize:[24,24],iconAnchor:[12,12]
   })}).addTo(overlays);
 }
 function refresh() {
