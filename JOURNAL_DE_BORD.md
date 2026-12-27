@@ -303,3 +303,7 @@ La comparaison des âges reste limitée au Rougegorge familier. La série d’il
 ### Planche 08 des femelles — 27 décembre 2026
 
 Comparatifs de la Sittelle torchepot, de l’Avocette élégante, du Balbuzard pêcheur et du Bécasseau variable. Repères cliquables et illustrations hors connexion.
+
+### Planches 09 et 10 des femelles — 27 décembre 2026
+
+Huit portraits validés, détourés et intégrés avec repères cliquables et cache hors connexion. Le portrait existant est présenté comme adulte de référence et les repères décrivent l’espèce.

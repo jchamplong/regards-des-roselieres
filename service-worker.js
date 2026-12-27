@@ -1,4 +1,12 @@
-const CACHE='roselieres-v2.8.0-alpha.6.62-femelles-08';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.63-femelles-09-10';const FILES=[
+  './faucon-pelerin-femelle.webp',
+  './aigle-royal-femelle.webp',
+  './pygargue-a-queue-blanche-femelle.webp',
+  './grand-duc-deurope-femelle.webp',
+  './becasseau-sanderling-femelle.webp',
+  './huitrier-pie-femelle.webp',
+  './cormoran-huppe-femelle.webp',
+  './flamant-rose-femelle.webp',
   './sittelle-torchepot-femelle.webp',
   './avocette-elegante-femelle.webp',
   './balbuzard-pecheur-femelle.webp',
