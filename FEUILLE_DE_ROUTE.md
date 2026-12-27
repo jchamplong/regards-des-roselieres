@@ -12,3 +12,9 @@ Référence main : 2.8.0-alpha.6.31. Priorités proposées, à confirmer avec Je
 | P3 | Préparation photo | Étudier météo, saisonnalité et extension du pilote après essais ; pas de promesse de disponibilité. |
 | P3 | Stabilisation | Non-régression, sauvegardes, sécurité et accessibilité avant élargissement de la bêta. |
 Règles : présence documentée distincte de potentialité ; aucune fusion de code sans accord explicite ; aperçu HTTPS du commit candidat ; journal et validations actualisés après fusion et retour terrain. Voir JOURNAL_DE_BORD.md pour les propositions historiques.
+
+## Contraintes d’illustration
+
+- Prendre les portraits de mâles déjà intégrés comme référence pour le style aquarelle, le cadrage et la sobriété. Pour les comparatifs, rapprocher la pose et l’échelle quand cela facilite la lecture des différences.
+- Présenter l’oiseau en entier sur fond blanc pour la planche de validation, avec son nom sous l’image. Limiter le décor à un petit appui discret si la posture le nécessite.
+- Pour les fichiers individuels, détourer chaque sujet sur fond transparent et conserver uniquement l’appui utile. Vérifier la lisibilité des repères d’identification et proposer les fichiers au téléchargement.
