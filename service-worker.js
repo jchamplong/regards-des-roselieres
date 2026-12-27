@@ -1,4 +1,8 @@
-const CACHE='roselieres-v2.8.0-alpha.6.61-rougegorge';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.62-femelles-08';const FILES=[
+  './sittelle-torchepot-femelle.webp',
+  './avocette-elegante-femelle.webp',
+  './balbuzard-pecheur-femelle.webp',
+  './becasseau-variable-femelle.webp',
   './rougegorge-familier-juvenile.webp',
   './pictogrammes.js',
   './roitelet-huppe-femelle.webp',

@@ -299,3 +299,7 @@ Intégration des femelles de la planche 07, avec calotte jaune corrigée pour le
 La fiche compare le plumage adulte à poitrine orange et le plumage juvénile brun moucheté. Les deux vues ont des repères cliquables et sont disponibles hors connexion après mise à jour.
 
 La comparaison des âges reste limitée au Rougegorge familier. La série d’illustrations reprend avec les femelles lorsque la comparaison apporte un repère de terrain.
+
+### Planche 08 des femelles — 27 décembre 2026
+
+Comparatifs de la Sittelle torchepot, de l’Avocette élégante, du Balbuzard pêcheur et du Bécasseau variable. Repères cliquables et illustrations hors connexion.
