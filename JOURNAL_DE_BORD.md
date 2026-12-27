@@ -307,3 +307,7 @@ Comparatifs de la Sittelle torchepot, de l’Avocette élégante, du Balbuzard p
 ### Planches 09 et 10 des femelles — 27 décembre 2026
 
 Huit portraits validés, détourés et intégrés avec repères cliquables et cache hors connexion. Le portrait existant est présenté comme adulte de référence et les repères décrivent l’espèce.
+
+### Planches 11 et 12 des femelles
+
+Seize portraits sur fond transparent avec repères cliquables et cache hors connexion. Tache blanche de la nuque de la Mésange noire ajoutée, queue du Milan noir redessinée. Mention d’échelle ajoutée aux planches et aux comparatifs.
