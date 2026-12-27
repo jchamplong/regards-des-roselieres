@@ -311,3 +311,7 @@ Huit portraits validés, détourés et intégrés avec repères cliquables et ca
 ### Planches 11 et 12 des femelles
 
 Seize portraits sur fond transparent avec repères cliquables et cache hors connexion. Tache blanche de la nuque de la Mésange noire ajoutée, queue du Milan noir redessinée. Mention d’échelle ajoutée aux planches et aux comparatifs.
+
+### Planches 13 et 14 des femelles
+
+Seize portraits sur fond transparent avec repères cliquables et cache hors connexion. Les fiches comparent la femelle au portrait adulte de référence et précisent les limites du plumage pour déterminer le sexe.
