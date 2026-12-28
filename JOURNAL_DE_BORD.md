@@ -315,3 +315,7 @@ Seize portraits sur fond transparent avec repères cliquables et cache hors conn
 ### Planches 13 et 14 des femelles
 
 Seize portraits sur fond transparent avec repères cliquables et cache hors connexion. Les fiches comparent la femelle au portrait adulte de référence et précisent les limites du plumage pour déterminer le sexe.
+
+### Planches 15 et 16 des femelles — 28 décembre 2026
+
+Seize portraits sur fond transparent, repères cliquables et cache hors connexion. Les fiches comparent la femelle au portrait adulte de référence et précisent les limites du plumage pour déterminer le sexe.
