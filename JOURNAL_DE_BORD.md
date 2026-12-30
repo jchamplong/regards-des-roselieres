@@ -323,3 +323,7 @@ Seize portraits sur fond transparent, repères cliquables et cache hors connexio
 ### Planches 17 et 18 des femelles — 28 décembre 2026
 
 Seize portraits validés sur fond transparent, avec comparatifs, repères cliquables et cache hors connexion.
+
+### Planches 19 et 20 des femelles — 30 décembre 2026
+
+Seize portraits validés sur fond transparent, avec comparatifs, repères cliquables et cache hors connexion.
