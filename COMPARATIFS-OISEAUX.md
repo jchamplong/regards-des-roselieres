@@ -6,6 +6,23 @@ La vue « Comparer » aligne les titres et les cadres des portraits sur grand é
 
 Une échelle anatomique demande des mesures référencées par sexe et un repère comparable sur chaque dessin. La calibration est indiquée pour chaque paire dans le tableau. Le libellé « Adulte » est repris du catalogue lorsqu’il sert de référence.
 
+## Vérification du portrait mâle
+
+Le libellé de la fiche ne suffit pas pour autoriser une mise à l’échelle. Le contrôle porte sur le fichier réellement affiché. Si le dessin ne permet pas de reconnaître le sexe, il faut une provenance qui l’établit ou un portrait de remplacement documenté.
+
+| Espèce | Critère visible sur le portrait de référence |
+| --- | --- |
+| Garrot à œil d’or | Tête sombre à reflet vert et tache blanche ronde près du bec |
+| Épervier d’Europe | Dessus gris ardoise et dessous barré de roux |
+| Combattant varié | Collerette nuptiale développée et touffes sur la tête |
+| Faisan de Colchide | Masque rouge, tête sombre et plumage cuivré |
+| Eider à duvet | Plumage blanc et noir, calotte noire et nuque verdâtre |
+| Canard colvert | Tête verte, collier blanc et rectrices centrales bouclées |
+
+Les 99 entrées portant le libellé « Adulte » sont à vérifier avant toute calibration mâle–femelle.
+
+## Revue des 160 paires
+
 | Espèce | Nom scientifique | Portrait de référence | Revue visuelle |
 | --- | --- | --- | --- |
 | Chevêche d’Athéna | *Athene noctua* | Adulte | Calibration à documenter |
