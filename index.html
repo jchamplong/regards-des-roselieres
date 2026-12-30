@@ -92,7 +92,14 @@ body.dark .field-arrows{color:#b4d9ad}
 .dark .home-pack-updates{background:#344c3b;color:#f4f3e8}
 .trip-field-actions #tripPlaceActions a{display:inline-flex;align-items:center;padding:.5rem .75rem;min-height:44px;border:1px solid currentColor;border-radius:.6rem}#tripOverview:empty{display:none}
 .paired-bird-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0}.paired-bird-controls button[aria-pressed="true"]{font-weight:700;outline:2px solid currentColor;outline-offset:-2px}.paired-bird-portraits [hidden]{display:none}.paired-bird-portraits>div{min-width:0}.paired-bird-portraits h4{text-align:center;margin:.75rem 0}.paired-bird-art[data-view="compare"] .paired-bird-portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}@media(max-width:540px){.paired-bird-art[data-view="compare"] .paired-bird-portraits{grid-template-columns:1fr}}
-[data-rdr-action]{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;margin-inline-end:.4em;flex:none}button[aria-label="Fermer la fiche"] [data-rdr-action]{margin-inline-end:0}</style><style>
+[data-rdr-action]{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;margin-inline-end:.4em;flex:none}button[aria-label="Fermer la fiche"] [data-rdr-action]{margin-inline-end:0}.paired-scale-note{display:none}
+.paired-bird-art[data-view="compare"] .paired-scale-note{display:block}
+.paired-bird-art[data-view="compare"][style*="--female-comparison-width"] [data-art-sex="female"]>.field-illustration{width:min(calc(var(--female-comparison-width) - 51px),488.8px)}
+@media(min-width:541px){
+  .paired-bird-art[data-view="compare"][style*="--female-comparison-width"] .paired-bird-portraits>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  .paired-bird-art[data-view="compare"][style*="--female-comparison-width"] .field-illustration{align-self:end}
+}
+</style><style>
 #packList{display:grid;gap:14px}
 #packList section>.department-pack+.department-pack,#packList .pack-group>.department-pack{margin-top:8px}
 .pack-group{padding:9px 10px;margin:6px 0;border:1px solid rgba(115,130,118,.35);border-radius:10px}
@@ -2453,7 +2460,7 @@ const pairedBirdArt = new Map([
   ["Anas crecca",{"maleLabel":"Mâle nuptial","femaleLabel":"Femelle adulte","image":"./sarcelle-d-hiver-femelle.webp","marks":[{"x":104,"y":68,"targetX":35,"targetY":68,"label":"Miroir alaire vert"},{"x":-4,"y":23,"targetX":76,"targetY":23,"label":"Trait sombre à travers l’œil"}]}],
   ["Aythya fuligula",{"maleLabel":"Mâle nuptial","femaleLabel":"Femelle adulte","image":"./fuligule-morillon-femelle.webp","marks":[{"x":104,"y":22,"targetX":77,"targetY":22,"label":"Iris jaune"},{"x":-4,"y":16,"targetX":62,"targetY":16,"label":"Petite huppe"},{"x":104,"y":79,"targetX":62,"targetY":79,"label":"Flancs bruns"}]}],
   ["Aythya ferina",{"maleLabel":"Mâle nuptial","femaleLabel":"Femelle adulte","image":"./fuligule-milouin-femelle.webp","marks":[{"x":104,"y":34,"targetX":75,"targetY":34,"label":"Joue pâle sur tête brune"},{"x":-4,"y":80,"targetX":50,"targetY":80,"label":"Flancs gris-brun"},{"x":104,"y":41,"targetX":92,"targetY":41,"label":"Bec sombre à bande grise"}]}],
-  ['Bucephala clangula', { maleLabel:'Mâle nuptial', femaleLabel:'Femelle adulte', image:'./garrot-a-oeil-d-or-femelle.webp', marks:[
+  ['Bucephala clangula', { maleLabel:'Mâle nuptial', femaleLabel:'Femelle adulte', comparisonWidth:94, image:'./garrot-a-oeil-d-or-femelle.webp', marks:[
     {x:104,y:24,targetX:74,targetY:29,label:'Tête brun chocolat'},
     {x:104,y:41,targetX:96,targetY:37,label:'Petite zone jaune près de la pointe du bec'},
     {x:104,y:59,targetX:77,targetY:53,label:'Fin collier blanc'},
@@ -2490,11 +2497,12 @@ function birdFieldIllustration(b,i){
   const positioned = positionedFieldMarks.has(b.latin);
   if (!pair) return `<h3>Repères d’identification</h3>${birdMarkedPortrait(localImage,alt,marks,positioned,'standard')}`;
   return `<h3>Repères d’identification</h3>
-    <div class="paired-bird-art" data-view="male">
+    <div class="paired-bird-art" data-view="male"${pair.comparisonWidth ? ` style="--female-comparison-width:${pair.comparisonWidth}%"` : ''}>
       <div class="paired-bird-controls" role="group" aria-label="Plumage illustré">
         ${[['male',pair.reference?'Adulte':'Mâle'],['female',pair.secondButtonLabel || 'Femelle'],['compare','Comparer']].map(([mode,label])=>`<button type="button" data-art-mode="${mode}" aria-pressed="${mode==='male'}" onclick="setBirdArtView(this,'${mode}')">${label}</button>`).join('')}
       </div>
       ${pair.note ? `<p class="muted">${esc(pair.note)}</p>` : ''}
+      ${pair.comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : ''}
       <div class="paired-bird-portraits">
         <div data-art-sex="male"><h4>${esc(pair.maleLabel)}</h4>${birdMarkedPortrait(localImage,b.name+' · '+pair.maleLabel,marks,positioned,'male')}</div>
         <div data-art-sex="female" hidden><h4>${esc(pair.femaleLabel)}</h4>${birdMarkedPortrait(pair.image,b.name+' · '+pair.femaleLabel,pair.marks,true,'female')}</div>
