@@ -2529,6 +2529,7 @@ function birdFieldIllustration(b,i){
   const pair = pairedBirdArt.get(b.latin);
   const positioned = positionedFieldMarks.has(b.latin);
   const verifiedMale = pair && !pair.reference && verifiedMalePortraits.get(b.latin) === localImage;
+  const referenceLabel = verifiedMale ? pair.maleLabel : 'Adulte · sexe non confirmé';
   const measured = verifiedMale && positioned && measuredBirdComparisons.get(b.latin);
   const comparisonWidth = verifiedMale ? pair.comparisonWidth : undefined;
   const scales = measured && birdComparisonScales(measured);
@@ -2536,12 +2537,12 @@ function birdFieldIllustration(b,i){
   return `<h3>Repères d’identification</h3>
     <div class="paired-bird-art" data-view="male"${scales ? ` style="--male-portrait-scale:${scales[0]};--female-portrait-scale:${scales[1]}"` : comparisonWidth ? ` style="--female-comparison-width:${comparisonWidth}%"` : ''}>
       <div class="paired-bird-controls" role="group" aria-label="Plumage illustré">
-        ${[['male',pair.reference?'Adulte':'Mâle'],['female',pair.secondButtonLabel || 'Femelle'],['compare','Comparer']].map(([mode,label])=>`<button type="button" data-art-mode="${mode}" aria-pressed="${mode==='male'}" onclick="setBirdArtView(this,'${mode}')">${label}</button>`).join('')}
+        ${[['male',verifiedMale ? 'Mâle' : 'Adulte'],['female',pair.secondButtonLabel || 'Femelle'],['compare','Comparer']].map(([mode,label])=>`<button type="button" data-art-mode="${mode}" aria-pressed="${mode==='male'}" onclick="setBirdArtView(this,'${mode}')">${label}</button>`).join('')}
       </div>
       ${pair.note ? `<p class="muted">${esc(pair.note)}</p>` : ''}
-      ${measured ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur la longueur du bec au bout de la queue. Mâle ${birdComparisonLength(measured.male)} · Femelle ${birdComparisonLength(measured.female)}. <a href="${esc(measured.source)}" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : `<p class="muted paired-scale-note">${comparisonPoseDifferences.has(b.latin) ? 'Les postures diffèrent. Comparer les plumages uniquement.' : comparisonSeasonDifferences.has(b.latin) ? 'Les portraits montrent des plumages de saisons différentes. Échelle non calibrée.' : pair.reference ? 'Sexe de l’adulte de référence non confirmé. Comparaison de taille indisponible.' : 'Échelle des portraits non calibrée.'}</p>`}
+      ${measured ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur la longueur du bec au bout de la queue. Mâle ${birdComparisonLength(measured.male)} · Femelle ${birdComparisonLength(measured.female)}. <a href="${esc(measured.source)}" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : `<p class="muted paired-scale-note">${comparisonPoseDifferences.has(b.latin) ? 'Les postures diffèrent. Comparer les plumages uniquement.' : comparisonSeasonDifferences.has(b.latin) ? 'Les portraits montrent des plumages de saisons différentes. Échelle non calibrée.' : !verifiedMale && !pair.secondButtonLabel ? 'Comparaison de taille mâle–femelle indisponible pour ces portraits.' : 'Échelle des portraits non calibrée.'}</p>`}
       <div class="paired-bird-portraits">
-        <div data-art-sex="male"><h4>${esc(pair.maleLabel)}</h4>${birdMarkedPortrait(localImage,b.name+' · '+pair.maleLabel,marks,positioned,'male')}</div>
+        <div data-art-sex="male"><h4>${esc(referenceLabel)}</h4>${birdMarkedPortrait(localImage,b.name+' · '+referenceLabel,marks,positioned,'male')}</div>
         <div data-art-sex="female" hidden><h4>${esc(pair.femaleLabel)}</h4>${birdMarkedPortrait(pair.image,b.name+' · '+pair.femaleLabel,pair.marks,true,'female')}</div>
       </div>
     </div>`;
