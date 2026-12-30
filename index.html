@@ -96,8 +96,8 @@ body.dark .field-arrows{color:#b4d9ad}
 .paired-bird-art[data-view="compare"] .paired-scale-note{display:block}
 .paired-bird-art[data-view="compare"][style*="--female-comparison-width"] [data-art-sex="female"]>.field-illustration{width:min(calc(var(--female-comparison-width) - 51px),488.8px)}
 @media(min-width:541px){
-  .paired-bird-art[data-view="compare"][style*="--female-comparison-width"] .paired-bird-portraits>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
-  .paired-bird-art[data-view="compare"][style*="--female-comparison-width"] .field-illustration{align-self:end}
+  .paired-bird-art[data-view="compare"] .paired-bird-portraits>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+  .paired-bird-art[data-view="compare"] .field-illustration{align-self:end}
 }
 </style><style>
 #packList{display:grid;gap:14px}
@@ -2477,6 +2477,8 @@ function setBirdArtView(button, mode) {
     portrait.hidden = mode !== 'compare' && portrait.dataset.artSex !== mode;
   }
 }
+const comparisonPoseDifferences = new Set(["Gyps fulvus","Sterna hirundo","Thalasseus sandvicensis","Muscicapa striata","Garrulus glandarius","Riparia riparia","Delichon urbicum","Hirundo rustica","Buteo buteo","Milvus migrans","Cygnus olor","Phalacrocorax carbo","Aquila chrysaetos","Pandion haliaetus","Tyto alba","Caprimulgus europaeus","Tadorna tadorna"]);
+const comparisonSeasonDifferences = new Set(["Chroicocephalus ridibundus","Calidris alba","Lagopus muta"]);
 function birdFieldIllustration(b,i){
   const marks = b.latin === 'Mareca strepera' ? chipeauFieldMarks : additionalFieldMarks.get(b.latin) ?? positionedFieldMarks.get(b.latin);
   const localImage = localBirdArt.get(b.latin);
@@ -2502,7 +2504,7 @@ function birdFieldIllustration(b,i){
         ${[['male',pair.reference?'Adulte':'Mâle'],['female',pair.secondButtonLabel || 'Femelle'],['compare','Comparer']].map(([mode,label])=>`<button type="button" data-art-mode="${mode}" aria-pressed="${mode==='male'}" onclick="setBirdArtView(this,'${mode}')">${label}</button>`).join('')}
       </div>
       ${pair.note ? `<p class="muted">${esc(pair.note)}</p>` : ''}
-      ${pair.comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : ''}
+      ${pair.comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : `<p class="muted paired-scale-note">${comparisonPoseDifferences.has(b.latin) ? 'Les postures diffèrent. Comparer les plumages uniquement.' : comparisonSeasonDifferences.has(b.latin) ? 'Les portraits montrent des plumages de saisons différentes. Échelle non calibrée.' : 'Échelle des portraits non calibrée.'}</p>`}
       <div class="paired-bird-portraits">
         <div data-art-sex="male"><h4>${esc(pair.maleLabel)}</h4>${birdMarkedPortrait(localImage,b.name+' · '+pair.maleLabel,marks,positioned,'male')}</div>
         <div data-art-sex="female" hidden><h4>${esc(pair.femaleLabel)}</h4>${birdMarkedPortrait(pair.image,b.name+' · '+pair.femaleLabel,pair.marks,true,'female')}</div>
