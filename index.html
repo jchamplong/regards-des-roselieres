@@ -2490,6 +2490,21 @@ const verifiedMalePortraits = new Map([
   ['Somateria mollissima', './eider-a-duvet.webp'],
   ['Anas platyrhynchos', './canard-colvert.webp'],
   ['Bucephala clangula', './garrot-a-oeil-d-or.webp'],
+  ['Mareca penelope', './canard-siffleur.webp'],
+  ['Passer domesticus', './moineau-domestique.webp'],
+  ['Fringilla coelebs', './pinson-des-arbres.webp'],
+  ['Turdus merula', './merle-noir.webp'],
+  ['Falco tinnunculus', './faucon-crecerelle.webp'],
+  ['Sylvia atricapilla', './fauvette-a-tete-noire.webp'],
+  ['Pyrrhula pyrrhula', './bouvreuil-pivoine.webp'],
+  ['Panurus biarmicus', './panure-a-moustaches.webp'],
+  ['Netta rufina', './nette-rousse.webp'],
+  ['Aythya fuligula', './fuligule-morillon.webp'],
+  ['Anas crecca', './sarcelle-d-hiver.webp'],
+  ['Mergus merganser', './harle-bievre.webp'],
+  ['Aythya ferina', './fuligule-milouin.webp'],
+  ['Mareca strepera', './canard-chipeau.webp'],
+  ['Spatula clypeata', './canard-souchet.webp'],
 ]);
 // Axis lengths are bill tip to tail tip, divided by the source image width.
 const measuredBirdComparisons = new Map([
@@ -2513,27 +2528,29 @@ const comparisonSeasonDifferences = new Set(["Chroicocephalus ridibundus","Calid
 function birdFieldIllustration(b,i){
   const marks = b.latin === 'Mareca strepera' ? chipeauFieldMarks : additionalFieldMarks.get(b.latin) ?? positionedFieldMarks.get(b.latin);
   const localImage = localBirdArt.get(b.latin);
-  if (!localImage) return birdArt(i,'large');
-  if (!marks) {
+  if (!localImage) return birdArt(i,'large','Sexe non confirmé');
+  const pair = pairedBirdArt.get(b.latin);
+  const verifiedMale = !pair?.reference && verifiedMalePortraits.get(b.latin) === localImage;
+  const standaloneLabel = verifiedMale ? 'Mâle' : 'Sexe non confirmé';
+  const alt = `Illustration de ${b.name} · ${standaloneLabel}`;
+  if (!pair && !marks) {
     const criteria = visualIdentificationCriteria.get(b.latin);
-    if (!criteria) return birdArt(i,'large');
+    if (!criteria) return birdArt(i,'large',standaloneLabel);
     return `<h3>Repères d’identification</h3>
       <figure class="birdart large">
-        <img src="${localImage}" alt="Illustration de ${esc(b.name)}">
+        <img src="${localImage}" alt="${esc(alt)}">
         <figcaption class="bird-identification-caption">
+          <p>${standaloneLabel}</p>
           <ul class="field-criteria">${criteria.map(criterion => `<li>${esc(criterion)}</li>`).join('')}</ul>
         </figcaption>
       </figure>`;
   }
-  const alt = b.latin === 'Mareca strepera' ? 'Canard chipeau mâle en plumage nuptial' : 'Illustration de ' + b.name;
-  const pair = pairedBirdArt.get(b.latin);
   const positioned = positionedFieldMarks.has(b.latin);
-  const verifiedMale = pair && !pair.reference && verifiedMalePortraits.get(b.latin) === localImage;
-  const referenceLabel = verifiedMale ? pair.maleLabel : 'Adulte · sexe non confirmé';
+  const referenceLabel = verifiedMale ? (pair?.maleLabel || 'Mâle') : 'Adulte · sexe non confirmé';
   const measured = verifiedMale && positioned && measuredBirdComparisons.get(b.latin);
-  const comparisonWidth = verifiedMale ? pair.comparisonWidth : undefined;
+  const comparisonWidth = verifiedMale ? pair?.comparisonWidth : undefined;
   const scales = measured && birdComparisonScales(measured);
-  if (!pair) return `<h3>Repères d’identification</h3>${birdMarkedPortrait(localImage,alt,marks,positioned,'standard')}`;
+  if (!pair) return `<h3>Repères d’identification</h3><p class="muted">${standaloneLabel}</p>${birdMarkedPortrait(localImage,alt,marks,positioned,'standard')}`;
   return `<h3>Repères d’identification</h3>
     <div class="paired-bird-art" data-view="male"${scales ? ` style="--male-portrait-scale:${scales[0]};--female-portrait-scale:${scales[1]}"` : comparisonWidth ? ` style="--female-comparison-width:${comparisonWidth}%"` : ''}>
       <div class="paired-bird-controls" role="group" aria-label="Plumage illustré">
@@ -2772,12 +2789,13 @@ function toggleGadwallRange(button){
   frame.src=frame.dataset.src;
   delete frame.dataset.src;
 }
-function birdArt(i,kind=''){
+function birdArt(i,kind='',portraitLabel=''){
+  const caption = portraitLabel ? `<figcaption>${esc(portraitLabel)}</figcaption>` : '';
   const localImage = localBirdArt.get(birds[i]?.latin);
   if (localImage) {
-    return `<figure class="birdart ${kind}"><img src="${localImage}" alt="Illustration de ${esc(birds[i].name)}" width="480" height="350"${kind === 'large' ? '' : ' loading="lazy"'}></figure>`;
+    return `<figure class="birdart ${kind}"><img src="${localImage}" alt="Illustration de ${esc(birds[i].name)}" width="480" height="350"${kind === 'large' ? '' : ' loading="lazy"'}>${caption}</figure>`;
   }
-  return illustrations[i]?`<figure class="birdart ${kind}"><img src="${illustrations[i]}" alt="Illustration de ${esc(birds[i].name)}"><figcaption>${i<24?"Planche illustrée fournie · à vérifier":"Champ-Pittet · Pro Natura"}</figcaption></figure>`:`<div class="birdart missing ${kind}">Illustration à compléter</div>`}
+  return illustrations[i]?`<figure class="birdart ${kind}"><img src="${illustrations[i]}" alt="Illustration de ${esc(birds[i].name)}"><figcaption>${i<24?"Planche illustrée fournie · à vérifier":"Champ-Pittet · Pro Natura"}${portraitLabel ? ` · ${esc(portraitLabel)}` : ''}</figcaption></figure>`:`<div class="birdart missing ${kind}">Illustration à compléter</div>`}
 function siteKey(s){return s[5]||JSON.stringify(s.slice(0,2))}
 const placeReferenceImages={
   "[\"Marais de Lavours\",\"Ain\"]": {
