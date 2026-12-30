@@ -95,6 +95,11 @@ body.dark .field-arrows{color:#b4d9ad}
 [data-rdr-action]{width:1.05em;height:1.05em;display:inline-block;vertical-align:-.16em;margin-inline-end:.4em;flex:none}button[aria-label="Fermer la fiche"] [data-rdr-action]{margin-inline-end:0}.paired-scale-note{display:none}
 .paired-bird-art[data-view="compare"] .paired-scale-note{display:block}
 .paired-bird-art[data-view="compare"][style*="--female-comparison-width"] [data-art-sex="female"]>.field-illustration{width:min(calc(var(--female-comparison-width) - 51px),488.8px)}
+.paired-bird-art[data-view="compare"] [data-art-sex="male"]>.positioned-marks{--portrait-scale:var(--male-portrait-scale,1)}
+.paired-bird-art[data-view="compare"] [data-art-sex="female"]>.positioned-marks{--portrait-scale:var(--female-portrait-scale,1)}
+.paired-bird-art[data-view="compare"] [data-art-sex]>.positioned-marks{
+  width:calc((100% - 54px)*var(--portrait-scale));max-width:calc(520px*var(--portrait-scale))
+}
 @media(min-width:541px){
   .paired-bird-art[data-view="compare"] .paired-bird-portraits>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
   .paired-bird-art[data-view="compare"] .field-illustration{align-self:end}
@@ -2477,6 +2482,51 @@ function setBirdArtView(button, mode) {
     portrait.hidden = mode !== 'compare' && portrait.dataset.artSex !== mode;
   }
 }
+// Axis lengths are bill tip to tail tip, divided by the source image width.
+const measuredBirdComparisons = new Map([
+  [
+    "Accipiter nisus",
+    {
+      "male": [
+        29,
+        34
+      ],
+      "female": [
+        35,
+        41
+      ],
+      "axis": [
+        1.345,
+        1.36
+      ],
+      "source": "https://www.iaa.ie/docs/default-source/publications/bird-wildlife-strike-management-at-aerodromes-issue-1---march-2021-final.pdf#page=25"
+    }
+  ],
+  [
+    "Calidris pugnax",
+    {
+      "male": [
+        29,
+        32
+      ],
+      "female": [
+        22,
+        26
+      ],
+      "axis": [
+        0.948,
+        1
+      ],
+      "source": "https://www.renatureenvironnement.fr/milieux-retais/milieux-marins/faune-marine/oiseaux-marins/article/philomachus-pugnax"
+    }
+  ]
+]);
+function birdComparisonScales({male,female,axis}) {
+  const maleWidth = (male[0] + male[1]) / axis[0];
+  const femaleWidth = (female[0] + female[1]) / axis[1];
+  const maxWidth = Math.max(maleWidth,femaleWidth);
+  return [maleWidth / maxWidth,femaleWidth / maxWidth];
+}
 const comparisonPoseDifferences = new Set(["Gyps fulvus","Sterna hirundo","Thalasseus sandvicensis","Muscicapa striata","Garrulus glandarius","Riparia riparia","Delichon urbicum","Hirundo rustica","Buteo buteo","Milvus migrans","Cygnus olor","Phalacrocorax carbo","Aquila chrysaetos","Pandion haliaetus","Tyto alba","Caprimulgus europaeus","Tadorna tadorna"]);
 const comparisonSeasonDifferences = new Set(["Chroicocephalus ridibundus","Calidris alba","Lagopus muta"]);
 function birdFieldIllustration(b,i){
@@ -2497,14 +2547,16 @@ function birdFieldIllustration(b,i){
   const alt = b.latin === 'Mareca strepera' ? 'Canard chipeau mâle en plumage nuptial' : 'Illustration de ' + b.name;
   const pair = pairedBirdArt.get(b.latin);
   const positioned = positionedFieldMarks.has(b.latin);
+  const measured = positioned && measuredBirdComparisons.get(b.latin);
+  const scales = measured && birdComparisonScales(measured);
   if (!pair) return `<h3>Repères d’identification</h3>${birdMarkedPortrait(localImage,alt,marks,positioned,'standard')}`;
   return `<h3>Repères d’identification</h3>
-    <div class="paired-bird-art" data-view="male"${pair.comparisonWidth ? ` style="--female-comparison-width:${pair.comparisonWidth}%"` : ''}>
+    <div class="paired-bird-art" data-view="male"${scales ? ` style="--male-portrait-scale:${scales[0]};--female-portrait-scale:${scales[1]}"` : pair.comparisonWidth ? ` style="--female-comparison-width:${pair.comparisonWidth}%"` : ''}>
       <div class="paired-bird-controls" role="group" aria-label="Plumage illustré">
         ${[['male',pair.reference?'Adulte':'Mâle'],['female',pair.secondButtonLabel || 'Femelle'],['compare','Comparer']].map(([mode,label])=>`<button type="button" data-art-mode="${mode}" aria-pressed="${mode==='male'}" onclick="setBirdArtView(this,'${mode}')">${label}</button>`).join('')}
       </div>
       ${pair.note ? `<p class="muted">${esc(pair.note)}</p>` : ''}
-      ${pair.comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : `<p class="muted paired-scale-note">${comparisonPoseDifferences.has(b.latin) ? 'Les postures diffèrent. Comparer les plumages uniquement.' : comparisonSeasonDifferences.has(b.latin) ? 'Les portraits montrent des plumages de saisons différentes. Échelle non calibrée.' : 'Échelle des portraits non calibrée.'}</p>`}
+      ${measured ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur la longueur du bec au bout de la queue. Mâle ${measured.male.join("–")} cm · Femelle ${measured.female.join("–")} cm. <a href="${esc(measured.source)}" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : pair.comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : `<p class="muted paired-scale-note">${comparisonPoseDifferences.has(b.latin) ? 'Les postures diffèrent. Comparer les plumages uniquement.' : comparisonSeasonDifferences.has(b.latin) ? 'Les portraits montrent des plumages de saisons différentes. Échelle non calibrée.' : 'Échelle des portraits non calibrée.'}</p>`}
       <div class="paired-bird-portraits">
         <div data-art-sex="male"><h4>${esc(pair.maleLabel)}</h4>${birdMarkedPortrait(localImage,b.name+' · '+pair.maleLabel,marks,positioned,'male')}</div>
         <div data-art-sex="female" hidden><h4>${esc(pair.femaleLabel)}</h4>${birdMarkedPortrait(pair.image,b.name+' · '+pair.femaleLabel,pair.marks,true,'female')}</div>
