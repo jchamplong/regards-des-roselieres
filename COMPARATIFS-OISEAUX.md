@@ -4,7 +4,7 @@ Les 160 paires ci-dessous ont été examinées côte à côte. Le Garrot à œil
 
 La vue « Comparer » aligne les titres et les cadres des portraits sur grand écran. Les flèches restent attachées à leurs illustrations. Les postures incompatibles avec une comparaison de gabarit et les écarts saisonniers visibles sont signalés sur les fiches concernées.
 
-Une échelle anatomique demande des mesures référencées par sexe et un repère comparable sur chaque dessin. Les paires ci-dessous restent à calibrer. Le libellé « Adulte » est repris du catalogue lorsqu’il sert de référence.
+Une échelle anatomique demande des mesures référencées par sexe et un repère comparable sur chaque dessin. La calibration est indiquée pour chaque paire dans le tableau. Le libellé « Adulte » est repris du catalogue lorsqu’il sert de référence.
 
 | Espèce | Nom scientifique | Portrait de référence | Revue visuelle |
 | --- | --- | --- | --- |
@@ -116,7 +116,7 @@ Une échelle anatomique demande des mesures référencées par sexe et un repèr
 | Mésange charbonnière | *Parus major* | Mâle | Calibration à documenter |
 | Chardonneret élégant | *Carduelis carduelis* | Mâle | Calibration à documenter |
 | Étourneau sansonnet | *Sturnus vulgaris* | Mâle | Calibration à documenter |
-| Combattant varié | *Calidris pugnax* | Mâle | Calibration à documenter |
+| Combattant varié | *Calidris pugnax* | Mâle | Échelle indicative documentée |
 | Gravelot à collier interrompu | *Anarhynchus alexandrinus* | Mâle | Calibration à documenter |
 | Grand Gravelot | *Charadrius hiaticula* | Mâle | Calibration à documenter |
 | Barge rousse | *Limosa lapponica* | Mâle | Calibration à documenter |
@@ -134,7 +134,7 @@ Une échelle anatomique demande des mesures référencées par sexe et un repèr
 | Martin-pêcheur d’Europe | *Alcedo atthis* | Mâle | Calibration à documenter |
 | Pic épeiche | *Dendrocopos major* | Mâle | Calibration à documenter |
 | Pic vert | *Picus viridis* | Mâle | Calibration à documenter |
-| Épervier d’Europe | *Accipiter nisus* | Mâle | Calibration à documenter |
+| Épervier d’Europe | *Accipiter nisus* | Mâle | Échelle indicative documentée |
 | Faucon crécerelle | *Falco tinnunculus* | Mâle | Calibration à documenter |
 | Busard Saint-Martin | *Circus cyaneus* | Mâle | Calibration à documenter |
 | Busard des roseaux | *Circus aeruginosus* | Mâle | Calibration à documenter |
