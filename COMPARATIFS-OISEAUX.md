@@ -139,7 +139,7 @@ Une échelle anatomique demande des mesures référencées par sexe et un repèr
 | Busard Saint-Martin | *Circus cyaneus* | Mâle | Calibration à documenter |
 | Busard des roseaux | *Circus aeruginosus* | Mâle | Calibration à documenter |
 | Blongios nain | *Ixobrychus minutus* | Mâle | Calibration à documenter |
-| Faisan de Colchide | *Phasianus colchicus* | Mâle | Calibration à documenter |
+| Faisan de Colchide | *Phasianus colchicus* | Mâle | Échelle indicative documentée |
 | Panure à moustaches | *Panurus biarmicus* | Mâle | Calibration à documenter |
 | Bruant des roseaux | *Emberiza schoeniclus* | Mâle | Calibration à documenter |
 | Merle noir | *Turdus merula* | Mâle | Calibration à documenter |
@@ -158,11 +158,11 @@ Une échelle anatomique demande des mesures référencées par sexe et un repèr
 | Bruant jaune | *Emberiza citrinella* | Mâle | Calibration à documenter |
 | Nette rousse | *Netta rufina* | Mâle | Calibration à documenter |
 | Harle bièvre | *Mergus merganser* | Mâle | Calibration à documenter |
-| Eider à duvet | *Somateria mollissima* | Mâle | Calibration à documenter |
+| Eider à duvet | *Somateria mollissima* | Mâle | Échelle indicative documentée |
 | Harelde boréale | *Clangula hyemalis* | Mâle | Calibration à documenter |
 | Tadorne de Belon | *Tadorna tadorna* | Mâle | Poses différentes |
 | Canard siffleur | *Mareca penelope* | Mâle | Calibration à documenter |
-| Canard colvert | *Anas platyrhynchos* | Mâle | Calibration à documenter |
+| Canard colvert | *Anas platyrhynchos* | Mâle | Échelle indicative documentée |
 | Canard chipeau | *Mareca strepera* | Mâle | Calibration à documenter |
 | Canard souchet | *Spatula clypeata* | Mâle | Calibration à documenter |
 | Sarcelle d’hiver | *Anas crecca* | Mâle | Calibration à documenter |
