@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.68-femelles-19-20';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.69-crave';const FILES=[
   './cheveche-d-athena-femelle.webp',
   './cigogne-blanche-femelle.webp',
   './heron-garde-boeufs-femelle.webp',

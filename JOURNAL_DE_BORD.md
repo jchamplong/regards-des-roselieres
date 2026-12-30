@@ -327,3 +327,7 @@ Seize portraits validés sur fond transparent, avec comparatifs, repères cliqua
 ### Planches 19 et 20 des femelles — 30 décembre 2026
 
 Seize portraits validés sur fond transparent, avec comparatifs, repères cliquables et cache hors connexion.
+
+### Retouche du Crave à bec rouge — 30 décembre 2026
+
+Portrait de la femelle remplacé par la version validée au bec légèrement raccourci et moins arqué. Repère du bec repositionné.
