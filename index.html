@@ -2484,43 +2484,15 @@ function setBirdArtView(button, mode) {
 }
 // Axis lengths are bill tip to tail tip, divided by the source image width.
 const measuredBirdComparisons = new Map([
-  [
-    "Accipiter nisus",
-    {
-      "male": [
-        29,
-        34
-      ],
-      "female": [
-        35,
-        41
-      ],
-      "axis": [
-        1.345,
-        1.36
-      ],
-      "source": "https://www.iaa.ie/docs/default-source/publications/bird-wildlife-strike-management-at-aerodromes-issue-1---march-2021-final.pdf#page=25"
-    }
-  ],
-  [
-    "Calidris pugnax",
-    {
-      "male": [
-        29,
-        32
-      ],
-      "female": [
-        22,
-        26
-      ],
-      "axis": [
-        0.948,
-        1
-      ],
-      "source": "https://www.renatureenvironnement.fr/milieux-retais/milieux-marins/faune-marine/oiseaux-marins/article/philomachus-pugnax"
-    }
-  ]
+  ["Accipiter nisus",{"male":[29,34],"female":[35,41],"axis":[1.345,1.36],"source":"https://www.iaa.ie/docs/default-source/publications/bird-wildlife-strike-management-at-aerodromes-issue-1---march-2021-final.pdf#page=25"}],
+  ["Calidris pugnax",{"male":[29,32],"female":[22,26],"axis":[0.948,1],"source":"https://www.renatureenvironnement.fr/milieux-retais/milieux-marins/faune-marine/oiseaux-marins/article/philomachus-pugnax"}],
+  ["Phasianus colchicus",{"male":[70,90],"female":[55,70],"axis":[1.127,1.041],"source":"https://www.renatureenvironnement.fr/milieux-retais/milieux-terrestres/faune-terrestre/oiseaux/article/phasianus-colchicus"}],
+  ["Somateria mollissima",{"male":[60,71],"female":[50,65],"axis":[0.878,0.955],"source":"https://petitgibierdefrance.fr/fiches/leider-a-duvet-somateria-mollissima/"}],
+  ["Anas platyrhynchos",{"male":[60,60],"female":[55,55],"axis":[0.925,0.95],"source":"https://petitgibierdefrance.fr/fiches/le-canard-colvert-anas-platyrhynchos/"}]
 ]);
+function birdComparisonLength([min,max]) {
+  return min === max ? `env. ${min} cm` : `${min}–${max} cm`;
+}
 function birdComparisonScales({male,female,axis}) {
   const maleWidth = (male[0] + male[1]) / axis[0];
   const femaleWidth = (female[0] + female[1]) / axis[1];
@@ -2556,7 +2528,7 @@ function birdFieldIllustration(b,i){
         ${[['male',pair.reference?'Adulte':'Mâle'],['female',pair.secondButtonLabel || 'Femelle'],['compare','Comparer']].map(([mode,label])=>`<button type="button" data-art-mode="${mode}" aria-pressed="${mode==='male'}" onclick="setBirdArtView(this,'${mode}')">${label}</button>`).join('')}
       </div>
       ${pair.note ? `<p class="muted">${esc(pair.note)}</p>` : ''}
-      ${measured ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur la longueur du bec au bout de la queue. Mâle ${measured.male.join("–")} cm · Femelle ${measured.female.join("–")} cm. <a href="${esc(measured.source)}" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : pair.comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : `<p class="muted paired-scale-note">${comparisonPoseDifferences.has(b.latin) ? 'Les postures diffèrent. Comparer les plumages uniquement.' : comparisonSeasonDifferences.has(b.latin) ? 'Les portraits montrent des plumages de saisons différentes. Échelle non calibrée.' : 'Échelle des portraits non calibrée.'}</p>`}
+      ${measured ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur la longueur du bec au bout de la queue. Mâle ${birdComparisonLength(measured.male)} · Femelle ${birdComparisonLength(measured.female)}. <a href="${esc(measured.source)}" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : pair.comparisonWidth ? `<p class="muted paired-scale-note">Échelle relative indicative, fondée sur les longueurs adultes. <a href="https://www.biokids.umich.edu/critters/Bucephala_clangula/" target="_blank" rel="noopener noreferrer">Source des mesures</a></p>` : `<p class="muted paired-scale-note">${comparisonPoseDifferences.has(b.latin) ? 'Les postures diffèrent. Comparer les plumages uniquement.' : comparisonSeasonDifferences.has(b.latin) ? 'Les portraits montrent des plumages de saisons différentes. Échelle non calibrée.' : 'Échelle des portraits non calibrée.'}</p>`}
       <div class="paired-bird-portraits">
         <div data-art-sex="male"><h4>${esc(pair.maleLabel)}</h4>${birdMarkedPortrait(localImage,b.name+' · '+pair.maleLabel,marks,positioned,'male')}</div>
         <div data-art-sex="female" hidden><h4>${esc(pair.femaleLabel)}</h4>${birdMarkedPortrait(pair.image,b.name+' · '+pair.femaleLabel,pair.marks,true,'female')}</div>
