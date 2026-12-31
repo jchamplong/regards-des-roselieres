@@ -184,9 +184,9 @@
     {
       "id": "74",
       "department": "Haute-Savoie",
-      "version": 3,
-      "count": 7,
-      "bytes": 16033,
+      "version": 4,
+      "count": 8,
+      "bytes": 18024,
       "offlineMap": {
         "version": 2,
         "format": "ign-wmts",
@@ -234,9 +234,9 @@
     {
       "id": "01",
       "department": "Ain",
-      "version": 1,
-      "count": 6,
-      "bytes": 6151,
+      "version": 2,
+      "count": 7,
+      "bytes": 8174,
       "offlineMap": {
         "version": 1,
         "format": "ign-wmts",
