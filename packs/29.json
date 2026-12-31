@@ -1,0 +1,374 @@
+{
+  "schema": 1,
+  "id": "29",
+  "department": "Finistère",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Étang de Trunvel — Tréogat",
+        "Finistère",
+        47.89923,
+        -4.34698,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Lagune littorale entourée de roselières. Le repère indique le parking.",
+        "access": "Du parking de l’étang, suivre le GR®34 vers l’observatoire au nord.",
+        "rules": "Rester sur les cheminements ouverts et respecter les consignes de la station de baguage.",
+        "notes": "Observer depuis l’abri en début de matinée. Le bilan de 1997 documente le passage de Spatules blanches du 21 août au 13 octobre.",
+        "sources": [
+          [
+            "https://www.destination-paysbigouden.com/offres/etang-de-trunvel-treogat-fr-5773028/",
+            "www.destination-paysbigouden.com"
+          ],
+          [
+            "https://pmb.bretagne-vivante.org/pmb/opac_css/doc_num.php?explnum_id=9496#page=5",
+            "pmb.bretagne-vivante.org"
+          ],
+          [
+            "https://mapcarta.com/fr/W1191234215",
+            "mapcarta.com"
+          ]
+        ]
+      },
+      "species": []
+    },
+    {
+      "site": [
+        "Étang de Kergalan — Plovan",
+        "Finistère",
+        47.90619,
+        -4.3692,
+        "Roselière"
+      ],
+      "info": {
+        "description": "Étang côtier et roselières de la baie d’Audierne. Le repère situe le plan d’eau.",
+        "access": "Depuis le parking de l’église à Plovan, suivre le circuit des étangs de Languidou.",
+        "rules": "Respecter le balisage et les fermetures signalées sur le cordon de galets.",
+        "notes": "Guetter les passereaux depuis les ouvertures sur la roselière.",
+        "sources": [
+          [
+            "https://pmb.bretagne-vivante.org/pmb/opac_css/index.php?id=66795&lvl=notice_display",
+            "pmb.bretagne-vivante.org"
+          ],
+          [
+            "https://www.destination-paysbigouden.com/rando-velo/circuit-des-etangs-de-languidou-plovan-fr-5772510/",
+            "www.destination-paysbigouden.com"
+          ],
+          [
+            "https://mapcarta.com/18369330",
+            "mapcarta.com"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Acrocephalus schoenobaenus",
+          "note": "Baguage documenté durant des suivis historiques entre 1967 et 1983, en deuxième quinzaine d’août.",
+          "source": "https://pmb.bretagne-vivante.org/pmb/opac_css/index.php?id=66795&lvl=notice_display"
+        },
+        {
+          "latin": "Acrocephalus scirpaceus",
+          "note": "Baguage documenté durant des suivis historiques entre 1967 et 1983, en deuxième quinzaine d’août.",
+          "source": "https://pmb.bretagne-vivante.org/pmb/opac_css/index.php?id=66795&lvl=notice_display"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Réserve du Cap Sizun — Goulien",
+        "Finistère",
+        48.0776,
+        -4.5851,
+        "Littoral"
+      ],
+      "info": {
+        "description": "Falaises et îlots de la réserve ornithologique. Le repère situe le parking.",
+        "access": "Depuis le parking de la réserve, suivre le sentier balisé vers les points de vue.",
+        "rules": "Rester sur les sentiers balisés, en retrait du bord des falaises.",
+        "notes": "Au printemps, balayer les rochers à la longue-vue et repérer les trajectoires des oiseaux en vol.",
+        "sources": [
+          [
+            "https://www.reserve-cap-sizun.org/les-oiseaux.php",
+            "www.reserve-cap-sizun.org"
+          ],
+          [
+            "https://www.reserve-cap-sizun.org/contact.php",
+            "www.reserve-cap-sizun.org"
+          ],
+          [
+            "https://park4night.com/fr/place/22722",
+            "park4night.com"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Gulosus aristotelis",
+          "note": "Figurant parmi les nicheurs de la réserve.",
+          "source": "https://www.reserve-cap-sizun.org/les-oiseaux.php"
+        },
+        {
+          "latin": "Pyrrhocorax pyrrhocorax",
+          "note": "Figurant parmi les nicheurs de la réserve.",
+          "source": "https://www.reserve-cap-sizun.org/les-oiseaux.php"
+        },
+        {
+          "latin": "Falco peregrinus",
+          "note": "Figurant parmi les nicheurs de la réserve.",
+          "source": "https://www.reserve-cap-sizun.org/les-oiseaux.php"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Rivière de Pont-l’Abbé — halage",
+        "Finistère",
+        47.867228,
+        -4.219179,
+        "Estuaire"
+      ],
+      "info": {
+        "description": "Ria à vasières, îlots et chenaux. Le repère situe le monument aux Bigoudens.",
+        "access": "Depuis le port, prendre le chemin de halage en direction de Rosquerno.",
+        "rules": "Observer depuis le sentier et laisser les reposoirs tranquilles.",
+        "notes": "À marée montante, suivre les déplacements le long des vasières. La commune signale notamment la Spatule blanche.",
+        "sources": [
+          [
+            "https://ville-pontlabbe.bzh/la-riviere-le-halage/",
+            "ville-pontlabbe.bzh"
+          ],
+          [
+            "https://www.cirkwi.com/fr/point-interet/3820662-monument-aux-bigoudens",
+            "www.cirkwi.com"
+          ]
+        ]
+      },
+      "species": []
+    },
+    {
+      "site": [
+        "Étang du Moulin Neuf — Tréméoc",
+        "Finistère",
+        47.895802,
+        -4.238148,
+        "Étang"
+      ],
+      "info": {
+        "description": "Retenue d’eau douce et berges boisées. Le repère situe la retenue.",
+        "access": "Départ de la mairie de Tréméoc pour la boucle ou du parking du Roc’h pour le tronçon aménagé.",
+        "rules": "Rester sur le circuit balisé.",
+        "notes": "Faire des pauses aux ouvertures sur l’eau. L’office de tourisme cite des foulques et des grèbes sans préciser les espèces.",
+        "sources": [
+          [
+            "https://www.destination-paysbigouden.com/rando-velo/circuit-letang-du-moulin-neuf-tremeoc-fr-5426620/",
+            "www.destination-paysbigouden.com"
+          ],
+          [
+            "https://www.cirkwi.com/fr/point-interet/2109879-la-retenue-du-moulin-neuf-a-tremeoc",
+            "www.cirkwi.com"
+          ]
+        ]
+      },
+      "species": []
+    },
+    {
+      "site": [
+        "Anse de Penfoulic — Fouesnant",
+        "Finistère",
+        47.8986,
+        -4.00168,
+        "Vasière"
+      ],
+      "info": {
+        "description": "Anse et marais littoraux. Le repère indique le départ côté bois de Penfoulic.",
+        "access": "Depuis le stationnement côté allée de Penfoulic, suivre le sentier de la Maison des Marais vers l’anse.",
+        "rules": "Rester sur les digues et sentiers ouverts au public.",
+        "notes": "En hiver, comparer plusieurs états de marée pour repérer les bernaches.",
+        "sources": [
+          [
+            "https://www.oiseaux.bzh/pages/infos/randos-ornithos/les-oies-de-penfoulic.html",
+            "www.oiseaux.bzh"
+          ],
+          [
+            "https://www.tourisme-fouesnant.fr/wp-content/uploads/sites/3/2021/03/sentier-de-penfoulic-a-fouesnant-les-glenan.pdf#page=15",
+            "www.tourisme-fouesnant.fr"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Branta bernicla",
+          "note": "Hivernage généralement d’octobre à mars, selon Oiseaux.bzh.",
+          "source": "https://www.oiseaux.bzh/pages/infos/randos-ornithos/les-oies-de-penfoulic.html"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Marais de Mousterlin — observatoire",
+        "Finistère",
+        47.851629,
+        -4.029965,
+        "Marais"
+      ],
+      "info": {
+        "description": "Polder littoral avec canaux, roselières et surfaces d’eau libre. Le repère indique l’observatoire.",
+        "access": "Suivre le circuit du marais jusqu’à l’observatoire.",
+        "rules": "Respecter les secteurs fermés et observer depuis les aménagements publics.",
+        "notes": "Attendre les oiseaux depuis l’abri en privilégiant une lumière latérale.",
+        "sources": [
+          [
+            "https://www.birdingplaces.eu/fr/birdingplaces/france/marais-de-mousterlin",
+            "www.birdingplaces.eu"
+          ],
+          [
+            "https://www.conservatoire-du-littoral.fr/siteLittoral/107/28-marais-de-mousterlin-29_finistere.htm",
+            "www.conservatoire-du-littoral.fr"
+          ],
+          [
+            "https://www.cirkwi.com/fr/point-interet/521481-observatoire-du-marais-de-mousterlin",
+            "www.cirkwi.com"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Ardea cinerea",
+          "note": "Signalé dans le marais par Birdingplaces.",
+          "source": "https://www.birdingplaces.eu/fr/birdingplaces/france/marais-de-mousterlin"
+        },
+        {
+          "latin": "Egretta garzetta",
+          "note": "Signalé dans le marais par Birdingplaces.",
+          "source": "https://www.birdingplaces.eu/fr/birdingplaces/france/marais-de-mousterlin"
+        },
+        {
+          "latin": "Alcedo atthis",
+          "note": "Signalé dans le marais par Birdingplaces.",
+          "source": "https://www.birdingplaces.eu/fr/birdingplaces/france/marais-de-mousterlin"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Pointe de Mousterlin — côte rocheuse",
+        "Finistère",
+        47.84434,
+        -4.04042,
+        "Littoral"
+      ],
+      "info": {
+        "description": "Pointe rocheuse et estran à Fouesnant. Le repère situe le cap.",
+        "access": "Depuis le parking du Grand Large, suivre le chemin côtier vers la pointe.",
+        "rules": "Par forte houle, rester en retrait des rochers et de la digue exposée.",
+        "notes": "À mi-marée, repérer les limicoles le long de la laisse de mer depuis la côte.",
+        "sources": [
+          [
+            "https://www.birdingplaces.eu/en/birdingplaces/france/pointe-de-mousterlin",
+            "www.birdingplaces.eu"
+          ],
+          [
+            "https://www.tourisme-fouesnant.fr/sinspirer/balades/la-pointe-de-mousterlin-fouesnant-fr-5671930/",
+            "www.tourisme-fouesnant.fr"
+          ],
+          [
+            "https://mapcarta.com/fr/18328388",
+            "mapcarta.com"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Arenaria interpres",
+          "note": "Signalé sur l’estran à mi-marée par Birdingplaces.",
+          "source": "https://www.birdingplaces.eu/en/birdingplaces/france/pointe-de-mousterlin"
+        },
+        {
+          "latin": "Calidris alpina",
+          "note": "Signalé sur l’estran à mi-marée par Birdingplaces.",
+          "source": "https://www.birdingplaces.eu/en/birdingplaces/france/pointe-de-mousterlin"
+        },
+        {
+          "latin": "Haematopus ostralegus",
+          "note": "Signalé sur l’estran à mi-marée par Birdingplaces.",
+          "source": "https://www.birdingplaces.eu/en/birdingplaces/france/pointe-de-mousterlin"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Mer Blanche — observatoire de Kermaout",
+        "Finistère",
+        47.863082,
+        -4.066905,
+        "Vasière"
+      ],
+      "info": {
+        "description": "Lagune soumise aux marées. Le repère indique l’observatoire.",
+        "access": "Depuis le parking de Kermaout, côté Hent Nod Gwen, rejoindre l’observatoire par le sentier.",
+        "rules": "Observer depuis la rive et garder ses distances des reposoirs.",
+        "notes": "Essayer la mi-marée. La source locale conseille l’après-midi pour limiter le contre-jour et cite la Spatule blanche en hiver et au printemps.",
+        "sources": [
+          [
+            "https://www.oiseaux.bzh/pages/infos/randos-ornithos/ou-se-balader.html",
+            "www.oiseaux.bzh"
+          ],
+          [
+            "https://www.cirkwi.com/fr/point-interet/948506-observatoire-ornithologique-de-la-mer-blanche",
+            "www.cirkwi.com"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Tadorna tadorna",
+          "note": "Signalé depuis Kermaout, généralement d’octobre à avril.",
+          "source": "https://www.oiseaux.bzh/pages/infos/randos-ornithos/ou-se-balader.html"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Anse du Minaouët — Concarneau / Trégunc",
+        "Finistère",
+        47.857215,
+        -3.886224,
+        "Estuaire"
+      ],
+      "info": {
+        "description": "Ria entre Concarneau et Trégunc. Le repère indique le moulin à marée au fond de l’anse.",
+        "access": "Pour le parcours ornithologique, emprunter à pied le sentier côtier au bout de Hent Beg Enez, à Grignallou.",
+        "rules": "Rester sur les chemins publics, hors des vasières.",
+        "notes": "Surveiller les déplacements au ras de l’eau depuis un point fixe.",
+        "sources": [
+          [
+            "https://www.birdingplaces.eu/fr/birdingplaces/france/le-minaouet",
+            "www.birdingplaces.eu"
+          ],
+          [
+            "https://pop.culture.gouv.fr/notice/merimee/IA29131004",
+            "pop.culture.gouv.fr"
+          ],
+          [
+            "https://fr.geneawiki.com/wiki/Moulin_%C3%A0_mar%C3%A9e_de_Pont-Minaou%C3%ABt",
+            "fr.geneawiki.com"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Alcedo atthis",
+          "note": "Signalé le long du sentier de Grignallou.",
+          "source": "https://www.birdingplaces.eu/fr/birdingplaces/france/le-minaouet"
+        },
+        {
+          "latin": "Egretta garzetta",
+          "note": "Signalé le long du sentier de Grignallou.",
+          "source": "https://www.birdingplaces.eu/fr/birdingplaces/france/le-minaouet"
+        }
+      ]
+    }
+  ]
+}
