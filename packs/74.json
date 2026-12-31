@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "74",
   "department": "Haute-Savoie",
-  "version": 3,
+  "version": 4,
   "entries": [
     {
       "site": [
@@ -346,6 +346,53 @@
           ]
         ]
       }
+    },
+    {
+      "site": [
+        "Plage d’Excenevex",
+        "Haute-Savoie",
+        46.347045,
+        6.358587,
+        "Lac"
+      ],
+      "info": {
+        "description": "Plage publique sur une baie peu profonde du Léman, fréquentée par les oiseaux d’eau en hiver.",
+        "parking": "Parking de la plage, avenue de la Plage. Le repère indique le parking.",
+        "access": "Rejoindre la plage municipale et observer la baie depuis le rivage public ou le sentier littoral.",
+        "rules": "Respecter le règlement municipal. Chiens interdits sur la plage.",
+        "notes": "En fin de matinée par vent faible, cadrer à ras de l’eau depuis le rivage pour isoler les oiseaux proches. Rechercher le Garrot à œil d’or en hiver.",
+        "sources": [
+          [
+            "https://www.oiseau-libre.net/Oiseaux/Observation/Spots/Excenevex.html",
+            "www.oiseau-libre.net"
+          ],
+          [
+            "https://www.thonon-leman-tourisme.com/incontournables-decouverte/excenevex-et-sa-plage/la-plage-excenevex/",
+            "www.thonon-leman-tourisme.com"
+          ],
+          [
+            "https://www.excenevex.fr/wp-content/uploads/2024/07/ar_2024_008_signe.pdf",
+            "www.excenevex.fr"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Bucephala clangula",
+          "note": "Espèce citée pour le site, sans date de relevé.",
+          "source": "https://www.oiseau-libre.net/Oiseaux/Observation/Spots/Excenevex.html"
+        },
+        {
+          "latin": "Mergus merganser",
+          "note": "Espèce citée pour le site, sans date de relevé.",
+          "source": "https://www.oiseau-libre.net/Oiseaux/Observation/Spots/Excenevex.html"
+        },
+        {
+          "latin": "Chroicocephalus ridibundus",
+          "note": "Espèce citée pour le site, sans date de relevé.",
+          "source": "https://www.oiseau-libre.net/Oiseaux/Observation/Spots/Excenevex.html"
+        }
+      ]
     }
   ]
 }

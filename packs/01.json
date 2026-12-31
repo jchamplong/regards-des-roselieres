@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "01",
   "department": "Ain",
-  "version": 1,
+  "version": 2,
   "entries": [
     {
       "site": [
@@ -159,6 +159,53 @@
           ]
         ]
       }
+    },
+    {
+      "site": [
+        "Étang Prêle — Valeins et Chaneins",
+        "Ain",
+        46.107931,
+        4.864381,
+        "Étang"
+      ],
+      "info": {
+        "description": "Étang piscicole de la Dombes bordé de roselières et classé espace naturel sensible.",
+        "parking": "Parking de l’étang Prêle, à Valeins. Le repère indique l’étang.",
+        "access": "Suivre le sentier d’interprétation vers les deux observatoires. Le tour de l’étang est possible en hiver selon le gestionnaire.",
+        "rules": "Respecter la zone de quiétude saisonnière. Tenir les chiens en laisse.",
+        "notes": "En fin de matinée, comparer les deux observatoires selon le vent et les reflets. En lumière diffuse, privilégier les scènes de pêche près des roseaux.",
+        "sources": [
+          [
+            "https://www.dombes-tourisme.com/offres/etang-de-prele-ens-de-lain-valeins-fr-3007966/",
+            "www.dombes-tourisme.com"
+          ],
+          [
+            "https://www.ccdombes.fr/decouvrir/etang-prele/",
+            "www.ccdombes.fr"
+          ],
+          [
+            "https://commons.wikimedia.org/wiki/Category:%C3%89tang_Pr%C3%AAle",
+            "commons.wikimedia.org"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Espèce citée pour le site, sans date de relevé.",
+          "source": "https://www.dombes-tourisme.com/offres/etang-de-prele-ens-de-lain-valeins-fr-3007966/"
+        },
+        {
+          "latin": "Chroicocephalus ridibundus",
+          "note": "Espèce citée pour le site, sans date de relevé.",
+          "source": "https://www.dombes-tourisme.com/offres/etang-de-prele-ens-de-lain-valeins-fr-3007966/"
+        },
+        {
+          "latin": "Ardea cinerea",
+          "note": "Espèce citée pour le site, sans date de relevé.",
+          "source": "https://www.dombes-tourisme.com/offres/etang-de-prele-ens-de-lain-valeins-fr-3007966/"
+        }
+      ]
     }
   ]
 }
