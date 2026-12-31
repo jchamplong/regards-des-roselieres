@@ -104,6 +104,19 @@ body.dark .field-arrows{color:#b4d9ad}
   .paired-bird-art[data-view="compare"] .paired-bird-portraits>div{display:grid;grid-template-rows:subgrid;grid-row:span 3}
   .paired-bird-art[data-view="compare"] .field-illustration{align-self:end}
 }
+
+.pack-alerts{display:grid;gap:8px;margin:0 0 16px}
+.pack-alerts h2{margin:0;font-size:1.15rem}
+.pack-alerts[hidden],.pack-alert[hidden]{display:none}
+.pack-alert{display:flex;width:100%;align-items:center;gap:12px;padding:12px;text-align:left;border:2px solid currentColor}
+.pack-alert>span{display:grid;flex:1}
+.pack-alert small{color:inherit;font-weight:650}
+.pack-alert-new{background:#e2eee2;color:#234635}
+.pack-alert-update{background:#faedce;color:#654217}
+.dark .pack-alert-new{background:#345545;color:#e3f5e7}
+.dark .pack-alert-update{background:#554523;color:#fff0ca}
+.dark .pack-alert small{color:inherit}
+.pack-alert-tag{display:inline-block;padding:3px 9px;border-radius:12px;font-weight:650;margin-bottom:8px}
 </style><style>
 #packList{display:grid;gap:14px}
 #packList section>.department-pack+.department-pack,#packList .pack-group>.department-pack{margin-top:8px}
@@ -1493,27 +1506,38 @@ function packIsNew(pack,now=Date.now()){
     && !installedPacks.some(item=>item.id===pack.id);
 }
 
+function packAlerts(surface){
+  const cards=[['new','Nouveauté','pack',true],['update','Mise à jour','refresh',false]];
+  return `<section class="pack-alerts" id="${surface}PackAlerts" aria-label="Actualité des packs" hidden>
+    <h2>Actualité des packs</h2>
+    ${cards.map(([kind,label,icon,isNew])=>`<button type="button" class="pack-alert pack-alert-${kind}" id="${surface}Pack-${kind}" onclick="openPackUpdates(${isNew})" hidden>
+      ${rdrIcon(icon)}<span><small>${label}</small><strong></strong></span>${rdrIcon('next')}
+    </button>`).join('')}
+  </section>`;
+}
 function updatePackMenu(){
-  const newNotice=document.getElementById('homeNewPacks');
-  if(newNotice){
-    const packs=packCatalog.filter(pack=>packIsNew(pack));
-    newNotice.hidden=!packs.length;
-    newNotice.textContent=packs.length===1?'Nouveau pack · '+packs[0].department:packs.length+' nouveaux packs de lieux';
-  }
+  const news=packCatalog.filter(pack=>packIsNew(pack));
+  const updates=packCatalog.filter(packHasUpdate);
   const badge=document.getElementById('packMenuUpdates');
-  const count=packCatalog.filter(packHasUpdate).length;
-  if(badge)badge.textContent=count?' · '+count+' à mettre à jour':'';
-  const notice=document.getElementById('homePackUpdates');
-  if(notice){
-    notice.hidden=!count;
-    notice.textContent=count===1?'1 pack à mettre à jour':count+' packs à mettre à jour';
+  if(badge)badge.textContent=updates.length?' · '+updates.length+' à mettre à jour':'';
+  for(const surface of ['home','manage']){
+    const panel=document.getElementById(surface+'PackAlerts');
+    if(!panel)continue;
+    panel.hidden=!news.length&&!updates.length;
+    for(const [kind,packs,many] of [['new',news,'nouveaux packs'],['update',updates,'packs à mettre à jour']]){
+      const button=document.getElementById(surface+'Pack-'+kind);
+      button.hidden=!packs.length;
+      button.querySelector('strong').textContent=packs.length===1?packs[0].department:packs.length+' '+many;
+    }
   }
 }
 
 function openPackUpdates(newOnly=false){
-  go('Packs département');
+  if(!document.getElementById('packList'))go('Packs département');
   const filter=document.getElementById(newOnly?'packNew':'packUpdates');
   filter.checked=true;
+  document.getElementById(newOnly?'packUpdates':'packNew').checked=false;
+  document.getElementById('packSearch').value='';
   renderPacks();
   filter.focus();
 }
@@ -1598,6 +1622,8 @@ function packCard(pack){
       const mapControls=offlinePackControls(pack,Boolean(canInstall),available);
       return `<article class="department-pack" id="packCard${pack.id}" tabindex="-1">
         <h3>${esc(pack.department)} <span class="pack-code">${pack.id}</span></h3>
+        ${packIsNew(pack)?'<span class="pack-alert-tag pack-alert-new">Nouveau</span>':''}
+        ${packHasUpdate(pack)?'<span class="pack-alert-tag pack-alert-update">Mise à jour disponible</span>':''}
         ${available||installed?`<section class="pack-part">
           <div class="pack-part-heading"><h4>Fiches de lieux</h4>
             <span class="pack-state ${installed&&!canInstall?'is-installed':''}">${status}</span></div>
@@ -1617,6 +1643,7 @@ function packCard(pack){
 function renderPacks(message=packMessage){
   const view=document.getElementById('packList');
   if(!view)return;
+  updatePackMenu();
   packMessage=message;
   const opened=new Set([...view.querySelectorAll('details[open]')].map(el=>el.dataset.packGroup));
   const checked=new Set([...view.querySelectorAll('input[type="checkbox"]:checked')].map(el=>el.id));
@@ -1640,7 +1667,7 @@ function renderPacks(message=packMessage){
   const group=(id,label,packs,content)=>`<details class="pack-group" data-pack-group="${esc(id)}" ${opened.has(id)?'open':''}>
     <summary>${esc(label)} · ${packs.length} pack${packs.length===1?'':'s'}</summary>${content}</details>`;
   const territory=pack=>`<details class="pack-group pack-leaf" data-pack-group="pack-${pack.id}" ${opened.has('pack-'+pack.id)?'open':''}>
-    <summary>${esc(pack.department)} · ${pack.id}${packHasUpdate(pack)?' · Mise à jour':''}</summary>
+    <summary>${esc(pack.department)} · ${pack.id}${packHasUpdate(pack)?' · Mise à jour':packIsNew(pack)?' · Nouveau':''}</summary>
     ${packCard(pack)}</details>`;
   const catalog=()=>territoryGroups(matches,packCountry).map(([country,members])=>
     group(country,country,members,territoryGroups(members,pack=>typeof pack.region==='string'?pack.region:'').map(([region,items])=>{
@@ -1742,7 +1769,7 @@ async function changeDepartmentPack(id,download){
   if(download&&installed&&document.getElementById('packList')&&packPlaceSuggestions(installed).length)reviewPackPlaces(id);
 }
 function openDepartmentPacks(v){
-  v.innerHTML='<button onclick="go(\'Menu\')">← Réglages</button><h2>Packs de lieux</h2><label for="packSearch">Rechercher un pack</label><input id="packSearch" type="search" placeholder="Nom ou code du territoire" oninput="renderPacks()"><button type="button" onclick="locatePacks()">Utiliser ma position</button><label class="pack-include"><input id="packUpdates" style="width:auto" type="checkbox" onchange="if(this.checked)document.getElementById(\'packNew\').checked=false;renderPacks()"><span id="packUpdateLabel">Mises à jour disponibles</span></label><label class="pack-include"><input id="packNew" style="width:auto" type="checkbox" onchange="if(this.checked)document.getElementById(\'packUpdates\').checked=false;renderPacks()">Nouveaux packs</label><p class="muted" id="packChecked"></p><div id="packList"></div>';
+  v.innerHTML='<button onclick="go(\'Menu\')">← Réglages</button><h2>Packs de lieux</h2>'+packAlerts('manage')+'<label for="packSearch">Rechercher un pack</label><input id="packSearch" type="search" placeholder="Nom ou code du territoire" oninput="renderPacks()"><button type="button" onclick="locatePacks()">Utiliser ma position</button><label class="pack-include"><input id="packUpdates" style="width:auto" type="checkbox" onchange="if(this.checked)document.getElementById(\'packNew\').checked=false;renderPacks()"><span id="packUpdateLabel">Mises à jour disponibles</span></label><label class="pack-include"><input id="packNew" style="width:auto" type="checkbox" onchange="if(this.checked)document.getElementById(\'packUpdates\').checked=false;renderPacks()">Nouveaux packs</label><p class="muted" id="packChecked"></p><div id="packList"></div>';
   renderPacks(navigator.onLine?'Recherche du catalogue…':'Hors connexion · catalogue mémorisé');
   offlineMapsReady.then(()=>{renderPacks();if(navigator.onLine)return refreshPackCatalog()});
 }
@@ -1769,6 +1796,7 @@ function home(v){
     <span><strong>${label}</strong><small>${summary}</small></span>
   </button>`;
   v.innerHTML=`
+    ${packAlerts('home')}
     <section class="field-home-intro" aria-labelledby="fieldHomeTitle">
       <img src="./accueil-roseliere.webp" alt="" width="1400" height="788" fetchpriority="high">
       <div>
@@ -1777,8 +1805,6 @@ function home(v){
         <button type="button" onclick="openHelp()">Aide à l’utilisation</button>
       </div>
     </section>
-    <button type="button" class="home-pack-updates" id="homePackUpdates" hidden onclick="openPackUpdates()"></button>
-    <button type="button" class="home-pack-updates" id="homeNewPacks" hidden onclick="openPackUpdates(true)"></button>
     <div class="field-home-quick" role="group" aria-label="Actions de terrain">
       <button type="button" class="primary" onclick="startLog()">＋ Noter une observation</button>
       <button type="button" onclick="newTrip()">Préparer une sortie</button>
