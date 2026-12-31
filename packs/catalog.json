@@ -431,8 +431,8 @@
       "id": "78",
       "department": "Yvelines",
       "version": 1,
-      "count": 4,
-      "bytes": 5018,
+      "count": 6,
+      "bytes": 7408,
       "offlineMap": {
         "version": 1,
         "format": "ign-wmts",
@@ -458,6 +458,14 @@
           [
             48.7535,
             1.9623
+          ],
+          [
+            48.777437,
+            2.117572
+          ],
+          [
+            48.850833,
+            2.105833
           ]
         ]
       },

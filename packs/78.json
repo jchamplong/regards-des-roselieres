@@ -126,6 +126,66 @@
           "source": "https://www.parc-naturel-chevreuse.fr/un-territoire-preserve/le-patrimoine-dans-les-55-communes/la-carte-des-communes-du-parc/le-mesnil"
         }
       ]
+    },
+    {
+      "site": [
+        "Étang de la Geneste — Buc",
+        "Yvelines",
+        48.777437,
+        2.117572,
+        "Étang"
+      ],
+      "info": {
+        "description": "Plan d’eau alimenté par la Bièvre, au creux d’une vallée boisée.",
+        "parking": "Parking du Pré Saint-Jean à Buc, point de départ de la boucle pédestre.",
+        "access": "Suivre l’itinéraire pédestre de la boucle depuis Buc jusqu’à l’étang.",
+        "rules": "Suivre les chemins ouverts et le balisage local.",
+        "notes": "Depuis les ouvertures de berge, rechercher des sujets sur l’eau ou à la lisière. Une lumière diffuse conserve du détail dans les ombres du bois.",
+        "sources": [
+          [
+            "https://www.villedebuc.fr/234/ma-ville/environnement/la-nature-en-ville/riviere-etang-et-zones-humides/l-etang-de-la-geneste.htm",
+            "www.villedebuc.fr"
+          ],
+          [
+            "https://www.visorando.com/randonnee-boucle-de-l-etang-de-la-geneste-et-des-l/",
+            "www.visorando.com"
+          ],
+          [
+            "https://www.atout-pecheur.fr/41-1486-217-etang-geneste.html",
+            "www.atout-pecheur.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Domaine national de Marly — Marly-le-Roi",
+        "Yvelines",
+        48.850833,
+        2.105833,
+        "Parc"
+      ],
+      "info": {
+        "description": "Parc historique composé de bassins, d’allées arborées et de pelouses.",
+        "parking": "Parking du musée du Domaine royal de Marly. Le repère indique la Grille royale.",
+        "access": "Entrer côté musée et suivre les allées publiques pour rejoindre les bassins.",
+        "rules": "Vérifier les horaires des grilles avant la visite et suivre la signalisation du domaine.",
+        "notes": "Privilégier les premières heures d’ouverture. Observer les bassins depuis les allées et les oiseaux des arbres depuis la lisière.",
+        "sources": [
+          [
+            "https://www.marlyleroi.fr/Domaine-de-Marly/75/",
+            "www.marlyleroi.fr"
+          ],
+          [
+            "https://musee-domaine-marly.fr/acces/",
+            "musee-domaine-marly.fr"
+          ],
+          [
+            "https://www.transilien.com/fr/page-tourisme/parc-marly-le-roi",
+            "www.transilien.com"
+          ]
+        ]
+      }
     }
   ]
 }
