@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "id": "78",
+  "department": "Yvelines",
+  "version": 1,
+  "entries": [
+    {
+      "site": [
+        "Grand Canal — Versailles",
+        "Yvelines",
+        48.809753,
+        2.100004,
+        "Lac"
+      ],
+      "info": {
+        "description": "Grand plan d’eau dans le parc du domaine de Versailles.",
+        "parking": "Entrer dans le parc par une grille ouverte. Consulter le plan officiel pour choisir le stationnement.",
+        "access": "Longer les allées publiques autour du Grand Canal.",
+        "rules": "Le parc est gratuit. Vérifier les horaires des grilles et les conditions d’accès aux jardins.",
+        "notes": "Photographier les oiseaux de passage depuis les allées, en changeant de rive selon la lumière et le vent.",
+        "sources": [
+          [
+            "https://www.chateauversailles.fr/decouvrir/domaine/parc",
+            "www.chateauversailles.fr"
+          ],
+          [
+            "https://www.versailles-tourisme.com/le-grand-canal.html",
+            "www.versailles-tourisme.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étangs de la Minière — Guyancourt",
+        "Yvelines",
+        48.783041,
+        2.084141,
+        "Étang"
+      ],
+      "info": {
+        "description": "Plans d’eau de la vallée de la Bièvre. Le repère situe l’ouvrage de l’étang du Moulin à Renard.",
+        "parking": "Parking des Trois Mousquetaires, rue du Moulin Renard.",
+        "access": "Rejoindre les étangs à pied et emprunter les chemins de berge.",
+        "rules": "L’accès motorisé à la route forestière depuis la RD91 est fermé. Suivre la signalisation locale.",
+        "notes": "Privilégier les ouvertures sur l’eau et les lisières boisées en début de matinée.",
+        "sources": [
+          [
+            "https://www.cirkwi.com/fr/point-interet/1844074-etang-du-moulin-a-renard",
+            "www.cirkwi.com"
+          ],
+          [
+            "https://www.mon-eau.com/obstacle-eau/roe34561",
+            "www.mon-eau.com"
+          ],
+          [
+            "https://asem-guyancourt.blogspot.com/2024/07/la-fermeture-definitive-de-la-route.html",
+            "asem-guyancourt.blogspot.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang de Saint-Quentin — Trappes",
+        "Yvelines",
+        48.7878,
+        2.0097,
+        "Étang"
+      ],
+      "info": {
+        "description": "Grand plan d’eau dont une partie appartient à la réserve naturelle nationale des Étangs et rigoles d’Yveline.",
+        "parking": "Île de loisirs, entrée sud Porte du parc, parking de la Rigole.",
+        "access": "Pour les observatoires, consulter le calendrier des portes ouvertes ou des visites et suivre les indications de la réserve.",
+        "rules": "Les observatoires sont normalement fermés hors créneaux organisés. Respecter les zones autorisées.",
+        "notes": "Depuis l’observatoire, balayer les bordures puis l’eau libre. Prévoir un téléobjectif pour les groupes éloignés.",
+        "sources": [
+          [
+            "https://www.reservenaturelle78.fr/portesouvertes",
+            "www.reservenaturelle78.fr"
+          ],
+          [
+            "https://www.reservenaturelle78.fr/reglementations",
+            "www.reservenaturelle78.fr"
+          ],
+          [
+            "https://mapcarta.com/18300258",
+            "mapcarta.com"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Étang des Noës — Le Mesnil-Saint-Denis",
+        "Yvelines",
+        48.7535,
+        1.9623,
+        "Étang"
+      ],
+      "info": {
+        "description": "Étang historique du réseau hydraulique de Versailles, bordé de roselières.",
+        "parking": "Départ piéton route de Versailles, au Mesnil-Saint-Denis. Stationnement dédié non confirmé.",
+        "access": "Emprunter le chemin public qui fait le tour de l’étang.",
+        "rules": "Rester sur le chemin et préserver les roselières.",
+        "notes": "Comparer les ouvertures de rive selon le vent. Le Grèbe huppé est un sujet à rechercher sur l’eau libre.",
+        "sources": [
+          [
+            "https://www.parc-naturel-chevreuse.fr/un-territoire-preserve/le-patrimoine-dans-les-55-communes/la-carte-des-communes-du-parc/le-mesnil",
+            "www.parc-naturel-chevreuse.fr"
+          ],
+          [
+            "https://www.ville-laverriere.fr/equipement/etang-des-noes",
+            "www.ville-laverriere.fr"
+          ],
+          [
+            "https://fr.wikipedia.org/wiki/%C3%89tang_des_No%C3%ABs",
+            "fr.wikipedia.org"
+          ]
+        ]
+      },
+      "species": [
+        {
+          "latin": "Podiceps cristatus",
+          "note": "Espèce citée par le Parc naturel régional pour l’étang des Noës.",
+          "source": "https://www.parc-naturel-chevreuse.fr/un-territoire-preserve/le-patrimoine-dans-les-55-communes/la-carte-des-communes-du-parc/le-mesnil"
+        }
+      ]
+    },
+    {
+      "site": [
+        "Étang de la Geneste — Buc",
+        "Yvelines",
+        48.777437,
+        2.117572,
+        "Étang"
+      ],
+      "info": {
+        "description": "Plan d’eau alimenté par la Bièvre, au creux d’une vallée boisée.",
+        "parking": "Parking du Pré Saint-Jean à Buc, point de départ de la boucle pédestre.",
+        "access": "Suivre l’itinéraire pédestre de la boucle depuis Buc jusqu’à l’étang.",
+        "rules": "Suivre les chemins ouverts et le balisage local.",
+        "notes": "Depuis les ouvertures de berge, rechercher des sujets sur l’eau ou à la lisière. Une lumière diffuse conserve du détail dans les ombres du bois.",
+        "sources": [
+          [
+            "https://www.villedebuc.fr/234/ma-ville/environnement/la-nature-en-ville/riviere-etang-et-zones-humides/l-etang-de-la-geneste.htm",
+            "www.villedebuc.fr"
+          ],
+          [
+            "https://www.visorando.com/randonnee-boucle-de-l-etang-de-la-geneste-et-des-l/",
+            "www.visorando.com"
+          ],
+          [
+            "https://www.atout-pecheur.fr/41-1486-217-etang-geneste.html",
+            "www.atout-pecheur.fr"
+          ]
+        ]
+      }
+    },
+    {
+      "site": [
+        "Domaine national de Marly — Marly-le-Roi",
+        "Yvelines",
+        48.850833,
+        2.105833,
+        "Parc"
+      ],
+      "info": {
+        "description": "Parc historique composé de bassins, d’allées arborées et de pelouses.",
+        "parking": "Parking du musée du Domaine royal de Marly. Le repère indique la Grille royale.",
+        "access": "Entrer côté musée et suivre les allées publiques pour rejoindre les bassins.",
+        "rules": "Vérifier les horaires des grilles avant la visite et suivre la signalisation du domaine.",
+        "notes": "Privilégier les premières heures d’ouverture. Observer les bassins depuis les allées et les oiseaux des arbres depuis la lisière.",
+        "sources": [
+          [
+            "https://www.marlyleroi.fr/Domaine-de-Marly/75/",
+            "www.marlyleroi.fr"
+          ],
+          [
+            "https://musee-domaine-marly.fr/acces/",
+            "musee-domaine-marly.fr"
+          ],
+          [
+            "https://www.transilien.com/fr/page-tourisme/parc-marly-le-roi",
+            "www.transilien.com"
+          ]
+        ]
+      }
+    }
+  ]
+}
