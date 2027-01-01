@@ -1,4 +1,4 @@
-const CACHE='roselieres-v2.8.0-alpha.6.71-tuile-compte-mobile';const FILES=[
+const CACHE='roselieres-v2.8.0-alpha.6.72-nidification';const FILES=[
   './cheveche-d-athena-femelle.webp',
   './cigogne-blanche-femelle.webp',
   './heron-garde-boeufs-femelle.webp',
